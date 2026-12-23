@@ -9587,28 +9587,18 @@
    "UOVA",
    "VERDURA"
   ],
-  "minuti": 75,
+  "minuti": 50,
   "mesi": [
    6,
    7,
    8,
    9
   ],
-  "forno": true,
+  "forno": false,
   "ingredienti": [
    {
     "nome": "melanzana",
-    "dose": 120.0,
-    "unita": "gr"
-   },
-   {
-    "nome": "uova",
-    "dose": 0.5,
-    "unita": "unità"
-   },
-   {
-    "nome": "pan grattato",
-    "dose": 20.0,
+    "dose": 120,
     "unita": "gr"
    },
    {
@@ -9617,38 +9607,33 @@
     "unita": "gr"
    },
    {
-    "nome": "aglio",
-    "dose": 0.2,
-    "unita": "spicchio"
+    "nome": "uova",
+    "dose": 0.3,
+    "unita": "unità"
    },
    {
-    "nome": "basilico",
+    "nome": "pan grattato",
+    "dose": 15,
+    "unita": "gr"
+   },
+   {
+    "nome": "menta",
     "dose": 0.35,
     "unita": "gr"
    },
    {
-    "nome": "prezzemolo",
-    "dose": 0.7,
-    "unita": "gr"
-   },
-   {
-    "nome": "sale marino",
-    "dose": 0.75,
-    "unita": "gr"
-   },
-   {
-    "nome": "pepe",
-    "dose": 0.0,
+    "nome": "olio EVO",
+    "dose": 0,
     "unita": "qb"
    },
    {
-    "nome": "olio EVO",
-    "dose": 5,
-    "unita": "ml"
+    "nome": "sale marino",
+    "dose": 0.5,
+    "unita": "gr"
    }
   ],
-  "testo": "Scaldare il forno a 200°C. Tagliare le melanzane a metà, incidere la polpa e infornarle per 30-35 minuti, finché sono morbide. Prelevare la polpa con un cucchiaio, tritarla e lasciarla scolare qualche minuto. Unire il grana, le uova, metà del pan grattato, l'aglio, il basilico e il prezzemolo tritati, sale e pepe. Formare delle palline grosse come noci, passarle nel pan grattato rimasto, disporle su una teglia con carta da forno e irrorarle con l'olio. Cuocere 20 minuti, girandole a metà. Si possono anche friggere, o servire con un sugo di pomodoro.",
-  "daRivedere": "Ricetta della vecchia app corretta: più grana, melanzane in forno più a lungo, cottura al forno. Da provare in cucina.",
+  "testo": "Tagliare le melanzane a quadrettoni e cuocerle nella pentola a pressione con un bicchiere d'acqua per 10 minuti da quando fuma. Far uscire tutto il vapore, aprire, lasciar raffreddare e scolare l'acqua. Spostare le melanzane in una ciotola e schiacciarle con una forchetta. Aggiungere le uova, il grana, il pan grattato, il sale e qualche foglia di menta tritata fine al coltello. Con due cucchiai formare delle quenelle e farle scivolare in una padella con qualche millimetro di olio di oliva ben caldo. Cuocerle sui tre lati finché sono dorate e spostarle su un piatto con carta da cucina, ad asciugare. In alternativa, sistemarle su una teglia con carta da forno, aggiungere un filo d'olio e cuocerle a 200°C per 20-25 minuti.",
+  "daRivedere": "Procedimento già usato in casa: dosi a persona e tempi da confermare.",
   "gruppi": [
    "polpette-verdura"
   ]
@@ -12822,7 +12807,7 @@
    "LEGUMI",
    "RISO"
   ],
-  "minuti": 35,
+  "minuti": 30,
   "mesi": [
    1,
    2,
@@ -12850,34 +12835,16 @@
     "unita": "gr"
    },
    {
-    "nome": "cipolla bianca",
-    "dose": 25,
-    "unita": "gr"
-   },
-   {
-    "nome": "carote",
-    "dose": 30,
-    "unita": "gr"
-   },
-   {
     "nome": "curcuma",
     "dose": 0.5,
-    "unita": "gr"
+    "unita": "gr",
+    "facoltativo": true
    },
    {
     "nome": "cumino",
     "dose": 0.35,
-    "unita": "gr"
-   },
-   {
-    "nome": "limone",
-    "dose": 0.2,
-    "unita": "unità"
-   },
-   {
-    "nome": "prezzemolo",
-    "dose": 0.7,
-    "unita": "gr"
+    "unita": "gr",
+    "facoltativo": true
    },
    {
     "nome": "olio EVO",
@@ -12895,8 +12862,8 @@
     "unita": "gr"
    }
   ],
-  "testo": "Sciacquare le lenticchie e il riso, separatamente, finché l'acqua è limpida: le lenticchie decorticate non hanno bisogno di ammollo. Far appassire nell'olio la cipolla e le carote a dadini piccoli, unire la curcuma e il cumino e mescolare mezzo minuto. Aggiungere le lenticchie e l'acqua calda e cuocere coperto per 8-10 minuti. Unire il riso e il sale, coprire e cuocere a fuoco basso altri 10-12 minuti senza mescolare, finché l'acqua è assorbita; se serve aggiungerne poca, calda. Spegnere, lasciar riposare 5 minuti e sgranare con una forchetta. Condire con il succo di limone e il prezzemolo tritato.",
-  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina.",
+  "testo": "Sciacquare le lenticchie e il riso, separatamente, finché l'acqua è limpida: le lenticchie decorticate non hanno bisogno di ammollo. Cuocere le lenticchie coperte nell'acqua per 8-10 minuti, a piacere con la curcuma e il cumino. Unire il riso e il sale, coprire e cuocere a fuoco basso altri 10-12 minuti senza mescolare, finché l'acqua è assorbita; se serve aggiungerne poca, calda. Spegnere, lasciar riposare 5 minuti, sgranare con una forchetta e condire con un filo d'olio a crudo.",
+  "daRivedere": "Dosi a persona e tempi ancora da provare in cucina.",
   "gruppi": [
    "riso-lenticchie"
   ]
@@ -12908,7 +12875,7 @@
    "FORMAGGIO",
    "VERDURA"
   ],
-  "minuti": 50,
+  "minuti": 35,
   "mesi": [
    5,
    6,
@@ -12918,7 +12885,7 @@
    10,
    11
   ],
-  "forno": true,
+  "forno": false,
   "ingredienti": [
    {
     "nome": "zucchine",
@@ -12937,37 +12904,27 @@
    },
    {
     "nome": "uova",
-    "dose": 0.2,
+    "dose": 0.3,
     "unita": "unità"
    },
    {
     "nome": "pan grattato",
-    "dose": 22,
-    "unita": "gr"
-   },
-   {
-    "nome": "menta",
-    "dose": 0.35,
+    "dose": 15,
     "unita": "gr"
    },
    {
     "nome": "olio EVO",
-    "dose": 5,
-    "unita": "ml"
+    "dose": 0,
+    "unita": "qb"
    },
    {
     "nome": "sale marino",
     "dose": 0.5,
     "unita": "gr"
-   },
-   {
-    "nome": "pepe",
-    "dose": 0,
-    "unita": "qb"
    }
   ],
-  "testo": "Scaldare il forno a 200°C. Grattugiare le zucchine con i fori grossi, salarle, lasciarle 10 minuti in uno scolapasta e strizzarle molto bene con le mani: è il passaggio che tiene insieme le polpette. Far scolare anche la ricotta. Mescolare zucchine, ricotta, parmigiano, uova, metà del pan grattato, la menta tritata e il pepe; se l'impasto è troppo morbido aggiungere altro pan grattato. Formare delle polpette, passarle nel pan grattato rimasto, disporle su una teglia con carta da forno e irrorarle con l'olio. Cuocere 20-25 minuti, girandole a metà. Si possono cuocere anche in padella, 4 minuti per lato.",
-  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina.",
+  "testo": "Lavare le zucchine e tritarle con il frullatore; se buttano molta acqua, scolarle. Aggiungere la ricotta, il grana, le uova, il pan grattato e il sale e mescolare: l'impasto deve restare morbido ma stare sul cucchiaio, altrimenti aggiungere un po' di pan grattato. Con due cucchiai formare delle quenelle e farle scivolare in una padella con qualche millimetro di olio di oliva ben caldo. Cuocerle sui tre lati finché sono dorate e spostarle su un piatto con carta da cucina, ad asciugare. In alternativa, sistemarle su una teglia con carta da forno, aggiungere un filo d'olio e cuocerle a 200°C per 20-25 minuti.",
+  "daRivedere": "Procedimento già usato in casa: dosi a persona e tempi da confermare.",
   "gruppi": [
    "polpette-verdura"
   ]
