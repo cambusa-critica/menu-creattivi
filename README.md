@@ -19,10 +19,10 @@ Le ricette vivono in `data/` e si modificano lì. Una parte è stata copiata una
 
 Nei dati delle ricette: `gruppi` unisce i piatti quasi uguali (uno a settimana), `nonPer` le età per cui un piatto è
 sconsigliato, `facoltativo` un ingrediente che si può togliere, `daRivedere` una ricetta non ancora provata.
-Le dosi sono per una bambina di 10 anni; i coefficienti per età vengono dai LARN 2024 (SINU), con il calcolo in
+Le dosi sono per una bambina di 10 anni, tranne dove c'è `resa` (salse, impasti e dolci: dosi totali); i coefficienti per età vengono dai LARN 2024 (SINU), con il calcolo in
 `src/lib/larn.test.ts`. I minuti sono preparazione e cottura; ammolli e lievitazioni sono indicati a parte (`prima`).
 
-Da fare: provare in cucina le ricette con `daRivedere` (10 della vecchia app e 44 nuove), uso senza rete.
+Da fare: provare in cucina le ricette con `daRivedere` (52), uso senza rete.
 
 ## Licenze
 

@@ -21,8 +21,8 @@ export function SchedaRicetta({ id, famiglia, altre, cambia, escludi, chiudi }: 
         <p className="dati">{CATEGORIE[r.categoria]}{r.minuti > 0 && `, ${tempoRicetta(r)}`}{r.forno && ', serve il forno'}</p>
         {r.nota && <p className="avviso">{r.nota}</p>}
         {r.prima && <p className="avviso">{r.prima}</p>}
-        <h3>Per {n} {n === 1 ? 'persona' : 'persone'}</h3>
-        <ul className="ingredienti">{voci.map((i) => <li key={i.nome}><span>{i.nome}{i.facoltativo && ' (a piacere)'}</span><b>{scriviDose(doseFamiglia(i.dose, i.unita, i.nome, famiglia), i.unita)}</b></li>)}</ul>
+        <h3>Per {r.resa ?? `${n} ${n === 1 ? 'persona' : 'persone'}`}</h3>
+        <ul className="ingredienti">{voci.map((i) => <li key={i.nome}><span>{i.nome}{i.facoltativo && ' (a piacere)'}</span><b>{scriviDose(r.resa ? i.dose : doseFamiglia(i.dose, i.unita, i.nome, famiglia), i.unita)}</b></li>)}</ul>
         {r.testo && <><h3>Come si fa</h3><p>{r.testo}</p></>}
         {r.notaStagione && <p className="nota">{r.notaStagione}</p>}
         <p className="nota">{all.length ? `Allergeni negli ingredienti: ${all.join(', ').replaceAll('_', ' ')}.` : 'Nessun allergene segnalato negli ingredienti.'} Controlla sempre le etichette.</p>
@@ -32,7 +32,7 @@ export function SchedaRicetta({ id, famiglia, altre, cambia, escludi, chiudi }: 
             <button className="principale" onClick={() => cambia(altre[Math.floor(Math.random() * altre.length)].id)}>Cambia a caso</button>
             <ul className="altre">{altre.map((a) => <li key={a.id}><button onClick={() => cambia(a.id)}><span>{a.nome}</span><small>{tempoRicetta(a)}</small></button></li>)}</ul></>
         )}
-        {r.categoria !== 'pane' && <button className="testo" onClick={escludi}>Non ci piace: non proporlo più</button>}
+        {r.categoria !== 'pane' && !r.resa && <button className="testo" onClick={escludi}>Non ci piace: non proporlo più</button>}
       </div>
     </dialog>
   )

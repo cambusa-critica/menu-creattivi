@@ -6,6 +6,7 @@ export const GIORNI = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerd�
 export const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre']
 export const CATEGORIE: Record<Categoria, string> = {
   primo: 'Primo', secondo: 'Secondo', contorno: 'Contorno', piatto_unico: 'Piatto unico', pane: 'Pane',
+  base: 'Salse, basi e impasti', dolce: 'Dolci',
 }
 /** Fino a questi minuti un piatto è «veloce». */
 export const VELOCE = 30

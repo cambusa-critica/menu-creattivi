@@ -85,6 +85,13 @@
   "nonComprare": false
  },
  {
+  "nome": "Bicarbonato",
+  "reparto": "Secco",
+  "carnePesce": false,
+  "allergeni": [],
+  "nonComprare": false
+ },
+ {
   "nome": "Bietole",
   "reparto": "Fresco",
   "carnePesce": false,
@@ -378,7 +385,25 @@
   "nonComprare": false
  },
  {
+  "nome": "Farina Manitoba",
+  "reparto": "Secco",
+  "carnePesce": false,
+  "allergeni": [
+   "glutine"
+  ],
+  "nonComprare": false
+ },
+ {
   "nome": "Farina tipo 0",
+  "reparto": "Secco",
+  "carnePesce": false,
+  "allergeni": [
+   "glutine"
+  ],
+  "nonComprare": false
+ },
+ {
+  "nome": "Farina tipo 2",
   "reparto": "Secco",
   "carnePesce": false,
   "allergeni": [
@@ -604,6 +629,15 @@
   "nonComprare": false
  },
  {
+  "nome": "Lievito madre",
+  "reparto": "Frigo",
+  "carnePesce": false,
+  "allergeni": [
+   "glutine"
+  ],
+  "nonComprare": false
+ },
+ {
   "nome": "Limone",
   "reparto": "Fresco",
   "carnePesce": false,
@@ -662,6 +696,13 @@
   "nonComprare": false
  },
  {
+  "nome": "Miele",
+  "reparto": "Secco",
+  "carnePesce": false,
+  "allergeni": [],
+  "nonComprare": false
+ },
+ {
   "nome": "Mozzarella",
   "reparto": "Frigo",
   "carnePesce": false,
@@ -693,6 +734,13 @@
   "allergeni": [
    "frutta_guscio"
   ],
+  "nonComprare": false
+ },
+ {
+  "nome": "Olio di semi",
+  "reparto": "Condimenti",
+  "carnePesce": false,
+  "allergeni": [],
   "nonComprare": false
  },
  {
@@ -1313,6 +1361,13 @@
  {
   "nome": "Zucca",
   "reparto": "Fresco",
+  "carnePesce": false,
+  "allergeni": [],
+  "nonComprare": false
+ },
+ {
+  "nome": "Zucchero",
+  "reparto": "Secco",
   "carnePesce": false,
   "allergeni": [],
   "nonComprare": false

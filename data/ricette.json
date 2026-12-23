@@ -9587,7 +9587,7 @@
    "UOVA",
    "VERDURA"
   ],
-  "minuti": 50,
+  "minuti": 55,
   "mesi": [
    6,
    7,
@@ -9598,7 +9598,7 @@
   "ingredienti": [
    {
     "nome": "melanzana",
-    "dose": 120,
+    "dose": 200,
     "unita": "gr"
    },
    {
@@ -9632,8 +9632,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Tagliare le melanzane a quadrettoni e cuocerle nella pentola a pressione con un bicchiere d'acqua per 10 minuti da quando fuma. Far uscire tutto il vapore, aprire, lasciar raffreddare e scolare l'acqua. Spostare le melanzane in una ciotola e schiacciarle con una forchetta. Aggiungere le uova, il grana, il pan grattato, il sale e qualche foglia di menta tritata fine al coltello. Con due cucchiai formare delle quenelle e farle scivolare in una padella con qualche millimetro di olio di oliva ben caldo. Cuocerle sui tre lati finché sono dorate e spostarle su un piatto con carta da cucina, ad asciugare. In alternativa, sistemarle su una teglia con carta da forno, aggiungere un filo d'olio e cuocerle a 200°C per 20-25 minuti.",
-  "daRivedere": "Procedimento già usato in casa: dosi a persona e tempi da confermare.",
+  "testo": "Sbucciare le melanzane, tagliarle a quadrettoni e cuocerle nella pentola a pressione con un bicchiere d'acqua per 10 minuti da quando fuma, al massimo 15. Far uscire tutto il vapore, aprire e lasciarle scolare e raffreddare per un quarto d'ora. Spostare le melanzane in una ciotola e schiacciarle con una forchetta. Aggiungere le uova, il grana, il pan grattato, il sale e qualche foglia di menta tritata fine al coltello. Con due cucchiai formare delle quenelle e farle scivolare in una padella con qualche millimetro di olio di oliva ben caldo. Cuocerle sui tre lati finché sono dorate e spostarle su un piatto con carta da cucina, ad asciugare. In alternativa, sistemarle su una teglia con carta da forno, aggiungere un filo d'olio e cuocerle a 200°C per 20-25 minuti.",
   "gruppi": [
    "polpette-verdura"
   ]
@@ -11026,7 +11025,7 @@
   "etichette": [
    "LEGUMI"
   ],
-  "minuti": 45,
+  "minuti": 55,
   "mesi": [
    1,
    2,
@@ -11045,27 +11044,27 @@
   "ingredienti": [
    {
     "nome": "farina di ceci",
-    "dose": 50,
+    "dose": 45,
     "unita": "gr"
    },
    {
     "nome": "acqua",
-    "dose": 150,
+    "dose": 155,
     "unita": "ml"
    },
    {
     "nome": "olio EVO",
+    "dose": 7,
+    "unita": "ml"
+   },
+   {
+    "nome": "olio di semi",
     "dose": 8,
     "unita": "ml"
    },
    {
-    "nome": "rosmarino",
-    "dose": 0.35,
-    "unita": "gr"
-   },
-   {
     "nome": "sale marino",
-    "dose": 0.7,
+    "dose": 1,
     "unita": "gr"
    },
    {
@@ -11074,9 +11073,8 @@
     "unita": "qb"
    }
   ],
-  "testo": "Versare l'acqua a poco a poco sulla farina di ceci, mescolando con una frusta per non fare grumi. Coprire e lasciar riposare in frigo. Togliere la schiuma, aggiungere il sale e metà dell'olio. Scaldare il forno a 230°C. Ungere una teglia bassa con l'olio rimasto e versare la pastella: deve essere alta mezzo centimetro. Unire il rosmarino e cuocere 25-30 minuti, finché è dorata. Servire calda con abbondante pepe.",
-  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina.",
-  "prima": "Pastella: almeno 4 ore di riposo"
+  "testo": "Mettere la farina in una ciotola e aggiungere l'acqua tiepida un po' alla volta, mescolando per non fare grumi. Unire l'olio e il sale e lasciar riposare in frigo. Scaldare il forno a 220°C, statico. Ungere la teglia e metterla in forno per qualche minuto, poi versarci la pastella: conviene farlo con la teglia già sul ripiano del forno, così non si rovescia. Cuocere 25 minuti e altri 10-15 con il forno ventilato, finché è dorata. Lasciarla riposare 10 minuti prima di tagliarla e servirla con il pepe.",
+  "prima": "Pastella: almeno 2 ore di riposo in frigo"
  },
  {
   "nome": "Spätzle burro e salvia",
@@ -11205,12 +11203,12 @@
    },
    {
     "nome": "farina",
-    "dose": 12,
+    "dose": 13,
     "unita": "gr"
    },
    {
     "nome": "burro",
-    "dose": 10,
+    "dose": 13,
     "unita": "gr"
    },
    {
@@ -11239,7 +11237,7 @@
     "unita": "qb"
    }
   ],
-  "testo": "Tritare carota, sedano e cipolla e farli appassire nell'olio. Unire la carne e rosolarla bene, poi i pelati schiacciati, sale e pepe. Cuocere coperto a fuoco basso per almeno un'ora e mezza, aggiungendo acqua se serve. A parte sciogliere il burro, unire la farina e poi il latte poco per volta, mescolando finché la besciamella si addensa; aggiungere sale e noce moscata. Lessare le lasagne, se sulla confezione è richiesto. In una teglia alternare besciamella, pasta, ragù e parmigiano, per quattro o cinque strati. Infornare a 180°C per 35-40 minuti e lasciar riposare 10 minuti. Il ragù si può fare il giorno prima.",
+  "testo": "Tritare carota, sedano e cipolla e farli appassire nell'olio. Unire la carne e rosolarla bene, poi i pelati schiacciati, sale e pepe. Cuocere coperto a fuoco basso per almeno un'ora e mezza, aggiungendo acqua se serve. A parte sciogliere il burro, unire la farina e poi il latte caldo poco per volta, mescolando finché la besciamella si addensa; aggiungere sale e noce moscata. Lessare le lasagne, se sulla confezione è richiesto. In una teglia alternare besciamella, pasta, ragù e parmigiano, per quattro o cinque strati. Infornare a 180°C per 35-40 minuti e lasciar riposare 10 minuti. Il ragù si può fare il giorno prima.",
   "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina.",
   "gruppi": [
    "lasagna"
@@ -11285,12 +11283,12 @@
    },
    {
     "nome": "farina",
-    "dose": 14,
+    "dose": 15,
     "unita": "gr"
    },
    {
     "nome": "burro",
-    "dose": 8,
+    "dose": 15,
     "unita": "gr"
    },
    {
@@ -11314,7 +11312,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "A parte sciogliere il burro, unire la farina e poi il latte poco per volta, mescolando finché la besciamella si addensa; aggiungere sale e noce moscata. Mescolare la besciamella con il pesto. Lessare le lasagne, se sulla confezione è richiesto. In una teglia alternare besciamella al pesto, pasta, mozzarella a pezzetti ben scolata e parmigiano. Infornare a 180°C per 25-30 minuti e lasciar riposare 10 minuti prima di tagliarla.",
+  "testo": "A parte sciogliere il burro, unire la farina e poi il latte caldo poco per volta, mescolando finché la besciamella si addensa; aggiungere sale e noce moscata. Mescolare la besciamella con il pesto. Lessare le lasagne, se sulla confezione è richiesto. In una teglia alternare besciamella al pesto, pasta, mozzarella a pezzetti ben scolata e parmigiano. Infornare a 180°C per 25-30 minuti e lasciar riposare 10 minuti prima di tagliarla.",
   "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina.",
   "gruppi": [
    "lasagna",
@@ -11381,12 +11379,12 @@
    },
    {
     "nome": "farina",
-    "dose": 12,
+    "dose": 13,
     "unita": "gr"
    },
    {
     "nome": "burro",
-    "dose": 8,
+    "dose": 13,
     "unita": "gr"
    },
    {
@@ -11410,7 +11408,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Tritare carota, sedano e cipolla e farli appassire nell'olio. Unire i pelati schiacciati e cuocere 15 minuti, poi le lenticchie scolate e sciacquate e cuocere altri 15 minuti: il ragù deve restare denso. A parte sciogliere il burro, unire la farina e poi il latte poco per volta, mescolando finché la besciamella si addensa; aggiungere sale e noce moscata. Lessare le lasagne, se sulla confezione è richiesto. In una teglia alternare besciamella, pasta, ragù di lenticchie e parmigiano. Infornare a 180°C per 35 minuti e lasciar riposare 10 minuti.",
+  "testo": "Tritare carota, sedano e cipolla e farli appassire nell'olio. Unire i pelati schiacciati e cuocere 15 minuti, poi le lenticchie scolate e sciacquate e cuocere altri 15 minuti: il ragù deve restare denso. A parte sciogliere il burro, unire la farina e poi il latte caldo poco per volta, mescolando finché la besciamella si addensa; aggiungere sale e noce moscata. Lessare le lasagne, se sulla confezione è richiesto. In una teglia alternare besciamella, pasta, ragù di lenticchie e parmigiano. Infornare a 180°C per 35 minuti e lasciar riposare 10 minuti.",
   "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina.",
   "gruppi": [
    "lasagna"
@@ -11422,7 +11420,7 @@
   "etichette": [
    "VERDURA"
   ],
-  "minuti": 60,
+  "minuti": 150,
   "mesi": [
    1,
    2,
@@ -11435,23 +11433,18 @@
   "ingredienti": [
    {
     "nome": "zucca",
-    "dose": 180,
+    "dose": 250,
     "unita": "gr"
    },
    {
     "nome": "farina",
-    "dose": 45,
+    "dose": 25,
     "unita": "gr"
    },
    {
-    "nome": "uova",
-    "dose": 0.2,
-    "unita": "unità"
-   },
-   {
-    "nome": "parmigiano",
-    "dose": 10,
-    "unita": "gr"
+    "nome": "olio EVO",
+    "dose": 4,
+    "unita": "ml"
    },
    {
     "nome": "burro",
@@ -11464,18 +11457,23 @@
     "unita": "gr"
    },
    {
-    "nome": "noce moscata",
-    "dose": 0,
-    "unita": "qb"
+    "nome": "parmigiano",
+    "dose": 10,
+    "unita": "gr"
    },
    {
     "nome": "sale marino",
     "dose": 0.5,
     "unita": "gr"
+   },
+   {
+    "nome": "pepe",
+    "dose": 0,
+    "unita": "qb"
    }
   ],
-  "testo": "Tagliare la zucca a fette e cuocerla in forno a 200°C per 30 minuti: deve asciugarsi bene. Schiacciarla con una forchetta e lasciarla intiepidire. Unire l'uovo, la farina, metà del parmigiano, il sale e la noce moscata; l'impasto resta morbido. Con due cucchiaini farne cadere delle palline nell'acqua bollente salata e scolarle quando vengono a galla. Condire con il burro sciolto con la salvia e il parmigiano rimasto.",
-  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina."
+  "testo": "Sbucciare la zucca, tagliarla a pezzoni, condirla con l'olio e cuocerla in forno statico a 180°C, coperta, per circa 2 ore: più è asciutta, meno farina serve. Schiacciarla e lasciarla intiepidire, poi unire la farina, il sale e il pepe; l'impasto resta morbido. Con due cucchiaini farne cadere delle palline nell'acqua bollente salata e scolarle quando vengono a galla. Condire con il burro sciolto con la salvia e il parmigiano. La zucca si può cuocere il giorno prima.",
+  "daRivedere": "Procedimento già usato in casa: dosi a persona da confermare."
  },
  {
   "nome": "Gnocchi alla romana",
@@ -12508,16 +12506,6 @@
     "unita": "unità"
    },
    {
-    "nome": "aglio",
-    "dose": 0.1,
-    "unita": "spicchio"
-   },
-   {
-    "nome": "cumino",
-    "dose": 0.35,
-    "unita": "gr"
-   },
-   {
     "nome": "carote",
     "dose": 60,
     "unita": "gr"
@@ -12538,8 +12526,8 @@
     "unita": "gr"
    }
   ],
-  "testo": "Scolare e sciacquare i ceci. Frullarli con la crema di sesamo, il succo di limone, l'aglio, il cumino, il sale e qualche cucchiaio di acqua fredda, finché la crema è liscia. Versarla in una ciotola e condirla con l'olio. Servire con le carote e il sedano a bastoncini, e con altre verdure crude di stagione.",
-  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina."
+  "testo": "Scolare i ceci. Frullarli con la crema di sesamo, il succo di limone, l'olio, il sale e un po' d'acqua fino alla consistenza che si preferisce; se i ceci sono già salati il sale non serve. Dosare limone, olio e acqua assaggiando. Servire con le carote e il sedano a bastoncini, e con altre verdure crude di stagione.",
+  "daRivedere": "Dosi a persona da confermare."
  },
  {
   "nome": "Cavolfiore arrosto alla paprika",
@@ -12894,7 +12882,7 @@
    },
    {
     "nome": "ricotta",
-    "dose": 50,
+    "dose": 20,
     "unita": "gr"
    },
    {
@@ -12921,12 +12909,337 @@
     "nome": "sale marino",
     "dose": 0.5,
     "unita": "gr"
+   },
+   {
+    "nome": "pepe",
+    "dose": 0,
+    "unita": "qb"
    }
   ],
-  "testo": "Lavare le zucchine e tritarle con il frullatore; se buttano molta acqua, scolarle. Aggiungere la ricotta, il grana, le uova, il pan grattato e il sale e mescolare: l'impasto deve restare morbido ma stare sul cucchiaio, altrimenti aggiungere un po' di pan grattato. Con due cucchiai formare delle quenelle e farle scivolare in una padella con qualche millimetro di olio di oliva ben caldo. Cuocerle sui tre lati finché sono dorate e spostarle su un piatto con carta da cucina, ad asciugare. In alternativa, sistemarle su una teglia con carta da forno, aggiungere un filo d'olio e cuocerle a 200°C per 20-25 minuti.",
-  "daRivedere": "Procedimento già usato in casa: dosi a persona e tempi da confermare.",
+  "testo": "Lavare le zucchine e tritarle grossolanamente con il frullatore; se buttano molta acqua, scolarle. Aggiungere la ricotta, il grana, le uova, il pan grattato, sale e pepe e mescolare: l'impasto deve restare morbido ma stare sul cucchiaio, altrimenti aggiungere un po' di pan grattato. Con due cucchiai formare delle quenelle e farle scivolare in una padella con qualche millimetro di olio di oliva ben caldo. Cuocerle sui tre lati finché sono dorate e spostarle su un piatto con carta da cucina, ad asciugare. In alternativa, sistemarle su una teglia con carta da forno, aggiungere un filo d'olio e cuocerle a 200°C per 20-25 minuti.",
   "gruppi": [
    "polpette-verdura"
   ]
+ },
+ {
+  "nome": "Salsa verde",
+  "categoria": "base",
+  "etichette": [],
+  "minuti": 10,
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "forno": false,
+  "resa": "4 persone",
+  "ingredienti": [
+   {
+    "nome": "prezzemolo",
+    "dose": 50,
+    "unita": "gr"
+   },
+   {
+    "nome": "noci",
+    "dose": 25,
+    "unita": "gr"
+   },
+   {
+    "nome": "pan grattato",
+    "dose": 20,
+    "unita": "gr"
+   },
+   {
+    "nome": "capperi",
+    "dose": 15,
+    "unita": "gr"
+   },
+   {
+    "nome": "acciughe",
+    "dose": 10,
+    "unita": "gr",
+    "facoltativo": true
+   },
+   {
+    "nome": "limone",
+    "dose": 0,
+    "unita": "qb"
+   },
+   {
+    "nome": "olio EVO",
+    "dose": 80,
+    "unita": "ml"
+   },
+   {
+    "nome": "aglio",
+    "dose": 0,
+    "unita": "qb",
+    "facoltativo": true
+   },
+   {
+    "nome": "aceto",
+    "dose": 0,
+    "unita": "qb",
+    "facoltativo": true
+   },
+   {
+    "nome": "sale marino",
+    "dose": 0,
+    "unita": "qb",
+    "facoltativo": true
+   }
+  ],
+  "testo": "Lavare e asciugare il prezzemolo e togliere i gambi più duri. Frullare tutto fino alla consistenza che si preferisce, dosando limone, olio e noci assaggiando. Al posto delle noci vanno bene le nocciole. Un goccio di aceto, o qualche cipollina o cetriolino sottaceto, la rende più morbida.",
+  "daRivedere": "Dosi indicative, da provare."
+ },
+ {
+  "nome": "Besciamella",
+  "categoria": "base",
+  "etichette": [],
+  "minuti": 15,
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "forno": false,
+  "resa": "mezzo litro",
+  "ingredienti": [
+   {
+    "nome": "latte",
+    "dose": 500,
+    "unita": "ml"
+   },
+   {
+    "nome": "burro",
+    "dose": 50,
+    "unita": "gr"
+   },
+   {
+    "nome": "farina",
+    "dose": 50,
+    "unita": "gr"
+   },
+   {
+    "nome": "noce moscata",
+    "dose": 0,
+    "unita": "qb"
+   },
+   {
+    "nome": "sale marino",
+    "dose": 0,
+    "unita": "qb"
+   }
+  ],
+  "testo": "Sciogliere il burro, unire la farina e mescolare un paio di minuti a fuoco basso. Aggiungere il latte caldo un po' alla volta, sempre mescolando, e cuocere finché si addensa. Finire con sale e noce moscata."
+ },
+ {
+  "nome": "Impasto per pizza con lievito madre",
+  "categoria": "base",
+  "etichette": [],
+  "minuti": 55,
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "forno": true,
+  "resa": "circa 1,1 kg di impasto",
+  "ingredienti": [
+   {
+    "nome": "farina tipo 2",
+    "dose": 350,
+    "unita": "gr"
+   },
+   {
+    "nome": "farina Manitoba",
+    "dose": 300,
+    "unita": "gr"
+   },
+   {
+    "nome": "acqua",
+    "dose": 400,
+    "unita": "ml"
+   },
+   {
+    "nome": "lievito madre",
+    "dose": 80,
+    "unita": "gr"
+   },
+   {
+    "nome": "olio EVO",
+    "dose": 0,
+    "unita": "qb"
+   },
+   {
+    "nome": "sale marino",
+    "dose": 5,
+    "unita": "gr"
+   }
+  ],
+  "testo": "Sciogliere il lievito madre nell'acqua. Mettere le farine nell'impastatrice e aggiungere l'acqua con il lievito, mescolando. Unire un filo d'olio e, quando l'impasto comincia a incordare, il sale. Continuare a impastare finché è incordato, poi lasciar riposare almeno 6 ore. Stendere nelle teglie e lasciar riposare altre 2 ore. Cuocere in forno alla massima temperatura per circa 20 minuti, aggiungere il condimento e la mozzarella e finire la cottura in 5 minuti. Al posto della farina tipo 2 va bene una semintegrale.",
+  "prima": "Impasto: almeno 8 ore di lievitazione"
+ },
+ {
+  "nome": "Focaccia con lievito madre",
+  "categoria": "base",
+  "etichette": [],
+  "minuti": 60,
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "forno": true,
+  "resa": "una teglia grande",
+  "ingredienti": [
+   {
+    "nome": "farina tipo 0",
+    "dose": 500,
+    "unita": "gr"
+   },
+   {
+    "nome": "acqua",
+    "dose": 320,
+    "unita": "ml"
+   },
+   {
+    "nome": "lievito madre",
+    "dose": 65,
+    "unita": "gr"
+   },
+   {
+    "nome": "olio EVO",
+    "dose": 0,
+    "unita": "qb"
+   },
+   {
+    "nome": "sale marino",
+    "dose": 0,
+    "unita": "qb"
+   },
+   {
+    "nome": "olive",
+    "dose": 0,
+    "unita": "qb",
+    "facoltativo": true
+   },
+   {
+    "nome": "pomodorini",
+    "dose": 0,
+    "unita": "qb",
+    "facoltativo": true
+   },
+   {
+    "nome": "origano",
+    "dose": 0,
+    "unita": "qb",
+    "facoltativo": true
+   }
+  ],
+  "testo": "Ravvivare il lievito madre almeno 2 ore prima, al massimo un giorno. Scioglierlo nell'acqua e impastare con la farina, aggiungendo olio e sale. Lasciar lievitare tutta la notte. La mattina fare le pieghe e lasciar lievitare ancora 2-4 ore. Stendere in una teglia ben unta, spennellare con olio, fare dei buchi profondi e aggiungere sale grosso, olive, pomodorini e origano. Lasciar lievitare in teglia da 1 a 3 ore. Cuocere a 220°C, forno statico, a metà altezza, per 20-30 minuti: deve essere dorata ma restare morbida. Va bene anche la farina tipo 1.",
+  "prima": "Impasto dalla sera prima"
+ },
+ {
+  "nome": "Biscotti al miele e mandorle",
+  "categoria": "dolce",
+  "etichette": [],
+  "minuti": 50,
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "forno": true,
+  "resa": "30 biscotti",
+  "ingredienti": [
+   {
+    "nome": "mandorle",
+    "dose": 150,
+    "unita": "gr"
+   },
+   {
+    "nome": "farina tipo 0",
+    "dose": 250,
+    "unita": "gr"
+   },
+   {
+    "nome": "burro",
+    "dose": 130,
+    "unita": "gr"
+   },
+   {
+    "nome": "zucchero",
+    "dose": 50,
+    "unita": "gr"
+   },
+   {
+    "nome": "miele",
+    "dose": 40,
+    "unita": "gr"
+   },
+   {
+    "nome": "uova",
+    "dose": 1,
+    "unita": "unità"
+   },
+   {
+    "nome": "bicarbonato",
+    "dose": 0,
+    "unita": "qb"
+   },
+   {
+    "nome": "sale marino",
+    "dose": 0,
+    "unita": "qb"
+   }
+  ],
+  "testo": "Frullare le mandorle, non troppo fini. Mescolarle in una ciotola con la farina e lo zucchero. Aggiungere il burro a pezzi, l'uovo, il miele (circa 2 cucchiai), un pizzico di bicarbonato e uno di sale. Amalgamare a mano e lasciar riposare l'impasto in frigo. Stenderlo alto 6-8 millimetri e tagliare i biscotti con gli stampini. Cuocere in forno statico a 200°C per 13 minuti, o a 180°C per 16, finché cominciano a dorarsi. Il miele non va dato ai bambini sotto l'anno.",
+  "prima": "Impasto: almeno 1 ora in frigo"
  }
 ]

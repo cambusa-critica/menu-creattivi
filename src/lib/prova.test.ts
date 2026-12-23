@@ -15,6 +15,8 @@ describe('dati', () => {
     for (const r of RICETTE) for (const i of r.ingredienti) expect(ingrediente(i.nome), i.nome).toBeDefined()
     for (const r of RICETTE) expect(r.mesi.length, r.nome).toBeGreaterThan(0)
     expect(ricetta('pane-integrale')).toBeDefined()
+    // dosi totali solo per salse, impasti e dolci, che nella settimana non entrano
+    for (const r of RICETTE) expect(!!r.resa, r.nome).toBe(r.categoria === 'base' || r.categoria === 'dolce')
   })
 })
 

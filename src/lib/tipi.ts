@@ -1,4 +1,4 @@
-export type Categoria = 'primo' | 'secondo' | 'contorno' | 'piatto_unico' | 'pane'
+export type Categoria = 'primo' | 'secondo' | 'contorno' | 'piatto_unico' | 'pane' | 'base' | 'dolce'
 export type Fascia = '1-3' | '4-6' | '7-10' | '11-14' | '15-17' | 'adulto' | '60+'
 export type Tempo = 'no' | 'veloce' | 'calma'
 export type Momento = 'pranzo' | 'cena'
@@ -20,9 +20,11 @@ export interface Ricetta {
   minuti: number
   mesi: number[]
   forno: boolean
-  /** dosi per la persona di riferimento: una bambina di 10 anni */
+  /** dosi per la persona di riferimento (una bambina di 10 anni), oppure totali se c'è `resa` */
   ingredienti: Dose[]
   testo: string
+  /** salse, impasti e dolci: le dosi sono totali per questa quantità e non entrano nella settimana */
+  resa?: string
   notaStagione?: string
   /** avvertenza da mostrare nella ricetta */
   nota?: string

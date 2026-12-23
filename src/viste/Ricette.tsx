@@ -18,7 +18,7 @@ export function VistaRicette({ mese, nomeMese, vegetariana, esclusi, riammetti, 
   })
   return (
     <>
-      <div className="titolo"><h1>Le ricette</h1><p>{lista.length} {lista.length === 1 ? 'piatto' : 'piatti'}{vegetariana && ' senza carne e pesce'}</p></div>
+      <div className="titolo"><h1>Le ricette</h1><p>{lista.length} {lista.length === 1 ? 'ricetta' : 'ricette'}{vegetariana && ' senza carne e pesce'}</p></div>
       <div className="filtri">
         <input type="search" placeholder="Piatto o ingrediente" aria-label="Cerca un piatto o un ingrediente" value={cerca} onChange={(e) => setCerca(e.target.value)} />
         <select aria-label="Tempo" value={tempo} onChange={(e) => setTempo(e.target.value as typeof tempo)}>
@@ -27,7 +27,7 @@ export function VistaRicette({ mese, nomeMese, vegetariana, esclusi, riammetti, 
         <label className="scelta"><input type="checkbox" checked={stagione} onChange={(e) => setStagione(e.target.checked)} />Solo di stagione ({nomeMese})</label>
       </div>
       {!lista.length && <p>Nessun piatto con questi filtri. Prova a togliere «Solo di stagione».</p>}
-      {(['piatto_unico', 'primo', 'secondo', 'contorno'] as Categoria[]).map((c) => {
+      {(['piatto_unico', 'primo', 'secondo', 'contorno', 'base', 'dolce'] as Categoria[]).map((c) => {
         const qui = lista.filter((r) => r.categoria === c).sort((a, b) => a.nome.localeCompare(b.nome, 'it'))
         return qui.length > 0 && (
           <section className="ricettario" key={c}><h2>{CATEGORIE[c]}</h2>
