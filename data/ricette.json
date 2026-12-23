@@ -12941,52 +12941,54 @@
    12
   ],
   "forno": false,
-  "resa": "4 persone",
+  "resa": "un mazzo di prezzemolo",
   "ingredienti": [
    {
     "nome": "prezzemolo",
-    "dose": 50,
-    "unita": "gr"
+    "dose": 1,
+    "unita": "mazzo"
+   },
+   {
+    "nome": "olio EVO",
+    "dose": 100,
+    "unita": "ml"
    },
    {
     "nome": "noci",
-    "dose": 25,
-    "unita": "gr"
-   },
-   {
-    "nome": "pan grattato",
-    "dose": 20,
-    "unita": "gr"
-   },
-   {
-    "nome": "capperi",
     "dose": 15,
     "unita": "gr"
    },
    {
-    "nome": "acciughe",
-    "dose": 10,
-    "unita": "gr",
-    "facoltativo": true
+    "nome": "pan grattato",
+    "dose": 15,
+    "unita": "gr"
    },
    {
-    "nome": "limone",
-    "dose": 0,
-    "unita": "qb"
-   },
-   {
-    "nome": "olio EVO",
-    "dose": 80,
-    "unita": "ml"
-   },
-   {
-    "nome": "aglio",
+    "nome": "capperi",
     "dose": 0,
     "unita": "qb",
     "facoltativo": true
    },
    {
-    "nome": "aceto",
+    "nome": "cipolline sott'aceto",
+    "dose": 0,
+    "unita": "qb",
+    "facoltativo": true
+   },
+   {
+    "nome": "acciughe",
+    "dose": 0,
+    "unita": "qb",
+    "facoltativo": true
+   },
+   {
+    "nome": "limone",
+    "dose": 0,
+    "unita": "qb",
+    "facoltativo": true
+   },
+   {
+    "nome": "aglio",
     "dose": 0,
     "unita": "qb",
     "facoltativo": true
@@ -12998,8 +13000,7 @@
     "facoltativo": true
    }
   ],
-  "testo": "Lavare e asciugare il prezzemolo e togliere i gambi più duri. Frullare tutto fino alla consistenza che si preferisce, dosando limone, olio e noci assaggiando. Al posto delle noci vanno bene le nocciole. Un goccio di aceto, o qualche cipollina o cetriolino sottaceto, la rende più morbida.",
-  "daRivedere": "Dosi indicative, da provare."
+  "testo": "Lavare e asciugare il prezzemolo e togliere i gambi più duri. Frullarlo con olio abbondante, poche noci e un po' di pan grattato. Serve anche una parte acida, senza esagerare: capperi o qualche cipollina sott'aceto, oppure un po' di limone. Chi vuole aggiunge qualche acciuga e un pizzico d'aglio. Frullare fino alla consistenza che si preferisce e assaggiare prima di salare. Le dosi di olio, noci e pan grattato sono indicative: ci si regola a occhio. Al posto delle noci vanno bene le nocciole."
  },
  {
   "nome": "Besciamella",

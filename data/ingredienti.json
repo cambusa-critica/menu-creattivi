@@ -233,6 +233,15 @@
   "nonComprare": false
  },
  {
+  "nome": "Cipolline sott'aceto",
+  "reparto": "Conserve",
+  "carnePesce": false,
+  "allergeni": [
+   "solfiti"
+  ],
+  "nonComprare": false
+ },
+ {
   "nome": "Cipollotti",
   "reparto": "Fresco",
   "carnePesce": false,
