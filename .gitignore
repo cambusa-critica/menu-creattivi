@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.keystore
+*.jks
+*.p12
+*.pem
+keystore.properties
+.env*
+*.apk
+*.aab
+.DS_Store

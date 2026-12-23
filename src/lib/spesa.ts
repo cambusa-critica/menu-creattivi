@@ -1,0 +1,46 @@
+import { ingrediente, ingredientiPer, ricetta } from './dati'
+import { doseFamiglia, scriviDose } from './famiglia'
+import type { Famiglia, Pasto } from './tipi'
+
+export interface Voce { chiave: string; nome: string; quanto: string; reparto: string; per: string[] }
+
+const REPARTI: Record<string, string> = {
+  Fresco: 'Frutta e verdura', 'Carne-Pesce': 'Carne e pesce', Frigo: 'Banco frigo', Pane: 'Pane',
+  Secco: 'Pasta, riso e dispensa', Conserve: 'Scatolame e conserve', Condimenti: 'Condimenti e aromi', Altro: 'Altro',
+}
+export const ORDINE = Object.values(REPARTI)
+
+/** Somma tutta la settimana e arrotonda solo alla fine: con poche persone arrotondare a ogni pasto gonfierebbe la spesa. */
+export function listaSpesa(settimana: Pasto[], f: Famiglia): Voce[] {
+  const somme = new Map<string, { nome: string; unita: string; dose: number; reparto: string; per: Set<string> }>()
+  for (const id of settimana.flatMap((p) => p.piatti)) {
+    const r = ricetta(id)
+    for (const i of r ? ingredientiPer(r, f) : []) {
+      const info = ingrediente(i.nome)
+      if (info?.nonComprare) continue
+      const k = `${i.nome.toLowerCase()}|${i.unita}`
+      const v = somme.get(k) ?? { nome: info?.nome ?? i.nome, unita: i.unita, dose: 0, reparto: REPARTI[info?.reparto ?? 'Altro'] ?? 'Altro', per: new Set() }
+      v.dose += doseFamiglia(i.dose, i.unita, i.nome, f)
+      v.per.add(r!.nome)
+      somme.set(k, v)
+    }
+  }
+  // un «q.b.» non serve se lo stesso ingrediente è già in lista con la quantità
+  for (const [k, v] of somme) {
+    if (v.unita !== 'qb') continue
+    const altra = [...somme].find(([k2]) => k2 !== k && k2.startsWith(`${k.split('|')[0]}|`))
+    if (altra) { v.per.forEach((n) => altra[1].per.add(n)); somme.delete(k) }
+  }
+  return [...somme].map(([k, v]) => {
+    // aromi, sale ed erbe fresche in quantità minime: in casa si comprano o si hanno già, non si pesano
+    const poco = v.unita !== 'spicchio' && v.unita !== 'unità' && v.dose < (v.reparto === REPARTI.Condimenti ? 15 : v.reparto === REPARTI.Fresco ? 6 : 0)
+    const quanto = poco ? 'q.b.' : scriviDose(v.dose, v.unita)
+    // la quantità è nella chiave: se cambia il menù e ne serve di più, la voce torna da comprare
+    return { chiave: `${k}|${quanto}`, nome: v.nome, quanto, reparto: v.reparto, per: [...v.per] }
+  }).sort((a, b) => ORDINE.indexOf(a.reparto) - ORDINE.indexOf(b.reparto) || a.nome.localeCompare(b.nome, 'it'))
+}
+
+export const testoSpesa = (voci: Voce[]) =>
+  ORDINE.filter((r) => voci.some((v) => v.reparto === r))
+    .map((r) => `${r.toUpperCase()}\n${voci.filter((v) => v.reparto === r).map((v) => `- ${v.nome}: ${v.quanto}`).join('\n')}`)
+    .join('\n\n')

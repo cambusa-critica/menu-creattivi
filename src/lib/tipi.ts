@@ -1,0 +1,62 @@
+export type Categoria = 'primo' | 'secondo' | 'contorno' | 'piatto_unico' | 'pane'
+export type Fascia = '1-3' | '4-6' | '7-10' | '11-14' | '15-17' | 'adulto' | '60+'
+export type Tempo = 'no' | 'veloce' | 'calma'
+export type Momento = 'pranzo' | 'cena'
+
+export interface Dose {
+  nome: string
+  dose: number
+  unita: string
+  /** si può togliere senza rovinare il piatto: per una famiglia vegetariana, se è carne o pesce, si toglie */
+  facoltativo?: boolean
+}
+
+export interface Ricetta {
+  id: string
+  nome: string
+  categoria: Categoria
+  etichette: string[]
+  /** preparazione e cottura; ammolli e lievitazioni sono in `prima` e non si contano */
+  minuti: number
+  mesi: number[]
+  forno: boolean
+  /** dosi per la persona di riferimento: una bambina di 10 anni */
+  ingredienti: Dose[]
+  testo: string
+  notaStagione?: string
+  /** avvertenza da mostrare nella ricetta */
+  nota?: string
+  /** piatti quasi uguali: in una settimana se ne propone uno solo per gruppo */
+  gruppi?: string[]
+  /** età per cui il piatto è sconsigliato: se ce n'è una in famiglia non si propone */
+  nonPer?: Fascia[]
+  /** cosa va fatto molto prima (ammollo, lievitazione) */
+  prima?: string
+  /** ricetta della vecchia app o nuova, non ancora provata: che cosa controllare */
+  daRivedere?: string
+}
+
+export interface Ingrediente {
+  nome: string
+  reparto: string
+  carnePesce: boolean
+  allergeni: string[]
+  nonComprare: boolean
+}
+
+export interface Famiglia {
+  persone: Partial<Record<Fascia, number>>
+  vegetariana: boolean
+}
+
+export interface Pasto {
+  giorno: number
+  momento: Momento
+  tempo: Exclude<Tempo, 'no'>
+  /** id delle ricette, nell'ordine in cui si servono */
+  piatti: string[]
+  /** true = non cambia quando si rifà la settimana */
+  fisso?: boolean
+}
+
+export type Ritmo = Record<Momento, Tempo>[]

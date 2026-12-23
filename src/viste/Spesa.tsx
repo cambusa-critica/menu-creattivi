@@ -1,0 +1,45 @@
+import { useMemo, useState } from 'react'
+import { ORDINE, listaSpesa, testoSpesa } from '../lib/spesa'
+import type { Famiglia, Pasto } from '../lib/tipi'
+
+export function VistaSpesa({ settimana, famiglia, presi, setPresi }: {
+  settimana: Pasto[]; famiglia: Famiglia; presi: string[]; setPresi: (p: string[]) => void
+}) {
+  const voci = useMemo(() => listaSpesa(settimana, famiglia), [settimana, famiglia])
+  const [esito, setEsito] = useState('')
+  const mancano = voci.filter((v) => !presi.includes(v.chiave))
+  if (!voci.length) return <div className="titolo"><h1>La spesa</h1><p>La lista si scrive da sola quando <a href="#settimana">prepari la settimana</a>.</p></div>
+
+  const segna = (k: string) => {
+    const attuali = presi.filter((p) => voci.some((v) => v.chiave === p))
+    setPresi(attuali.includes(k) ? attuali.filter((p) => p !== k) : [...attuali, k])
+  }
+  const copia = async () => {
+    try { await navigator.clipboard.writeText(testoSpesa(mancano)); setEsito('Copiata: puoi incollarla in un messaggio.') }
+    catch { setEsito('Il browser non permette di copiare.') }
+  }
+  return (
+    <>
+      <div className="titolo"><h1>La spesa</h1><p>{mancano.length ? `Mancano ${mancano.length} cose su ${voci.length}.` : 'Hai preso tutto.'}</p></div>
+      <div className="azioni">
+        <button className="principale" disabled={!mancano.length} onClick={copia}>Copia quello che manca</button>
+        <span role="status">{esito}</span>
+      </div>
+      <div className="reparti">
+        {ORDINE.map((r) => {
+          const qui = voci.filter((v) => v.reparto === r)
+          return qui.length > 0 && (
+            <section key={r}><h2>{r}</h2>
+              <ul>{qui.map((v) => (
+                <li key={v.chiave}><label>
+                  <input type="checkbox" checked={presi.includes(v.chiave)} onChange={() => segna(v.chiave)} />
+                  <span><b>{v.nome}</b>{v.per.length <= 4 && v.per[0] !== v.nome && <small>{v.per.join(', ')}</small>}</span><em>{v.quanto}</em>
+                </label></li>
+              ))}</ul>
+            </section>
+          )
+        })}
+      </div>
+    </>
+  )
+}

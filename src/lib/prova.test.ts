@@ -1,0 +1,107 @@
+import { describe, expect, it } from 'vitest'
+import { RICETTE, VELOCE, ingrediente, ingredientiPer, ricetta, vegetariana } from './dati'
+import { FAMIGLIA_INIZIALE, doseFamiglia, scriviDose } from './famiglia'
+import { RITMO_INIZIALE, alternative, possibili, preparaSettimana } from './settimana'
+import { listaSpesa } from './spesa'
+import type { Famiglia, Ritmo } from './tipi'
+
+const casuale = (seme: number) => () => { seme = (seme * 16807) % 2147483647; return seme / 2147483647 }
+const piena: Ritmo = RITMO_INIZIALE.map((_, g) => ({ pranzo: g > 4 ? 'calma' : 'veloce', cena: 'veloce' }))
+const veg: Famiglia = { ...FAMIGLIA_INIZIALE, vegetariana: true }
+
+describe('dati', () => {
+  it('id unici e ingredienti tutti conosciuti', () => {
+    expect(new Set(RICETTE.map((r) => r.id)).size).toBe(RICETTE.length)
+    for (const r of RICETTE) for (const i of r.ingredienti) expect(ingrediente(i.nome), i.nome).toBeDefined()
+    for (const r of RICETTE) expect(r.mesi.length, r.nome).toBeGreaterThan(0)
+    expect(ricetta('pane-integrale')).toBeDefined()
+  })
+})
+
+describe('settimana', () => {
+  it('in ogni mese: di stagione, veloce quando serve, senza ripetizioni nella settimana iniziale', () => {
+    for (let mese = 1; mese <= 12; mese++) for (let s = 1; s <= 30; s++) {
+      const x = { famiglia: FAMIGLIA_INIZIALE, mese, esclusi: [] }
+      const sett = preparaSettimana(RITMO_INIZIALE, x, [], casuale(s * 97 + mese))
+      expect(sett).toHaveLength(8)
+      const ids = sett.flatMap((p) => p.piatti).filter((id) => id !== 'pane-integrale')
+      expect(new Set(ids).size).toBe(ids.length)
+      for (const p of sett) {
+        const piatti = p.piatti.map((id) => ricetta(id)!)
+        expect(piatti.some((r) => r.categoria === 'secondo' || r.categoria === 'piatto_unico')).toBe(true)
+        expect(piatti.some((r) => r.categoria === 'contorno')).toBe(true)
+        for (const r of piatti) {
+          expect(r.mesi).toContain(mese)
+          if (p.tempo === 'veloce') expect(r.minuti).toBeLessThanOrEqual(VELOCE)
+        }
+      }
+    }
+  })
+  it('mai cous cous, bulgur o farro in due pasti di fila', () => {
+    const cereali = (p: { piatti: string[] }) => p.piatti.some((id) => /cous-cous|bulgur|farro/.test(id))
+    let vicini = 0
+    for (let s = 1; s <= 200; s++) {
+      const sett = preparaSettimana(RITMO_INIZIALE, { famiglia: FAMIGLIA_INIZIALE, mese: 12, esclusi: [] }, [], casuale(s * 31))
+      vicini += sett.filter((p, i) => i > 0 && cereali(p) && cereali(sett[i - 1])).length
+    }
+    expect(vicini).toBe(0)
+  })
+  it('famiglia vegetariana: mai carne o pesce, anche con 14 pasti', () => {
+    for (let mese = 1; mese <= 12; mese++) {
+      const sett = preparaSettimana(piena, { famiglia: veg, mese, esclusi: [] }, [], casuale(mese))
+      expect(sett).toHaveLength(14)
+      for (const id of sett.flatMap((p) => p.piatti)) expect(vegetariana(ricetta(id)!), id).toBe(true)
+    }
+  })
+  it('due piatti quasi uguali non capitano nella stessa settimana', () => {
+    for (let mese = 1; mese <= 12; mese++) for (let s = 1; s <= 100; s++) {
+      const sett = preparaSettimana(RITMO_INIZIALE, { famiglia: FAMIGLIA_INIZIALE, mese, esclusi: [] }, [], casuale(s * 53 + mese))
+      const gruppi = sett.flatMap((p) => p.piatti).flatMap((id) => ricetta(id)!.gruppi ?? [])
+      expect(new Set(gruppi).size, `mese ${mese}: ${gruppi}`).toBe(gruppi.length)
+    }
+  })
+  it('pesce spada e palombo mai proposti se ci sono bambini di 1-3 anni', () => {
+    const piccoli: Famiglia = { persone: { adulto: 2, '1-3': 1 }, vegetariana: false }
+    for (const tempo of ['veloce', 'calma'] as const) {
+      const nomi = (famiglia: Famiglia) => possibili('secondo', tempo, { famiglia, mese: 7, esclusi: [] }).map((r) => r.nome).filter((n) => /spada|Palombo/.test(n))
+      expect(nomi(piccoli)).toEqual([])
+      expect(nomi(FAMIGLIA_INIZIALE).length).toBeGreaterThan(0)
+    }
+  })
+  it('zucchine ripiene: per i vegetariani si propongono, senza acciughe', () => {
+    const z = ricetta('zucchine-ripiene')!
+    expect(vegetariana(z)).toBe(true)
+    expect(ingredientiPer(z, veg).some((i) => i.nome === 'acciughe')).toBe(false)
+    expect(ingredientiPer(z, FAMIGLIA_INIZIALE).some((i) => i.nome === 'acciughe')).toBe(true)
+    const p = { giorno: 0, momento: 'cena' as const, tempo: 'calma' as const, piatti: [z.id] }
+    expect(listaSpesa([p], veg).some((v) => v.nome === 'Acciughe')).toBe(false)
+  })
+  it('tiene i pasti fissati e non propone gli esclusi', () => {
+    const x = { famiglia: FAMIGLIA_INIZIALE, mese: 12, esclusi: [] as string[] }
+    const a = preparaSettimana(RITMO_INIZIALE, x, [], casuale(5))
+    a[2].fisso = true
+    const esclusi = a[0].piatti.filter((id) => id !== 'pane-integrale')
+    const b = preparaSettimana(RITMO_INIZIALE, { ...x, esclusi }, a, casuale(6))
+    expect(b[2]).toEqual(a[2])
+    for (const id of esclusi) expect(b.flatMap((p) => p.piatti)).not.toContain(id)
+    expect(alternative(b, b[0], b[0].piatti[0], x).every((r) => r.minuti <= VELOCE)).toBe(true)
+  })
+})
+
+describe('dosi e spesa', () => {
+  it('somma età diverse', () => {
+    expect(doseFamiglia(100, 'gr', 'pasta', FAMIGLIA_INIZIALE)).toBeCloseTo(355)
+    expect(doseFamiglia(1, 'unità', 'uova', FAMIGLIA_INIZIALE)).toBeCloseTo(2.95)
+    expect(scriviDose(1010, 'gr')).toBe('1,05 kg')
+    expect(scriviDose(0.8, 'spicchio')).toBe('1 spicchio')
+    expect(scriviDose(995, 'gr')).toBe('1 kg')
+  })
+  it('somma i pasti e arrotonda una volta sola', () => {
+    const p = { giorno: 0, momento: 'cena' as const, tempo: 'calma' as const, piatti: ['pasta-al-pomodoro'] }
+    const una = listaSpesa([p], FAMIGLIA_INIZIALE)
+    const due = listaSpesa([p, { ...p, giorno: 1 }], FAMIGLIA_INIZIALE)
+    expect(una.length).toBe(due.length)
+    expect(una.some((v) => v.nome === 'Acqua')).toBe(false)
+    expect(due.find((v) => v.nome === 'Aglio')?.quanto ?? '1 spicchio').toMatch(/spicch|q\.b/)
+  })
+})
