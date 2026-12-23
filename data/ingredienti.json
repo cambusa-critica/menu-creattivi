@@ -290,6 +290,13 @@
   "nonComprare": false
  },
  {
+  "nome": "Curcuma",
+  "reparto": "Condimenti",
+  "carnePesce": false,
+  "allergeni": [],
+  "nonComprare": false
+ },
+ {
   "nome": "Curry",
   "reparto": "Condimenti",
   "carnePesce": false,
@@ -569,6 +576,13 @@
   "nonComprare": false
  },
  {
+  "nome": "Lenticchie gialle decorticate",
+  "reparto": "Secco",
+  "carnePesce": false,
+  "allergeni": [],
+  "nonComprare": false
+ },
+ {
   "nome": "Lenticchie in scatola",
   "reparto": "Conserve",
   "carnePesce": false,
@@ -683,13 +697,6 @@
  },
  {
   "nome": "Olio EVO",
-  "reparto": "Condimenti",
-  "carnePesce": false,
-  "allergeni": [],
-  "nonComprare": false
- },
- {
-  "nome": "Olio per friggere",
   "reparto": "Condimenti",
   "carnePesce": false,
   "allergeni": [],
@@ -1044,6 +1051,13 @@
  },
  {
   "nome": "Riso",
+  "reparto": "Secco",
+  "carnePesce": false,
+  "allergeni": [],
+  "nonComprare": false
+ },
+ {
+  "nome": "Riso basmati",
   "reparto": "Secco",
   "carnePesce": false,
   "allergeni": [],

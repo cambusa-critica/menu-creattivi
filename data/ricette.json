@@ -7900,7 +7900,10 @@
     "unita": "gr"
    }
   ],
-  "testo": "Bollire e scolare il riso. Unire le lenticchie saltate in padella con l'aglio. Aggiungere il prezzemolo fresco tritato."
+  "testo": "Bollire e scolare il riso. Unire le lenticchie saltate in padella con l'aglio. Aggiungere il prezzemolo fresco tritato.",
+  "gruppi": [
+   "riso-lenticchie"
+  ]
  },
  {
   "nome": "Riso gratinato",
@@ -9584,7 +9587,7 @@
    "UOVA",
    "VERDURA"
   ],
-  "minuti": 70,
+  "minuti": 75,
   "mesi": [
    6,
    7,
@@ -9610,7 +9613,7 @@
    },
    {
     "nome": "parmigiano",
-    "dose": 10.0,
+    "dose": 15,
     "unita": "gr"
    },
    {
@@ -9639,13 +9642,16 @@
     "unita": "qb"
    },
    {
-    "nome": "olio per friggere",
-    "dose": 0.0,
-    "unita": "qb"
+    "nome": "olio EVO",
+    "dose": 5,
+    "unita": "ml"
    }
   ],
-  "testo": "Riscaldare il forno a 200°C. Tagliare le melanzane a metà e infornare per 20 minuti. Quando sono morbide, prelevare la polpa e metterla in una terrina. Schiacciare con una forchetta e unire gli altri ingredienti. Formare delle palline grosse come noci, passarle nel pangrattato e cuocerle al forno o friggerle. Si possono servire con un sugo di pomodoro.",
-  "daRivedere": "20 minuti di forno per le melanzane a metà sembrano pochi. Tempo stimato."
+  "testo": "Scaldare il forno a 200°C. Tagliare le melanzane a metà, incidere la polpa e infornarle per 30-35 minuti, finché sono morbide. Prelevare la polpa con un cucchiaio, tritarla e lasciarla scolare qualche minuto. Unire il grana, le uova, metà del pan grattato, l'aglio, il basilico e il prezzemolo tritati, sale e pepe. Formare delle palline grosse come noci, passarle nel pan grattato rimasto, disporle su una teglia con carta da forno e irrorarle con l'olio. Cuocere 20 minuti, girandole a metà. Si possono anche friggere, o servire con un sugo di pomodoro.",
+  "daRivedere": "Ricetta della vecchia app corretta: più grana, melanzane in forno più a lungo, cottura al forno. Da provare in cucina.",
+  "gruppi": [
+   "polpette-verdura"
+  ]
  },
  {
   "nome": "Pomodori gratinati",
@@ -11978,7 +11984,10 @@
    }
   ],
   "testo": "Sciacquare le lenticchie: quelle rosse decorticate non hanno bisogno di ammollo. Rosolare nell'olio la cipolla, l'aglio e lo zenzero tritati, unire il curry e dopo mezzo minuto i pelati schiacciati e le lenticchie. Coprire con il triplo di acqua e cuocere 15-18 minuti, finché si disfano. Aggiungere il latte di cocco e il sale e cuocere altri 3 minuti. Intanto lessare il riso e servirlo accanto.",
-  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina."
+  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina.",
+  "gruppi": [
+   "riso-lenticchie"
+  ]
  },
  {
   "nome": "Tacos da comporre a tavola",
@@ -12805,5 +12814,162 @@
   ],
   "testo": "Tagliare le melanzane a metà per il lungo e svuotarle, lasciando un centimetro di polpa attorno alla buccia. Scottarle in padella con un po' d'olio, un paio di minuti per lato, e metterle da parte. Nella stessa padella cuocere la polpa a dadini per 8-10 minuti, poi lasciarla intiepidire. Mescolarla con la carne trita, il pan grattato, il grana, sale e pepe e riempire le melanzane. In una pentola larga scaldare l'olio rimasto con l'aglio, unire i pelati schiacciati e il basilico e cuocere 10 minuti. Sistemare le melanzane nel sugo con il ripieno verso l'alto, coprire e cuocere a fuoco basso per 35-40 minuti, bagnandole ogni tanto con il sugo.",
   "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina."
+ },
+ {
+  "nome": "Riso basmati con lenticchie gialle",
+  "categoria": "piatto_unico",
+  "etichette": [
+   "LEGUMI",
+   "RISO"
+  ],
+  "minuti": 35,
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "forno": false,
+  "ingredienti": [
+   {
+    "nome": "riso basmati",
+    "dose": 70,
+    "unita": "gr"
+   },
+   {
+    "nome": "lenticchie gialle decorticate",
+    "dose": 45,
+    "unita": "gr"
+   },
+   {
+    "nome": "cipolla bianca",
+    "dose": 25,
+    "unita": "gr"
+   },
+   {
+    "nome": "carote",
+    "dose": 30,
+    "unita": "gr"
+   },
+   {
+    "nome": "curcuma",
+    "dose": 0.5,
+    "unita": "gr"
+   },
+   {
+    "nome": "cumino",
+    "dose": 0.35,
+    "unita": "gr"
+   },
+   {
+    "nome": "limone",
+    "dose": 0.2,
+    "unita": "unità"
+   },
+   {
+    "nome": "prezzemolo",
+    "dose": 0.7,
+    "unita": "gr"
+   },
+   {
+    "nome": "olio EVO",
+    "dose": 5,
+    "unita": "ml"
+   },
+   {
+    "nome": "acqua",
+    "dose": 270,
+    "unita": "ml"
+   },
+   {
+    "nome": "sale marino",
+    "dose": 0.6,
+    "unita": "gr"
+   }
+  ],
+  "testo": "Sciacquare le lenticchie e il riso, separatamente, finché l'acqua è limpida: le lenticchie decorticate non hanno bisogno di ammollo. Far appassire nell'olio la cipolla e le carote a dadini piccoli, unire la curcuma e il cumino e mescolare mezzo minuto. Aggiungere le lenticchie e l'acqua calda e cuocere coperto per 8-10 minuti. Unire il riso e il sale, coprire e cuocere a fuoco basso altri 10-12 minuti senza mescolare, finché l'acqua è assorbita; se serve aggiungerne poca, calda. Spegnere, lasciar riposare 5 minuti e sgranare con una forchetta. Condire con il succo di limone e il prezzemolo tritato.",
+  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina.",
+  "gruppi": [
+   "riso-lenticchie"
+  ]
+ },
+ {
+  "nome": "Polpette di zucchine e ricotta",
+  "categoria": "secondo",
+  "etichette": [
+   "FORMAGGIO",
+   "VERDURA"
+  ],
+  "minuti": 50,
+  "mesi": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "forno": true,
+  "ingredienti": [
+   {
+    "nome": "zucchine",
+    "dose": 120,
+    "unita": "gr"
+   },
+   {
+    "nome": "ricotta",
+    "dose": 50,
+    "unita": "gr"
+   },
+   {
+    "nome": "parmigiano",
+    "dose": 10,
+    "unita": "gr"
+   },
+   {
+    "nome": "uova",
+    "dose": 0.2,
+    "unita": "unità"
+   },
+   {
+    "nome": "pan grattato",
+    "dose": 22,
+    "unita": "gr"
+   },
+   {
+    "nome": "menta",
+    "dose": 0.35,
+    "unita": "gr"
+   },
+   {
+    "nome": "olio EVO",
+    "dose": 5,
+    "unita": "ml"
+   },
+   {
+    "nome": "sale marino",
+    "dose": 0.5,
+    "unita": "gr"
+   },
+   {
+    "nome": "pepe",
+    "dose": 0,
+    "unita": "qb"
+   }
+  ],
+  "testo": "Scaldare il forno a 200°C. Grattugiare le zucchine con i fori grossi, salarle, lasciarle 10 minuti in uno scolapasta e strizzarle molto bene con le mani: è il passaggio che tiene insieme le polpette. Far scolare anche la ricotta. Mescolare zucchine, ricotta, parmigiano, uova, metà del pan grattato, la menta tritata e il pepe; se l'impasto è troppo morbido aggiungere altro pan grattato. Formare delle polpette, passarle nel pan grattato rimasto, disporle su una teglia con carta da forno e irrorarle con l'olio. Cuocere 20-25 minuti, girandole a metà. Si possono cuocere anche in padella, 4 minuti per lato.",
+  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina.",
+  "gruppi": [
+   "polpette-verdura"
+  ]
  }
 ]

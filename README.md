@@ -22,7 +22,7 @@ sconsigliato, `facoltativo` un ingrediente che si può togliere, `daRivedere` un
 Le dosi sono per una bambina di 10 anni; i coefficienti per età vengono dai LARN 2024 (SINU), con il calcolo in
 `src/lib/larn.test.ts`. I minuti sono preparazione e cottura; ammolli e lievitazioni sono indicati a parte (`prima`).
 
-Da fare: provare in cucina le ricette con `daRivedere` (10 della vecchia app e 42 nuove), uso senza rete.
+Da fare: provare in cucina le ricette con `daRivedere` (10 della vecchia app e 44 nuove), uso senza rete.
 
 ## Licenze
 
