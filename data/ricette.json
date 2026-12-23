@@ -12954,6 +12954,11 @@
     "unita": "ml"
    },
    {
+    "nome": "limone",
+    "dose": 1,
+    "unita": "unità"
+   },
+   {
     "nome": "noci",
     "dose": 15,
     "unita": "gr"
@@ -12982,12 +12987,6 @@
     "facoltativo": true
    },
    {
-    "nome": "limone",
-    "dose": 0,
-    "unita": "qb",
-    "facoltativo": true
-   },
-   {
     "nome": "aglio",
     "dose": 0,
     "unita": "qb",
@@ -13000,7 +12999,7 @@
     "facoltativo": true
    }
   ],
-  "testo": "Lavare e asciugare il prezzemolo e togliere i gambi più duri. Frullarlo con olio abbondante, poche noci e un po' di pan grattato. Serve anche una parte acida, senza esagerare: capperi o qualche cipollina sott'aceto, oppure un po' di limone. Chi vuole aggiunge qualche acciuga e un pizzico d'aglio. Frullare fino alla consistenza che si preferisce e assaggiare prima di salare. Le dosi di olio, noci e pan grattato sono indicative: ci si regola a occhio. Al posto delle noci vanno bene le nocciole."
+  "testo": "Lavare e asciugare il prezzemolo e togliere i gambi più duri. Frullarlo con olio abbondante, il succo del limone, poche noci e un po' di pan grattato. A piacere aggiungere qualche acciuga, dei capperi o qualche cipollina sott'aceto, senza esagerare con la parte acida, e un pizzico d'aglio. Frullare fino alla consistenza che si preferisce e assaggiare prima di salare. Le dosi di olio, noci e pan grattato sono indicative: ci si regola a occhio. Al posto delle noci vanno bene le nocciole."
  },
  {
   "nome": "Besciamella",
