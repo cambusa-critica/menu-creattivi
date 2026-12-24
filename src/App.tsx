@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { MESI, impostaPersonali } from './lib/dati'
 import { FAMIGLIA_INIZIALE, quanti } from './lib/famiglia'
-import { useMemoria } from './lib/memoria'
+import { scriviMemoria, useMemoria } from './lib/memoria'
 import { BOZZA_VUOTA, daBozza, inBozza, inRicetta, leggi, type Bozza } from './lib/personali'
 import { RITMO_INIZIALE, alternative, mettiPiatto, preparaSettimana } from './lib/settimana'
 import type { Famiglia, Pasto, Personale, Ritmo } from './lib/tipi'
@@ -29,8 +29,8 @@ export default function App() {
   const personali = useMemo(() => (Array.isArray(salvate) ? salvate : []).map(leggi).filter((r) => !!r), [salvate])
   const mieRicette = useMemo(() => personali.map(inRicetta), [personali])
   impostaPersonali(mieRicette)
-  /** piatto aperto; con il pasto, se si arriva dalla settimana */
-  const [aperto, setAperto] = useState<{ id: string; pasto?: Pasto } | null>(null)
+  /** piatto aperto; con il pasto, se si arriva dalla settimana; con l'esito, se è appena stato salvato */
+  const [aperto, setAperto] = useState<{ id: string; pasto?: Pasto; salvata?: boolean } | null>(null)
 
   useEffect(() => {
     const cambia = () => { setPagina(daIndirizzo()); scrollTo(0, 0) }
@@ -53,10 +53,12 @@ export default function App() {
   const nuovoId = () => `mia-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
   const salva = (b: Bozza) => {
     const p = daBozza(b, nuovoId)
-    setPersonali([...personali.filter((x) => x.id !== p.id), p])
+    const tutte = [...personali.filter((x) => x.id !== p.id), p]
+    const salvata = scriviMemoria('ricette', tutte)
+    setPersonali(tutte)
     setBozza(BOZZA_VUOTA)
     location.hash = 'ricette'
-    setAperto({ id: p.id })
+    setAperto({ id: p.id, salvata })
   }
   const modifica = (p: Personale) => {
     const inCorso = bozza.id !== p.id && (bozza.nome.trim() || bozza.ingredienti.some((i) => i.nome.trim()))
@@ -118,7 +120,7 @@ export default function App() {
         o guarda il <a href="https://github.com/cambusa-critica/menu-creattivi">codice</a>.
       </footer>
       {aperto && (
-        <SchedaRicetta key={aperto.id} id={aperto.id} famiglia={famiglia} chiudi={() => setAperto(null)}
+        <SchedaRicetta key={aperto.id} id={aperto.id} salvata={aperto.salvata} famiglia={famiglia} chiudi={() => setAperto(null)}
           altre={aperto.pasto ? alternative(settimana, aperto.pasto, aperto.id, regole) : []}
           cambia={(nuovo) => sostituisci(aperto.pasto!, aperto.id, nuovo)}
           usate={settimana.flatMap((p) => p.piatti)}

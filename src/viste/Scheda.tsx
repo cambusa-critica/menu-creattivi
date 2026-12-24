@@ -6,8 +6,8 @@ import { mailProposta, testoProposta } from '../lib/personali'
 import { scarica } from '../lib/scarica'
 import type { Famiglia, Pasto, Personale, Ricetta } from '../lib/tipi'
 
-export function SchedaRicetta({ id, famiglia, altre, usate, pasti, personale, cambia, metti, modifica, cancella, escludi, chiudi }: {
-  id: string; famiglia: Famiglia; altre: Ricetta[]; usate: string[]; pasti: Pasto[]; personale?: Personale; cambia: (id: string) => void; metti: (p: Pasto) => void
+export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, personale, cambia, metti, modifica, cancella, escludi, chiudi }: {
+  id: string; salvata?: boolean; famiglia: Famiglia; altre: Ricetta[]; usate: string[]; pasti: Pasto[]; personale?: Personale; cambia: (id: string) => void; metti: (p: Pasto) => void
   modifica: () => void; cancella: () => void; escludi: () => void; chiudi: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -28,7 +28,9 @@ export function SchedaRicetta({ id, famiglia, altre, usate, pasti, personale, ca
         <button className="chiudi" onClick={chiudi}>Chiudi</button>
         <h2 id="nome-piatto">{r.nome}</h2>
         <p className="dati">{CATEGORIE[r.categoria]}{r.minuti > 0 && `, ${tempoRicetta(r)}`}{r.forno && ', serve il forno'}</p>
-        {r.mia && <p className="tua">Ricetta tua, non controllata dal team</p>}
+        {salvata && <p className="salvata" role="status"><strong>Ricetta salvata.</strong> La trovi tra «Le tue ricette», in cima alla pagina Ricette.</p>}
+        {salvata === false && <p className="avviso" role="alert"><strong>Ricetta non salvata:</strong> la memoria del browser è piena o bloccata. Scarica una copia prima di chiudere l’app, altrimenti si perde.</p>}
+        {r.mia && <p className="tua">{salvata === false ? 'Ricetta tua' : 'Tra le tue ricette'}, non controllata dal team</p>}
         {r.nota && <p className="avviso">{r.nota}</p>}
         {r.prima && <p className="avviso">{r.prima}</p>}
         <h3>Per {r.resa ?? `${n} ${n === 1 ? 'persona' : 'persone'}`}</h3>
@@ -52,20 +54,22 @@ export function SchedaRicetta({ id, famiglia, altre, usate, pasti, personale, ca
           </div>
         )}
         {personale && (
-          <div className="tua-azioni">
-            <h3>Vuoi proporla a tutti?</h3>
-            <p>Mandala al team: la prova, la controlla e, se va bene, la mette nell’app per tutti. Si apre una mail già scritta, che puoi rileggere prima di inviare.</p>
-            {personale.testo
-              ? <div className="azioni"><a className="principale" href={mailProposta(personale)}>Manda al team</a>
-                  <button className="secondario" onClick={async () => { try { await navigator.clipboard.writeText(testoProposta(personale)); setCopiata('Copiata.') } catch { setCopiata('Il browser non permette di copiare.') } }}>Copia il testo</button><span role="status">{copiata}</span></div>
-              : <p className="nota">Prima aggiungi come si fa.</p>}
-            <p className="nota">Se entra nell’app viene pubblicata con la licenza delle altre ricette (CC BY-NC-SA 4.0).</p>
+          <>
             <div className="azioni">
               <button className="secondario" onClick={modifica}>Modifica</button>
-              <button className="secondario" onClick={() => scarica([personale], id.replace(/^mia-/, 'ricetta-'))}>Salva in un file</button>
+              <button className="secondario" onClick={() => scarica([personale], id.replace(/^mia-/, 'ricetta-'))}>Scarica una copia</button>
               <button className="testo" onClick={() => { if (confirm(`Cancellare «${personale.nome}»? Non si può annullare.`)) cancella() }}>Cancella</button>
             </div>
-          </div>
+            <div className="tua-azioni">
+              <h3>Se vuoi, proponila a tutti</h3>
+              <p>Tu puoi già usarla così. Se vuoi che entri nell’app anche per gli altri, mandala al team, che la prova e la controlla. Si apre una mail già scritta, da rileggere prima di inviare.</p>
+              {personale.testo
+                ? <div className="azioni"><a className="secondario" href={mailProposta(personale)}>Manda al team</a>
+                    <button className="secondario" onClick={async () => { try { await navigator.clipboard.writeText(testoProposta(personale)); setCopiata('Copiato.') } catch { setCopiata('Il browser non permette di copiare.') } }}>Copia il testo</button><span role="status">{copiata}</span></div>
+                : <p className="nota">Prima aggiungi come si fa.</p>}
+              <p className="nota">Se entra nell’app viene pubblicata con la licenza delle altre ricette (CC BY-NC-SA 4.0).</p>
+            </div>
+          </>
         )}
         {altre.length > 0 && (
           <><h3>Oppure</h3>

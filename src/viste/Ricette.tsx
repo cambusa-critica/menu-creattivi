@@ -36,12 +36,12 @@ export function VistaRicette({ mese, nomeMese, vegetariana, esclusi, personali, 
           : <ul>{[...personali].sort((a, b) => a.nome.localeCompare(b.nome, 'it')).map((p) => { const r = ricetta(p.id); return r && <li key={p.id}><button onClick={() => apri(p.id)}><span>{r.nome}</span><small>{CATEGORIE[r.categoria]}, {tempoRicetta(r)}</small></button></li> })}</ul>}
         <div className="azioni">
           <button className="principale" onClick={scrivi}>Scrivi una ricetta</button>
-          {personali.length > 0 && <button className="secondario" onClick={() => scarica(personali, 'ricette-menu-creattivi')}>Salva in un file</button>}
+          {personali.length > 0 && <button className="secondario" onClick={() => scarica(personali, 'ricette-menu-creattivi')}>Scarica una copia</button>}
           <button className="secondario" onClick={() => file.current?.click()}>Carica da un file</button>
           <input ref={file} type="file" accept=".json,application/json" hidden onChange={(e) => { void leggi(e.target.files?.[0]); e.target.value = '' }} />
           <span role="status">{esito}</span>
         </div>
-        {personali.length > 0 && <p className="nota">Le tue ricette stanno solo su questo dispositivo: se cancelli i dati del browser si perdono. Salvale in un file per conservarle o passarle ad altri.</p>}
+        {personali.length > 0 && <p className="nota">Le tue ricette stanno solo su questo dispositivo: se cancelli i dati del browser si perdono. Scarica una copia per conservarle o passarle ad altri.</p>}
       </section>
       <div className="filtri">
         <input type="search" placeholder="Piatto o ingrediente" aria-label="Cerca un piatto o un ingrediente" value={cerca} onChange={(e) => setCerca(e.target.value)} />
