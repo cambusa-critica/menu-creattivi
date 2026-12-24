@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CATEGORIE, GIORNI, allergeni, ingredientiPer, nonControllati, tempoRicetta, ricetta } from '../lib/dati'
 import { doseFamiglia, quanti, scriviDose } from '../lib/famiglia'
 import { conStagione } from '../lib/gruppi'
-import { mailProposta, testoProposta } from '../lib/personali'
+import { EMAIL, daCondividere, linkTelegram, linkWhatsApp, mailProposta } from '../lib/personali'
 import { scarica } from '../lib/scarica'
 import type { Famiglia, Pasto, Personale, Ricetta } from '../lib/tipi'
 
@@ -14,6 +14,15 @@ export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, pers
   useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal() }, [])
   const [dove, setDove] = useState(0)
   const [copiata, setCopiata] = useState('')
+  const [scelte, setScelte] = useState(false)
+  /** Sul telefono si apre il menù del sistema; sul computer, o se non c'è, si sceglie qui. */
+  const condividi = async (p: Personale) => {
+    if (!navigator.share || !matchMedia('(pointer: coarse)').matches) return setScelte(!scelte)
+    try { await navigator.share(daCondividere(p)) } catch (e) { if ((e as Error).name !== 'AbortError') setScelte(true) }
+  }
+  const copia = async (p: Personale) => {
+    try { await navigator.clipboard.writeText(daCondividere(p).text); setCopiata('Copiato.') } catch { setCopiata('Il browser non permette di copiare.') }
+  }
   const r = ricetta(id)
   if (!r) return null
   const voci = ingredientiPer(r, famiglia)
@@ -29,7 +38,10 @@ export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, pers
         <h2 id="nome-piatto">{r.nome}</h2>
         <p className="dati">{CATEGORIE[r.categoria]}{r.minuti > 0 && `, ${tempoRicetta(r)}`}{r.forno && ', serve il forno'}</p>
         {salvata && <p className="salvata" role="status"><strong>Ricetta salvata.</strong> La trovi tra «Le tue ricette», in cima alla pagina Ricette.</p>}
-        {salvata === false && <p className="avviso" role="alert"><strong>Ricetta non salvata:</strong> la memoria del browser è piena o bloccata. Scarica una copia prima di chiudere l’app, altrimenti si perde.</p>}
+        {salvata === false && personale && (
+          <div className="avviso" role="alert"><p><strong>Ricetta non salvata:</strong> la memoria del browser è piena o bloccata. Se chiudi l’app si perde. Mettila in un file, che poi potrai ricaricare dalla pagina Ricette.</p>
+            <button className="secondario" onClick={() => scarica([personale], id.replace(/^mia-/, 'ricetta-'))}>Salva in un file</button></div>
+        )}
         {r.mia && <p className="tua">{salvata === false ? 'Ricetta tua' : 'Tra le tue ricette'}, non controllata dal team</p>}
         {r.nota && <p className="avviso">{r.nota}</p>}
         {r.prima && <p className="avviso">{r.prima}</p>}
@@ -56,16 +68,23 @@ export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, pers
         {personale && (
           <>
             <div className="azioni">
+              <button className="secondario" aria-expanded={scelte || undefined} onClick={() => void condividi(personale)}>Condividi</button>
               <button className="secondario" onClick={modifica}>Modifica</button>
-              <button className="secondario" onClick={() => scarica([personale], id.replace(/^mia-/, 'ricetta-'))}>Scarica una copia</button>
               <button className="testo" onClick={() => { if (confirm(`Cancellare «${personale.nome}»? Non si può annullare.`)) cancella() }}>Cancella</button>
             </div>
+            {scelte && (
+              <div className="azioni condividi">
+                <a className="secondario" href={linkWhatsApp(personale)} target="_blank" rel="noreferrer">WhatsApp</a>
+                <a className="secondario" href={linkTelegram(personale)} target="_blank" rel="noreferrer">Telegram</a>
+                <button className="secondario" onClick={() => void copia(personale)}>Copia il testo</button><span role="status">{copiata}</span>
+              </div>
+            )}
             <div className="tua-azioni">
               <h3>Se vuoi, proponila a tutti</h3>
               <p>Tu puoi già usarla così. Se vuoi che entri nell’app anche per gli altri, mandala al team, che la prova e la controlla. Si apre una mail già scritta, da rileggere prima di inviare.</p>
               {personale.testo
-                ? <div className="azioni"><a className="secondario" href={mailProposta(personale)}>Manda al team</a>
-                    <button className="secondario" onClick={async () => { try { await navigator.clipboard.writeText(testoProposta(personale)); setCopiata('Copiato.') } catch { setCopiata('Il browser non permette di copiare.') } }}>Copia il testo</button><span role="status">{copiata}</span></div>
+                ? <><div className="azioni"><a className="secondario" href={mailProposta(personale)}>Manda al team</a></div>
+                    <p className="nota">Se la mail non si apre, usa «Condividi» e manda il testo a {EMAIL}.</p></>
                 : <p className="nota">Prima aggiungi come si fa.</p>}
               <p className="nota">Se entra nell’app viene pubblicata con la licenza delle altre ricette (CC BY-NC-SA 4.0).</p>
             </div>

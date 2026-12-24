@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { INGREDIENTI, RICETTE, impostaPersonali, nonControllati, ricetta, vegetariana } from './dati'
 import { FAMIGLIA_INIZIALE, doseFamiglia } from './famiglia'
 import { conStagione, gruppiDa, periodo } from './gruppi'
-import { BOZZA_VUOTA, RIGA_VUOTA, daBozza, errori, inBozza, inElenco, inRicetta, leggi, leggiFile, mailProposta, scriviFile, simili, testoProposta, type Bozza } from './personali'
+import { BOZZA_VUOTA, RIGA_VUOTA, daBozza, errori, inBozza, inElenco, inRicetta, leggi, leggiFile, linkTelegram, linkWhatsApp, mailProposta, scriviFile, simili, testoCondiviso, testoProposta, type Bozza } from './personali'
 import { RITMO_INIZIALE, mettiPiatto, possibili, preparaSettimana } from './settimana'
 import { REPARTI, listaSpesa } from './spesa'
 import type { Pasto } from './tipi'
@@ -117,6 +117,17 @@ describe('ricette dell’utente', () => {
     expect(t).toContain('- Tofu affumicato: 200 g (aggiunta alla spesa, non in elenco)')
     expect(leggi(JSON.parse(t.split('\n').at(-1)!))).toEqual(mia)
     expect(mailProposta(mia)).toMatch(/^mailto:[^?]+\?subject=Ricetta/)
+  })
+  it('agli amici arriva solo la ricetta, senza dati tecnici', () => {
+    const t = testoCondiviso(mia)
+    expect(t).toMatch(/^Ceci e tofu\nTempo: 25 minuti/)
+    expect(t).toContain('- Tofu affumicato: 200 g\n')
+    expect(t).toContain('Come si fa:\nCuocere.')
+    expect(t).not.toMatch(/[{}]|mia-|dati per/)
+    expect(new URL(linkWhatsApp(mia)).searchParams.get('text')).toContain(t)
+    const tg = new URL(linkTelegram(mia)).searchParams
+    expect(tg.get('text')).toBe(t)
+    expect(tg.get('url')).toMatch(/^https:.*menu-creattivi/)
   })
   it('le ricette dell’app hanno tutte un nome diverso dagli id personali', () => {
     expect(RICETTE.some((r) => r.id.startsWith('mia-'))).toBe(false)

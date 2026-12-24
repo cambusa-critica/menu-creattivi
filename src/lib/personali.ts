@@ -116,13 +116,24 @@ export function leggiFile(contenuto: string): { ricette: Personale[]; scartate: 
 // --- invio al team
 
 const numeroIt = (n: number) => n.toLocaleString('it-IT', { maximumFractionDigits: 2 })
+const dosiPer = (p: Personale) => `Dosi per ${inRicetta(p).resa ?? `${numeroIt(p.per)} ${p.per === 1 ? 'adulto' : 'adulti'}`}:`
+const rigaDose = (i: Personale['ingredienti'][number]) => `- ${i.nome}: ${i.unita === 'qb' ? 'q.b.' : `${numeroIt(i.dose)} ${UNITA.find(([u]) => u === i.unita)![1]}`}`
+const tempo = (p: Personale) => `Tempo: ${p.minuti} minuti${p.forno ? ', serve il forno' : ''}`
+const primaDi = (p: Personale) => (p.prima ? [`Da pensare prima: ${p.prima}`] : [])
+
+/** Per il team: in fondo ci sono i dati da cui si ricostruisce la ricetta. */
 export function testoProposta(p: Personale): string {
-  const r = inRicetta(p)
   return [
-    `Ricetta: ${p.nome}`, `Categoria: ${CATEGORIE[p.categoria]}`, `Tempo: ${p.minuti} minuti${p.forno ? ', serve il forno' : ''}`, ...(p.prima ? [`Da pensare prima: ${p.prima}`] : []), '',
-    `Dosi per ${r.resa ?? `${numeroIt(p.per)} ${p.per === 1 ? 'adulto' : 'adulti'}`}:`,
-    ...p.ingredienti.map((i) => `- ${i.nome}: ${i.unita === 'qb' ? 'q.b.' : `${numeroIt(i.dose)} ${UNITA.find(([u]) => u === i.unita)![1]}`}${i.fuoriLista ? ' (aggiunta alla spesa, non in elenco)' : ''}`), '',
+    `Ricetta: ${p.nome}`, `Categoria: ${CATEGORIE[p.categoria]}`, tempo(p), ...primaDi(p), '',
+    dosiPer(p), ...p.ingredienti.map((i) => `${rigaDose(i)}${i.fuoriLista ? ' (aggiunta alla spesa, non in elenco)' : ''}`), '',
     'Come si fa:', p.testo, '', '--- dati per Menù CreAttivi (non modificare) ---', JSON.stringify(p),
   ].join('\n')
 }
+export const SITO = 'https://cambusa-critica.github.io/menu-creattivi/'
+/** Per gli amici: solo la ricetta, da leggere in una chat. */
+export const testoCondiviso = (p: Personale) => [p.nome, tempo(p), ...primaDi(p), '', dosiPer(p), ...p.ingredienti.map(rigaDose), ...(p.testo ? ['', 'Come si fa:', p.testo] : [])].join('\n')
+const FIRMA = 'Scritta con Menù CreAttivi'
+export const linkWhatsApp = (p: Personale) => `https://wa.me/?text=${encodeURIComponent(`${testoCondiviso(p)}\n\n${FIRMA}: ${SITO}`)}`
+export const linkTelegram = (p: Personale) => `https://t.me/share/url?url=${encodeURIComponent(SITO)}&text=${encodeURIComponent(testoCondiviso(p))}`
+export const daCondividere = (p: Personale) => ({ title: p.nome, text: `${testoCondiviso(p)}\n\n${FIRMA}: ${SITO}` })
 export const mailProposta = (p: Personale) => `mailto:${EMAIL}?subject=${encodeURIComponent(`Ricetta per Menù CreAttivi: ${p.nome}`)}&body=${encodeURIComponent(testoProposta(p))}`
