@@ -15,7 +15,9 @@ export interface Bozza extends Omit<Personale, 'id' | 'minuti' | 'per' | 'ingred
   id: string | null
   minuti: string
   per: string
-  ingredienti: { nome: string; dose: string; unita: string; reparto: string; carnePesce: boolean | null }[]
+  ingredienti: { nome: string; dose: string; unita: string; reparto: string; carnePesce: boolean | null
+    /** scritto tra le aggiunte alla spesa, perché manca dall'elenco */
+    aggiunta?: boolean }[]
 }
 export const RIGA_VUOTA: Bozza['ingredienti'][number] = { nome: '', dose: '', unita: 'gr', reparto: 'Secco', carnePesce: null }
 export const BOZZA_VUOTA: Bozza = { id: null, nome: '', categoria: 'secondo', minuti: '', per: '4', resa: '', ingredienti: [RIGA_VUOTA], testo: '', prima: '', forno: false, tuttoAnno: false, proponi: true }
@@ -24,6 +26,11 @@ const chiaro = (s: string) => s.trim().toLowerCase().normalize('NFD').replace(/[
 const elenco = new Map(INGREDIENTI.map((i) => [chiaro(i.nome), i]))
 /** L'ingrediente dell'elenco con questo nome, senza badare a maiuscole, accenti e spazi. */
 export const inElenco = (nome: string) => elenco.get(chiaro(nome))
+/** Fino a 3 ingredienti dell'elenco che cominciano in modo simile («zucchina» → Zucchine). */
+export function simili(nome: string): string[] {
+  const parole = chiaro(nome).split(' ').filter((p) => p.length >= 4).map((p) => p.slice(0, Math.max(4, p.length - 2)))
+  return INGREDIENTI.filter((i) => !i.nonComprare && chiaro(i.nome).split(' ').some((x) => parole.some((p) => x.startsWith(p)))).slice(0, 3).map((i) => i.nome)
+}
 const numero = (s: string) => Number(s.trim().replace(',', '.') || NaN)
 
 export function errori(b: Bozza): string[] {
@@ -32,7 +39,8 @@ export function errori(b: Bozza): string[] {
   if (!b.nome.trim()) e.push('Scrivi il nome della ricetta.')
   if (!(numero(b.minuti) > 0)) e.push('Indica quanti minuti servono.')
   if (aResa(b.categoria) ? !b.resa.trim() : !(numero(b.per) >= 1)) e.push('Indica per quanto sono le dosi.')
-  if (!righe.length) e.push('Aggiungi almeno un ingrediente.')
+  if (!righe.some((i) => inElenco(i.nome))) e.push('Aggiungi almeno un ingrediente dell’elenco.')
+  for (const i of righe) if (!i.aggiunta && !inElenco(i.nome)) e.push(`«${i.nome.trim()}» non è nell’elenco: scegline uno simile o mettilo tra le aggiunte alla spesa.`)
   for (const i of righe) if (i.unita !== 'qb' && !(numero(i.dose) > 0)) e.push(`Manca la quantità di «${i.nome.trim()}» (oppure scegli q.b.).`)
   const visti = new Set<string>()
   for (const i of righe) { const k = chiaro(i.nome); if (visti.has(k)) e.push(`«${i.nome.trim()}» compare due volte.`); visti.add(k) }
@@ -52,19 +60,18 @@ export function daBozza(b: Bozza, nuovoId: () => string): Personale {
 
 export const inBozza = (p: Personale): Bozza => ({
   ...p, minuti: String(p.minuti), per: String(p.per).replace('.', ','),
-  ingredienti: p.ingredienti.map((i) => ({ ...RIGA_VUOTA, nome: i.nome, dose: i.unita === 'qb' ? '' : String(i.dose).replace('.', ','), unita: i.unita, ...i.fuoriLista })),
+  ingredienti: p.ingredienti.map((i) => ({ ...RIGA_VUOTA, nome: i.nome, dose: i.unita === 'qb' ? '' : String(i.dose).replace('.', ','), unita: i.unita, ...i.fuoriLista, ...(i.fuoriLista && { aggiunta: true }) })),
 })
 
 /** La ricetta come la usa il resto dell'app: dosi di riferimento, gruppi alimentari e stagione ricavati dagli ingredienti. */
 export function inRicetta(p: Personale): Ricetta {
   const resa = aResa(p.categoria)
   const ingredienti = p.ingredienti.map((i) => ({ ...i, dose: resa ? i.dose : doseRiferimento(i.dose, i.unita, i.nome, p.per) }))
-  const mesi = p.tuttoAnno ? [] : mesiDa(ingredienti)
   return {
     id: p.id, nome: p.nome, categoria: p.categoria, minuti: p.minuti, forno: p.forno, testo: p.testo, ingredienti, mia: true,
     etichette: resa ? [] : gruppiDa(ingredienti),
-    // ingredienti di stagioni diverse: nessun mese in comune, si lascia tutto l'anno
-    mesi: mesi.length ? mesi : MESI.map((_, i) => i + 1),
+    // ingredienti di stagioni che non si incontrano: nessun mese, quindi non si propone e nel voto è fuori stagione
+    mesi: p.tuttoAnno || resa ? MESI.map((_, i) => i + 1) : mesiDa(ingredienti),
     ...(resa && { resa: p.resa }), ...(p.prima && { prima: p.prima }), ...(!p.proponi && { nonProporre: true }),
   }
 }
@@ -113,7 +120,7 @@ export function testoProposta(p: Personale): string {
   return [
     `Ricetta: ${p.nome}`, `Categoria: ${CATEGORIE[p.categoria]}`, `Tempo: ${p.minuti} minuti${p.forno ? ', serve il forno' : ''}`, ...(p.prima ? [`Da pensare prima: ${p.prima}`] : []), '',
     `Dosi per ${r.resa ?? `${numeroIt(p.per)} ${p.per === 1 ? 'adulto' : 'adulti'}`}:`,
-    ...p.ingredienti.map((i) => `- ${i.nome}: ${i.unita === 'qb' ? 'q.b.' : `${numeroIt(i.dose)} ${UNITA.find(([u]) => u === i.unita)![1]}`}${i.fuoriLista ? ' (non in elenco)' : ''}`), '',
+    ...p.ingredienti.map((i) => `- ${i.nome}: ${i.unita === 'qb' ? 'q.b.' : `${numeroIt(i.dose)} ${UNITA.find(([u]) => u === i.unita)![1]}`}${i.fuoriLista ? ' (aggiunta alla spesa, non in elenco)' : ''}`), '',
     'Come si fa:', p.testo, '', '--- dati per Menù CreAttivi (non modificare) ---', JSON.stringify(p),
   ].join('\n')
 }

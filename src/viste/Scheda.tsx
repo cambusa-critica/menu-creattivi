@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CATEGORIE, GIORNI, allergeni, ingredientiPer, nonControllati, tempoRicetta, ricetta } from '../lib/dati'
 import { doseFamiglia, quanti, scriviDose } from '../lib/famiglia'
+import { conStagione } from '../lib/gruppi'
 import { mailProposta, testoProposta } from '../lib/personali'
 import { scarica } from '../lib/scarica'
 import type { Famiglia, Pasto, Personale, Ricetta } from '../lib/tipi'
@@ -31,7 +32,12 @@ export function SchedaRicetta({ id, famiglia, altre, usate, pasti, personale, ca
         {r.nota && <p className="avviso">{r.nota}</p>}
         {r.prima && <p className="avviso">{r.prima}</p>}
         <h3>Per {r.resa ?? `${n} ${n === 1 ? 'persona' : 'persone'}`}</h3>
-        <ul className="ingredienti">{voci.map((i) => <li key={i.nome}><span>{i.nome}{i.facoltativo && ' (a piacere)'}</span><b>{scriviDose(r.resa ? i.dose : doseFamiglia(i.dose, i.unita, i.nome, famiglia), i.unita)}</b></li>)}</ul>
+        <ul className="ingredienti">{voci.filter((i) => !i.fuoriLista).map((i) => <li key={i.nome}><span>{i.nome}{i.facoltativo && ' (a piacere)'}</span><b>{scriviDose(r.resa ? i.dose : doseFamiglia(i.dose, i.unita, i.nome, famiglia), i.unita)}</b></li>)}</ul>
+        {voci.some((i) => i.fuoriLista) && (
+          <><h3>Aggiunte alla spesa</h3>
+            <ul className="ingredienti">{voci.filter((i) => i.fuoriLista).map((i) => <li key={i.nome}><span>{i.nome}</span><b>{scriviDose(r.resa ? i.dose : doseFamiglia(i.dose, i.unita, i.nome, famiglia), i.unita)}</b></li>)}</ul></>
+        )}
+        {r.mia && !r.mesi.length && <p className="avviso"><strong>Mai di stagione tutta insieme:</strong> {conStagione(r.ingredienti).join(', ')}. L’app non la propone da sola.</p>}
         {r.testo && <><h3>Come si fa</h3><p>{r.testo}</p></>}
         {ignoti.length > 0 && <p className="avviso"><strong>Allergeni non controllati:</strong> {ignoti.join(', ')}. L’app non conosce questi ingredienti: leggi l’etichetta.</p>}
         {r.notaStagione && <p className="nota">{r.notaStagione}</p>}

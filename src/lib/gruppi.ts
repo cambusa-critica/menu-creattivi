@@ -1,4 +1,4 @@
-import { ingrediente } from './dati'
+import { MESI, ingrediente } from './dati'
 import type { Dose } from './tipi'
 
 /**
@@ -24,3 +24,16 @@ export function gruppiDa(voci: Dose[]): string[] {
 /** I mesi in cui sono di stagione tutti gli ingredienti freschi; se non ce n'è uno in comune, elenco vuoto. */
 export const mesiDa = (voci: Dose[]) =>
   [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((m) => voci.every((v) => v.facoltativo || (ingrediente(v.nome)?.mesi?.includes(m) ?? true)))
+
+/** I mesi in parole: «da maggio a novembre», «aprile», «da settembre a febbraio». */
+export function periodo(mesi: number[]): string {
+  if (mesi.length === 12) return 'tutto l’anno'
+  const prec = (m: number) => ((m + 10) % 12) + 1
+  return mesi.filter((m) => !mesi.includes(prec(m))).map((inizio) => {
+    let fine = inizio
+    while (mesi.includes((fine % 12) + 1)) fine = (fine % 12) + 1
+    return inizio === fine ? MESI[inizio - 1] : `da ${MESI[inizio - 1]} a ${MESI[fine - 1]}`
+  }).join(' e ')
+}
+/** Gli ingredienti che hanno una stagione, con i loro mesi: servono a spiegare perché non stanno insieme. */
+export const conStagione = (voci: Dose[]) => voci.flatMap((v) => { const i = ingrediente(v.nome); return i?.mesi && !v.facoltativo ? [`${i.nome.toLowerCase()} (${periodo(i.mesi)})`] : [] })

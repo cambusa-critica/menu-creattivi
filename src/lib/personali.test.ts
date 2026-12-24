@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { INGREDIENTI, RICETTE, impostaPersonali, nonControllati, ricetta, vegetariana } from './dati'
 import { FAMIGLIA_INIZIALE, doseFamiglia } from './famiglia'
-import { gruppiDa } from './gruppi'
-import { BOZZA_VUOTA, RIGA_VUOTA, daBozza, errori, inBozza, inRicetta, leggi, leggiFile, mailProposta, scriviFile, testoProposta, type Bozza } from './personali'
+import { conStagione, gruppiDa, periodo } from './gruppi'
+import { BOZZA_VUOTA, RIGA_VUOTA, daBozza, errori, inBozza, inRicetta, leggi, leggiFile, mailProposta, scriviFile, simili, testoProposta, type Bozza } from './personali'
 import { RITMO_INIZIALE, mettiPiatto, possibili, preparaSettimana } from './settimana'
 import { listaSpesa } from './spesa'
 import type { Pasto } from './tipi'
@@ -11,7 +11,7 @@ import { valuta } from './voto'
 const riga = (nome: string, dose: string, unita = 'gr', altro = {}) => ({ ...RIGA_VUOTA, nome, dose, unita, ...altro })
 const bozza: Bozza = {
   ...BOZZA_VUOTA, nome: ' Ceci e tofu ', categoria: 'secondo', minuti: '25', per: '4', testo: 'Cuocere.',
-  ingredienti: [riga('CECI in scatola ', '480'), riga('zucchine', '600'), riga('Olio evo', '40', 'ml'), riga('Tofu affumicato', '200', 'gr', { reparto: 'Frigo', carnePesce: false }), riga('', '')],
+  ingredienti: [riga('CECI in scatola ', '480'), riga('zucchine', '600'), riga('Olio evo', '40', 'ml'), riga('Tofu affumicato', '200', 'gr', { reparto: 'Frigo', carnePesce: false, aggiunta: true }), riga('', '')],
 }
 const mia = daBozza(bozza, () => 'mia-1')
 const pasto = (giorno: number, piatti: string[]): Pasto => ({ giorno, momento: 'cena', tempo: 'calma', piatti })
@@ -54,6 +54,26 @@ describe('ricette dell’utente', () => {
     const voce = listaSpesa([pasto(0, ['mia-1'])], { persone: { adulto: 4 }, vegetariana: false }).find((v) => v.nome === 'Tofu affumicato')
     expect(voce).toMatchObject({ reparto: 'Banco frigo', quanto: '200 g' })
   })
+  it('tra gli ingredienti solo quelli dell’elenco; gli altri vanno tra le aggiunte alla spesa', () => {
+    const e = errori({ ...bozza, ingredienti: [riga('ceci in scatola', '400'), riga('Tofu affumicato', '200')] })
+    expect(e).toHaveLength(1)
+    expect(e[0]).toContain('non è nell’elenco')
+    expect(errori({ ...bozza, ingredienti: [riga('Tofu affumicato', '200', 'gr', { aggiunta: true })] })).toEqual(['Aggiungi almeno un ingrediente dell’elenco.'])
+    expect(simili('zucchina')).toContain('Zucchine')
+    expect(simili('xyz')).toEqual([])
+  })
+  it('stagioni che non si incontrano: mai proposta e fuori stagione nel voto, salvo surgelati', () => {
+    const p = daBozza({ ...bozza, ingredienti: [riga('asparagi', '400'), riga('zucca', '400')] }, () => 'mia-2')
+    const r = inRicetta(p)
+    expect(r.mesi).toEqual([])
+    expect(conStagione(r.ingredienti)).toEqual(['asparagi (da marzo a maggio)', 'zucca (da luglio a febbraio)'])
+    impostaPersonali([r])
+    for (let mese = 1; mese <= 12; mese++) expect(possibili('secondo', null, { famiglia: FAMIGLIA_INIZIALE, mese, esclusi: [] }).some((x) => x.id === 'mia-2')).toBe(false)
+    expect(valuta([0, 1, 2, 3].map((g) => pasto(g, ['mia-2'])), false, 4)!.fuoriStagione).toEqual([p.nome])
+    expect(inRicetta({ ...p, tuttoAnno: true }).mesi).toHaveLength(12)
+    expect(periodo([4])).toBe('aprile')
+    expect(periodo([1, 2, 4, 12])).toBe('aprile e da dicembre a febbraio')
+  })
   it('entra nella settimana solo se si vuole, ma si può sempre mettere a mano', () => {
     const x = { famiglia: FAMIGLIA_INIZIALE, mese: 6, esclusi: [] }
     const volte = () => { let n = 0; for (let i = 0; i < 300; i++) if (preparaSettimana(RITMO_INIZIALE, x).some((p) => p.piatti.includes('mia-1'))) n++; return n }
@@ -80,7 +100,7 @@ describe('ricette dell’utente', () => {
   })
   it('la mail per il team contiene la ricetta com’è stata scritta e i dati per importarla', () => {
     const t = testoProposta(mia)
-    expect(t).toContain('- Tofu affumicato: 200 g (non in elenco)')
+    expect(t).toContain('- Tofu affumicato: 200 g (aggiunta alla spesa, non in elenco)')
     expect(leggi(JSON.parse(t.split('\n').at(-1)!))).toEqual(mia)
     expect(mailProposta(mia)).toMatch(/^mailto:[^?]+\?subject=Ricetta/)
   })

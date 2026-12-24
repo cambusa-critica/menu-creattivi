@@ -26,7 +26,7 @@ export function VotoSettimana({ settimana, vegetariana, mese }: { settimana: Pas
         ))}
       </ul>
       {v.fuoriStagione.length > 0 && <p>Fuori stagione a {MESI[mese - 1]}, un punto in meno ciascuno: {v.fuoriStagione.join(', ')}.</p>}
-      {v.fuoriElenco.length > 0 && <p className="avviso">Il voto non tiene conto degli ingredienti fuori elenco: {v.fuoriElenco.join(', ')}.</p>}
+      {v.fuoriElenco.length > 0 && <p className="avviso">Il voto non tiene conto delle aggiunte fuori elenco: {v.fuoriElenco.join(', ')}.</p>}
       <p className="nota">
         Vale per i pasti che pianifichi qui: colazioni, frutta, dolci e cereali integrali non si contano.{mie > 0 && ` Comprende ${mie === 1 ? 'una ricetta tua' : `${mie} ricette tue`}.`}{' '}
         Le frequenze sono quelle di Cambusa Critica, dalle <a href="https://www.crea.gov.it/-/on-line-le-linee-guida-per-una-sana-alimentazione-2018">Linee guida CREA</a>. Per esigenze di salute chiedi a un medico o a un dietista.
