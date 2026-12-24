@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CATEGORIE, INGREDIENTI, MESI } from '../lib/dati'
 import { CATEGORIE_MIE, RIGA_VUOTA, UNITA, aResa, daBozza, errori, inElenco, inRicetta, type Bozza } from '../lib/personali'
+import { mesiDa } from '../lib/gruppi'
 import { REPARTI } from '../lib/spesa'
 import type { Personale } from '../lib/tipi'
 
@@ -17,6 +18,9 @@ export function VistaScrivi({ bozza, setBozza, salva, svuota }: { bozza: Bozza; 
   const riga = (n: number, x: Partial<Bozza['ingredienti'][number]>) => metti({ ingredienti: b.ingredienti.map((i, k) => (k === n ? { ...i, ...x } : i)) })
   const mancano = errori(b)
   const resa = aResa(b.categoria)
+  // la stagione la decidono gli ingredienti; l'eccezione (surgelati, conserve) si chiede solo se la stagione è limitata
+  const stagione = mesiDa(b.ingredienti.flatMap((i) => { const noto = inElenco(i.nome); return noto ? [{ nome: noto.nome, dose: 0, unita: 'qb' }] : [] }))
+  const limitata = !resa && stagione.length > 0 && stagione.length < 12
   const capita = mancano.length || resa ? null : inRicetta(daBozza(b, () => 'mia-prova') as Personale)
 
   return (
@@ -69,12 +73,17 @@ export function VistaScrivi({ bozza, setBozza, salva, svuota }: { bozza: Bozza; 
         <label className="intero">Da pensare prima (ammollo, lievitazione…)<input type="text" maxLength={120} value={b.prima} onChange={(e) => metti({ prima: e.target.value })} /></label>
         <div className="intero">
           <label className="scelta"><input type="checkbox" checked={b.forno} onChange={(e) => metti({ forno: e.target.checked })} />Serve il forno</label>
-          {!resa && <label className="scelta"><input type="checkbox" checked={b.tuttoAnno} onChange={(e) => metti({ tuttoAnno: e.target.checked })} />Va bene tutto l’anno, anche fuori stagione</label>}
           {!resa && <label className="scelta"><input type="checkbox" checked={b.proponi} onChange={(e) => metti({ proponi: e.target.checked })} />Proponila quando preparo la settimana</label>}
         </div>
 
         {capita && (
-          <p className="intero capita"><strong>Dagli ingredienti:</strong> {capita.etichette.length ? `conta come ${capita.etichette.map((g) => GRUPPI[g]).join(', ')}` : 'nessun gruppo alimentare in quantità da contare nel voto'}. Di stagione: {mesi(capita.mesi)}.</p>
+          <p className="intero capita"><strong>Dagli ingredienti:</strong> {capita.etichette.length ? `conta come ${capita.etichette.map((g) => GRUPPI[g]).join(', ')}` : 'nessun gruppo alimentare in quantità da contare nel voto'}.</p>
+        )}
+        {limitata && (
+          <div className="intero capita stagione">
+            <p><strong>Di stagione:</strong> {mesi(stagione)}. L’app la propone in questi mesi.</p>
+            <label className="scelta"><input type="checkbox" checked={b.tuttoAnno} onChange={(e) => metti({ tuttoAnno: e.target.checked })} />Uso prodotti surgelati o in conserva: proponila tutto l’anno</label>
+          </div>
         )}
         {provato && mancano.length > 0 && <ul className="intero errori" role="alert">{mancano.map((x) => <li key={x}>{x}</li>)}</ul>}
         <div className="azioni intero">
