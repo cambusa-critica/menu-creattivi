@@ -4,7 +4,7 @@ import type { Famiglia, Pasto } from './tipi'
 
 export interface Voce { chiave: string; nome: string; quanto: string; reparto: string; per: string[] }
 
-const REPARTI: Record<string, string> = {
+export const REPARTI: Record<string, string> = {
   Fresco: 'Frutta e verdura', 'Carne-Pesce': 'Carne e pesce', Frigo: 'Banco frigo', Pane: 'Pane',
   Secco: 'Pasta, riso e dispensa', Conserve: 'Scatolame e conserve', Condimenti: 'Condimenti e aromi', Altro: 'Altro',
 }
@@ -16,7 +16,8 @@ export function listaSpesa(settimana: Pasto[], f: Famiglia): Voce[] {
   for (const id of settimana.flatMap((p) => p.piatti)) {
     const r = ricetta(id)
     for (const i of r ? ingredientiPer(r, f) : []) {
-      const info = ingrediente(i.nome)
+      const noto = ingrediente(i.nome)
+      const info = noto ?? (i.fuoriLista && { nome: i.nome, reparto: i.fuoriLista.reparto, nonComprare: false })
       if (info?.nonComprare) continue
       const k = `${i.nome.toLowerCase()}|${i.unita}`
       const v = somme.get(k) ?? { nome: info?.nome ?? i.nome, unita: i.unita, dose: 0, reparto: REPARTI[info?.reparto ?? 'Altro'] ?? 'Altro', per: new Set() }

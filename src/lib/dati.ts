@@ -15,16 +15,24 @@ const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u
 
 export const RICETTE: Ricetta[] = (ricetteJson as Omit<Ricetta, 'id'>[]).map((r) => ({ ...r, id: slug(r.nome) }))
 const perId = new Map(RICETTE.map((r) => [r.id, r]))
-export const ricetta = (id: string) => perId.get(id)
+let personali = new Map<string, Ricetta>()
+/** Le ricette scritte dall'utente: le imposta App a ogni disegno, prima delle pagine. */
+export const impostaPersonali = (lista: Ricetta[]) => { personali = new Map(lista.map((r) => [r.id, r])) }
+export const tutteLeRicette = () => [...RICETTE, ...personali.values()]
+export const ricetta = (id: string) => perId.get(id) ?? personali.get(id)
 
-const perNome = new Map((ingredientiJson as Ingrediente[]).map((i) => [i.nome.toLowerCase(), i]))
+export const INGREDIENTI = ingredientiJson as Ingrediente[]
+const perNome = new Map(INGREDIENTI.map((i) => [i.nome.toLowerCase(), i]))
 export const ingrediente = (nome: string) => perNome.get(nome.toLowerCase())
 
-const carnePesce = (i: Dose) => !!ingrediente(i.nome)?.carnePesce
+// di un ingrediente fuori elenco si sa solo quello che ha detto l'utente: se non lo sa, può essere carne o pesce
+const carnePesce = (i: Dose) => ingrediente(i.nome)?.carnePesce ?? i.fuoriLista?.carnePesce ?? true
 export const vegetariana = (r: Ricetta) => !r.ingredienti.some((i) => carnePesce(i) && !i.facoltativo)
 /** Gli ingredienti come li usa questa famiglia: se è vegetariana, senza la carne e il pesce facoltativi. */
 export const ingredientiPer = (r: Ricetta, f: Famiglia) => (f.vegetariana ? r.ingredienti.filter((i) => !(i.facoltativo && carnePesce(i))) : r.ingredienti)
 export const allergeni = (voci: Dose[]) => [...new Set(voci.flatMap((i) => ingrediente(i.nome)?.allergeni ?? []))].sort()
+/** Ingredienti fuori elenco: dei loro allergeni non si sa niente, e va detto. */
+export const nonControllati = (voci: Dose[]) => voci.filter((i) => !ingrediente(i.nome)).map((i) => i.nome)
 
 /** Tempo di lavoro e cottura, con l'avviso se c'è anche un'attesa. */
 export const tempoRicetta = (r: Ricetta) => durata(r.minuti) + (r.prima ? ' + attesa' : '')

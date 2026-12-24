@@ -9584,7 +9584,7 @@
   "nome": "Polpette di melanzane",
   "categoria": "secondo",
   "etichette": [
-   "UOVA",
+   "FORMAGGIO",
    "VERDURA"
   ],
   "minuti": 55,
@@ -10450,7 +10450,8 @@
   "categoria": "piatto_unico",
   "etichette": [
    "PASTA",
-   "UOVA"
+   "UOVA",
+   "AFFETTATO"
   ],
   "minuti": 25,
   "mesi": [
@@ -11611,7 +11612,7 @@
   "categoria": "piatto_unico",
   "etichette": [
    "MINESTRA",
-   "CARNEROSSA"
+   "AFFETTATO"
   ],
   "minuti": 60,
   "mesi": [

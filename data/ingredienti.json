@@ -6,7 +6,8 @@
   "allergeni": [
    "pesce"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PESCE"
  },
  {
   "nome": "Aceto",
@@ -29,7 +30,8 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "pesoUnita": 4
  },
  {
   "nome": "Alloro",
@@ -45,21 +47,38 @@
   "allergeni": [
    "glutine"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PASTA"
  },
  {
   "nome": "Arancia",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "pesoUnita": 150,
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Asparagi",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   3,
+   4,
+   5
+  ]
  },
  {
   "nome": "Baccalà ammollato",
@@ -68,14 +87,16 @@
   "allergeni": [
    "pesce"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PESCE"
  },
  {
   "nome": "Barbabietola precotta",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA"
  },
  {
   "nome": "Basilico",
@@ -96,21 +117,55 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   9,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Broccoletti",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Broccoli",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Brodo vegetale",
@@ -128,7 +183,8 @@
   "allergeni": [
    "glutine"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "CEREALI"
  },
  {
   "nome": "Burro",
@@ -151,21 +207,33 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   11,
+   12
+  ]
  },
  {
   "nome": "Carne trita di manzo",
   "reparto": "Carne-Pesce",
   "carnePesce": true,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "CARNEROSSA"
  },
  {
   "nome": "Carote",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA"
  },
  {
   "nome": "Casera",
@@ -174,63 +242,108 @@
   "allergeni": [
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "FORMAGGIO"
  },
  {
   "nome": "Cavolfiore",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   9,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Cavolini di Bruxelles",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Ceci in scatola",
   "reparto": "Conserve",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI"
  },
  {
   "nome": "Ceci secchi",
   "reparto": "Secco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI",
+  "secco": true
  },
  {
   "nome": "Cetrioli",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
  },
  {
   "nome": "Cime di rapa",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Cipolla bianca",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA"
  },
  {
   "nome": "Cipolla rossa",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA"
  },
  {
   "nome": "Cipolline sott'aceto",
@@ -246,7 +359,8 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA"
  },
  {
   "nome": "Corn flakes",
@@ -262,14 +376,27 @@
   "reparto": "Carne-Pesce",
   "carnePesce": true,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "CARNEBIANCA"
  },
  {
   "nome": "Coste",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   9,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Cous cous",
@@ -278,7 +405,8 @@
   "allergeni": [
    "glutine"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "CEREALI"
  },
  {
   "nome": "Crema di sesamo (tahina)",
@@ -296,7 +424,8 @@
   "allergeni": [
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "FORMAGGIO"
  },
  {
   "nome": "Cumino",
@@ -326,7 +455,8 @@
   "allergeni": [
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "FORMAGGIO"
  },
  {
   "nome": "Erba cipollina",
@@ -340,35 +470,51 @@
   "reparto": "Secco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI",
+  "secco": true
  },
  {
   "nome": "Fagioli cannellini in scatola",
   "reparto": "Conserve",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI"
  },
  {
   "nome": "Fagioli in scatola",
   "reparto": "Conserve",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI"
  },
  {
   "nome": "Fagioli rossi",
   "reparto": "Secco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI",
+  "secco": true
  },
  {
   "nome": "Fagiolini",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
  },
  {
   "nome": "Farina",
@@ -384,7 +530,9 @@
   "reparto": "Secco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI",
+  "secco": true
  },
  {
   "nome": "Farina di mais",
@@ -427,21 +575,30 @@
   "allergeni": [
    "glutine"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "CEREALI"
  },
  {
   "nome": "Fave fresche",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI",
+  "mesi": [
+   4,
+   5,
+   6
+  ]
  },
  {
   "nome": "Fave secche sgusciate",
   "reparto": "Secco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI",
+  "secco": true
  },
  {
   "nome": "Feta",
@@ -450,14 +607,16 @@
   "allergeni": [
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "FORMAGGIO"
  },
  {
   "nome": "Fettine di tacchino",
   "reparto": "Carne-Pesce",
   "carnePesce": true,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "CARNEBIANCA"
  },
  {
   "nome": "Filetti di merluzzo",
@@ -466,7 +625,8 @@
   "allergeni": [
    "pesce"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PESCE"
  },
  {
   "nome": "Filetti di pesce",
@@ -475,7 +635,8 @@
   "allergeni": [
    "pesce"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PESCE"
  },
  {
   "nome": "Filetto di salmone",
@@ -484,21 +645,34 @@
   "allergeni": [
    "pesce"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PESCE"
  },
  {
   "nome": "Finocchi",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Funghi freschi",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA"
  },
  {
   "nome": "Gnocchetti sardi",
@@ -507,7 +681,8 @@
   "allergeni": [
    "glutine"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PASTA"
  },
  {
   "nome": "Gnocchi di patate",
@@ -516,7 +691,8 @@
   "allergeni": [
    "glutine"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PATATE"
  },
  {
   "nome": "Gorgonzola",
@@ -525,7 +701,8 @@
   "allergeni": [
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "FORMAGGIO"
  },
  {
   "nome": "Groviera",
@@ -534,14 +711,16 @@
   "allergeni": [
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "FORMAGGIO"
  },
  {
   "nome": "Guanciale",
   "reparto": "Frigo",
   "carnePesce": true,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "AFFETTATO"
  },
  {
   "nome": "Impasto lievitato per pizza",
@@ -557,14 +736,24 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Insalata verde",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA"
  },
  {
   "nome": "Lasagne all'uovo",
@@ -574,7 +763,8 @@
    "glutine",
    "uova"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PASTA"
  },
  {
   "nome": "Lasagne verdi",
@@ -584,7 +774,8 @@
    "glutine",
    "uova"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PASTA"
  },
  {
   "nome": "Latte",
@@ -607,28 +798,34 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA"
  },
  {
   "nome": "Lenticchie gialle decorticate",
   "reparto": "Secco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI",
+  "secco": true
  },
  {
   "nome": "Lenticchie in scatola",
   "reparto": "Conserve",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI"
  },
  {
   "nome": "Lenticchie rosse secche",
   "reparto": "Secco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI",
+  "secco": true
  },
  {
   "nome": "Lievito di birra",
@@ -651,7 +848,8 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "pesoUnita": 80
  },
  {
   "nome": "Mais in scatola",
@@ -674,21 +872,47 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "pesoUnita": 150,
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Melagrana",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "mesi": [
+   9,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Melanzana",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   6,
+   7,
+   8,
+   9
+  ]
  },
  {
   "nome": "Menta",
@@ -718,7 +942,8 @@
   "allergeni": [
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "FORMAGGIO"
  },
  {
   "nome": "Nasello",
@@ -727,7 +952,8 @@
   "allergeni": [
    "pesce"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PESCE"
  },
  {
   "nome": "Noce moscata",
@@ -794,7 +1020,8 @@
   "allergeni": [
    "glutine"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "CEREALI"
  },
  {
   "nome": "Pan grattato",
@@ -837,7 +1064,12 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "mesi": [
+   7,
+   8,
+   9
+  ]
  },
  {
   "nome": "Paprika dolce",
@@ -853,7 +1085,8 @@
   "allergeni": [
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "FORMAGGIO"
  },
  {
   "nome": "Pasta",
@@ -862,7 +1095,8 @@
   "allergeni": [
    "glutine"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PASTA"
  },
  {
   "nome": "Pasta brisée",
@@ -878,7 +1112,8 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PATATE"
  },
  {
   "nome": "Pecorino",
@@ -887,7 +1122,8 @@
   "allergeni": [
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "FORMAGGIO"
  },
  {
   "nome": "Pepe",
@@ -908,7 +1144,14 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   6,
+   7,
+   8,
+   9
+  ]
  },
  {
   "nome": "Pesce spada",
@@ -917,7 +1160,8 @@
   "allergeni": [
    "pesce"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PESCE"
  },
  {
   "nome": "Pesto alla genovese",
@@ -934,14 +1178,16 @@
   "reparto": "Carne-Pesce",
   "carnePesce": true,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "CARNEBIANCA"
  },
  {
   "nome": "Petto di tacchino macinato",
   "reparto": "Frigo",
   "carnePesce": true,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "CARNEBIANCA"
  },
  {
   "nome": "Pinoli",
@@ -955,21 +1201,29 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI",
+  "mesi": [
+   4,
+   5,
+   6
+  ]
  },
  {
   "nome": "Piselli in scatola",
   "reparto": "Conserve",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI"
  },
  {
   "nome": "Piselli surgelati",
   "reparto": "Frigo",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "LEGUMI"
  },
  {
   "nome": "Pizzoccheri",
@@ -978,14 +1232,16 @@
   "allergeni": [
    "glutine"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PASTA"
  },
  {
   "nome": "Pollo",
   "reparto": "Carne-Pesce",
   "carnePesce": true,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "CARNEBIANCA"
  },
  {
   "nome": "Polpo",
@@ -994,28 +1250,46 @@
   "allergeni": [
    "molluschi"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PESCE"
  },
  {
   "nome": "Pomodori",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
  },
  {
   "nome": "Pomodori pelati",
   "reparto": "Conserve",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA"
  },
  {
   "nome": "Pomodorini",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   5,
+   6,
+   7,
+   8,
+   9
+  ]
  },
  {
   "nome": "Pomodorini secchi",
@@ -1029,7 +1303,17 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Prezzemolo",
@@ -1045,28 +1329,48 @@
   "allergeni": [
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "FORMAGGIO"
  },
  {
   "nome": "Radicchio",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Radicchio veronese",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Ravanelli",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA"
  },
  {
   "nome": "Ravioli spinaci e ricotta",
@@ -1077,7 +1381,8 @@
    "uova",
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PASTA"
  },
  {
   "nome": "Ricotta",
@@ -1086,7 +1391,8 @@
   "allergeni": [
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "FORMAGGIO"
  },
  {
   "nome": "Ricotta di pecora",
@@ -1095,7 +1401,8 @@
   "allergeni": [
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "FORMAGGIO"
  },
  {
   "nome": "Ricotta salata",
@@ -1104,28 +1411,32 @@
   "allergeni": [
    "latte"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "FORMAGGIO"
  },
  {
   "nome": "Riso",
   "reparto": "Secco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "RISO"
  },
  {
   "nome": "Riso basmati",
   "reparto": "Secco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "RISO"
  },
  {
   "nome": "Riso parboiled",
   "reparto": "Secco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "RISO"
  },
  {
   "nome": "Rosmarino",
@@ -1139,7 +1450,8 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA"
  },
  {
   "nome": "Sale marino",
@@ -1170,7 +1482,8 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "pesoUnita": 20
  },
  {
   "nome": "Scorza limone",
@@ -1186,7 +1499,8 @@
   "allergeni": [
    "sedano"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA"
  },
  {
   "nome": "Semi di finocchio",
@@ -1234,7 +1548,8 @@
   "allergeni": [
    "pesce"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PESCE"
  },
  {
   "nome": "Sogliola",
@@ -1243,21 +1558,33 @@
   "allergeni": [
    "pesce"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PESCE"
  },
  {
   "nome": "Speck",
   "reparto": "Frigo",
   "carnePesce": true,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "AFFETTATO"
  },
  {
   "nome": "Spinaci",
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Stuzzicadenti",
@@ -1271,7 +1598,8 @@
   "reparto": "Carne-Pesce",
   "carnePesce": true,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "CARNEBIANCA"
  },
  {
   "nome": "Timo",
@@ -1287,7 +1615,8 @@
   "allergeni": [
    "pesce"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PESCE"
  },
  {
   "nome": "Tortillas",
@@ -1305,7 +1634,8 @@
   "allergeni": [
    "pesce"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "PESCE"
  },
  {
   "nome": "Uova",
@@ -1314,7 +1644,9 @@
   "allergeni": [
    "uova"
   ],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "UOVA",
+  "pesoUnita": 50
  },
  {
   "nome": "Uvetta",
@@ -1328,21 +1660,34 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Vitellone in pezzo unico",
   "reparto": "Carne-Pesce",
   "carnePesce": true,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "CARNEROSSA"
  },
  {
   "nome": "Vitellone magro tritato",
   "reparto": "Carne-Pesce",
   "carnePesce": true,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "CARNEROSSA"
  },
  {
   "nome": "Yogurt naturale",
@@ -1358,7 +1703,8 @@
   "reparto": "Condimenti",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "pesoUnita": 0.125
  },
  {
   "nome": "Zenzero fresco",
@@ -1372,7 +1718,18 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   1,
+   2,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ]
  },
  {
   "nome": "Zucchero",
@@ -1386,6 +1743,16 @@
   "reparto": "Fresco",
   "carnePesce": false,
   "allergeni": [],
-  "nonComprare": false
+  "nonComprare": false,
+  "gruppo": "VERDURA",
+  "mesi": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
  }
 ]

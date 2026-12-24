@@ -9,6 +9,8 @@ export interface Dose {
   unita: string
   /** si può togliere senza rovinare il piatto: per una famiglia vegetariana, se è carne o pesce, si toglie */
   facoltativo?: boolean
+  /** ingrediente scritto dall'utente e assente dall'elenco: si sa solo questo (carnePesce null = non lo sa) */
+  fuoriLista?: { reparto: string; carnePesce: boolean | null }
 }
 
 export interface Ricetta {
@@ -32,6 +34,10 @@ export interface Ricetta {
   gruppi?: string[]
   /** età per cui il piatto è sconsigliato: se ce n'è una in famiglia non si propone */
   nonPer?: Fascia[]
+  /** ricetta scritta dall'utente, che resta sul suo dispositivo */
+  mia?: boolean
+  /** solo a mano: non si propone quando si prepara la settimana */
+  nonProporre?: boolean
   /** cosa va fatto molto prima (ammollo, lievitazione) */
   prima?: string
   /** ricetta della vecchia app o nuova, non ancora provata: che cosa controllare */
@@ -44,6 +50,31 @@ export interface Ingrediente {
   carnePesce: boolean
   allergeni: string[]
   nonComprare: boolean
+  /** gruppo alimentare, per ricavare le etichette delle ricette scritte dagli utenti */
+  gruppo?: string
+  /** legumi secchi: in cottura pesano circa 2,5 volte */
+  secco?: boolean
+  /** grammi di un pezzo */
+  pesoUnita?: number
+  /** mesi di stagione (assente = tutto l'anno) */
+  mesi?: number[]
+}
+
+/** Una ricetta scritta dall'utente, com'è salvata: le dosi sono quelle che ha scritto, per `per` adulti (o per `resa`). */
+export interface Personale {
+  id: string
+  nome: string
+  categoria: Exclude<Categoria, 'pane'>
+  minuti: number
+  per: number
+  /** solo salse, impasti e dolci: per quanto sono le dosi, in parole */
+  resa: string
+  ingredienti: Dose[]
+  testo: string
+  prima: string
+  forno: boolean
+  tuttoAnno: boolean
+  proponi: boolean
 }
 
 export interface Famiglia {

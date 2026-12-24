@@ -1,18 +1,20 @@
-import { useEffect, useState } from 'react'
-import { MESI } from './lib/dati'
+import { useEffect, useMemo, useState } from 'react'
+import { MESI, impostaPersonali } from './lib/dati'
 import { FAMIGLIA_INIZIALE, quanti } from './lib/famiglia'
 import { useMemoria } from './lib/memoria'
-import { RITMO_INIZIALE, alternative, preparaSettimana } from './lib/settimana'
-import type { Famiglia, Pasto, Ritmo } from './lib/tipi'
+import { BOZZA_VUOTA, daBozza, inBozza, inRicetta, leggi, type Bozza } from './lib/personali'
+import { RITMO_INIZIALE, alternative, mettiPiatto, preparaSettimana } from './lib/settimana'
+import type { Famiglia, Pasto, Personale, Ritmo } from './lib/tipi'
 import { VistaFamiglia } from './viste/Famiglia'
 import { VistaRicette } from './viste/Ricette'
 import { SchedaRicetta } from './viste/Scheda'
+import { VistaScrivi } from './viste/Scrivi'
 import { VistaSettimana } from './viste/Settimana'
 import { VistaSpesa } from './viste/Spesa'
 
 const PAGINE = [['settimana', 'Settimana'], ['spesa', 'Spesa'], ['ricette', 'Ricette'], ['famiglia', 'Chi mangia']] as const
-type Pagina = (typeof PAGINE)[number][0]
-const daIndirizzo = (): Pagina => PAGINE.find(([id]) => `#${id}` === location.hash)?.[0] ?? 'settimana'
+type Pagina = (typeof PAGINE)[number][0] | 'scrivi'
+const daIndirizzo = (): Pagina => (location.hash === '#scrivi' ? 'scrivi' : undefined) ?? PAGINE.find(([id]) => `#${id}` === location.hash)?.[0] ?? 'settimana'
 
 export default function App() {
   const [pagina, setPagina] = useState(daIndirizzo)
@@ -22,6 +24,11 @@ export default function App() {
   const [settimana, setSettimana] = useMemoria<Pasto[]>('settimana', [])
   const [esclusi, setEsclusi] = useMemoria<string[]>('esclusi', [])
   const [presi, setPresi] = useMemoria<string[]>('presi', [])
+  const [salvate, setPersonali] = useMemoria<Personale[]>('ricette', [])
+  const [bozza, setBozza] = useMemoria<Bozza>('bozza', BOZZA_VUOTA)
+  const personali = useMemo(() => (Array.isArray(salvate) ? salvate : []).map(leggi).filter((r) => !!r), [salvate])
+  const mieRicette = useMemo(() => personali.map(inRicetta), [personali])
+  impostaPersonali(mieRicette)
   /** piatto aperto; con il pasto, se si arriva dalla settimana */
   const [aperto, setAperto] = useState<{ id: string; pasto?: Pasto } | null>(null)
 
@@ -43,6 +50,38 @@ export default function App() {
     if (pasto && altra) sostituisci(pasto, id, altra.id)
     else setAperto(null)
   }
+  const nuovoId = () => `mia-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+  const salva = (b: Bozza) => {
+    const p = daBozza(b, nuovoId)
+    setPersonali([...personali.filter((x) => x.id !== p.id), p])
+    setBozza(BOZZA_VUOTA)
+    location.hash = 'ricette'
+    setAperto({ id: p.id })
+  }
+  const modifica = (p: Personale) => {
+    const inCorso = bozza.id !== p.id && (bozza.nome.trim() || bozza.ingredienti.some((i) => i.nome.trim()))
+    if (inCorso && !confirm(`Stavi scrivendo «${bozza.nome.trim() || 'un’altra ricetta'}» e non l’hai salvata. Lasciarla perdere?`)) return
+    if (bozza.id !== p.id) setBozza(inBozza(p))
+    setAperto(null)
+    location.hash = 'scrivi'
+  }
+  const cancella = (id: string) => {
+    setPersonali(personali.filter((p) => p.id !== id))
+    setSettimana((s) => s.map((p) => ({ ...p, piatti: p.piatti.filter((x) => x !== id) })).filter((p) => p.piatti.length))
+    if (bozza.id === id) setBozza(BOZZA_VUOTA)
+    setAperto(null)
+  }
+  /** Ricette da un file: le nuove si aggiungono, quelle cambiate si sostituiscono solo se l'utente vuole. */
+  const carica = (nuove: Personale[]): string => {
+    const qui = new Map(personali.map((p) => [p.id, p]))
+    const file = [...new Map(nuove.map((p) => [p.id, p])).values()]
+    const aggiunte = file.filter((p) => !qui.has(p.id))
+    const diverse = file.filter((p) => qui.has(p.id) && JSON.stringify(leggi(p)) !== JSON.stringify(qui.get(p.id)))
+    const sostituisce = diverse.length > 0 && confirm(`Queste ricette ci sono già, ma nel file sono diverse: ${diverse.map((p) => p.nome).join(', ')}. Sostituirle con quelle del file?`)
+    const cambiate = sostituisce ? diverse : []
+    if (aggiunte.length || cambiate.length) setPersonali([...personali.filter((p) => !cambiate.some((c) => c.id === p.id)), ...cambiate, ...aggiunte])
+    return `Aggiunte: ${aggiunte.length}. Aggiornate: ${cambiate.length}. Già presenti: ${file.length - aggiunte.length - cambiate.length}.`
+  }
   const n = quanti(famiglia)
 
   return (
@@ -51,14 +90,14 @@ export default function App() {
         <div className="largo">
           <a className="marchio" href="#settimana"><img src="./icona.svg" alt="" width="44" height="44" /><span>Menù CreAttivi</span></a>
           <nav aria-label="Pagine">
-            {PAGINE.map(([id, nome]) => <a key={id} href={`#${id}`} aria-current={pagina === id ? 'page' : undefined}>{nome}</a>)}
+            {PAGINE.map(([id, nome]) => <a key={id} href={`#${id}`} aria-current={pagina === id || (pagina === 'scrivi' && id === 'ricette') ? 'page' : undefined}>{nome}</a>)}
           </nav>
         </div>
       </header>
       <main className="largo">
         {pagina === 'settimana' && (
           <VistaSettimana
-            settimana={settimana} ritmo={ritmo} setRitmo={setRitmo} mese={mese} setMese={setMese} persone={n}
+            settimana={settimana} ritmo={ritmo} setRitmo={setRitmo} mese={mese} setMese={setMese} persone={n} vegetariana={famiglia.vegetariana}
             prepara={() => setSettimana(preparaSettimana(ritmo, regole, settimana))}
             fissa={(p) => setSettimana((s) => s.map((x) => (stesso(x, p) ? { ...x, fisso: !x.fisso } : x)))}
             apri={(id, pasto) => setAperto({ id, pasto })}
@@ -66,9 +105,11 @@ export default function App() {
         )}
         {pagina === 'spesa' && <VistaSpesa settimana={settimana} famiglia={famiglia} presi={presi} setPresi={setPresi} />}
         {pagina === 'ricette' && (
-          <VistaRicette mese={mese} nomeMese={MESI[mese - 1]} vegetariana={famiglia.vegetariana} esclusi={esclusi}
+          <VistaRicette mese={mese} nomeMese={MESI[mese - 1]} vegetariana={famiglia.vegetariana} esclusi={esclusi} personali={personali}
+            scrivi={() => { location.hash = 'scrivi' }} carica={carica}
             riammetti={(id) => setEsclusi((e) => e.filter((x) => x !== id))} apri={(id) => setAperto({ id })} />
         )}
+        {pagina === 'scrivi' && <VistaScrivi key={bozza.id ?? 'nuova'} bozza={bozza} setBozza={setBozza} salva={salva} svuota={() => { setBozza(BOZZA_VUOTA); location.hash = 'ricette' }} />}
         {pagina === 'famiglia' && <VistaFamiglia famiglia={famiglia} setFamiglia={setFamiglia} />}
       </main>
       <footer className="largo">
@@ -80,6 +121,10 @@ export default function App() {
         <SchedaRicetta key={aperto.id} id={aperto.id} famiglia={famiglia} chiudi={() => setAperto(null)}
           altre={aperto.pasto ? alternative(settimana, aperto.pasto, aperto.id, regole) : []}
           cambia={(nuovo) => sostituisci(aperto.pasto!, aperto.id, nuovo)}
+          usate={settimana.flatMap((p) => p.piatti)}
+          pasti={aperto.pasto ? [] : settimana} personale={personali.find((p) => p.id === aperto.id)}
+          metti={(p) => { setSettimana((s) => s.map((x) => (stesso(x, p) ? mettiPiatto(x, aperto.id) : x))); setAperto(null); location.hash = 'settimana' }}
+          modifica={() => modifica(personali.find((p) => p.id === aperto.id)!)} cancella={() => cancella(aperto.id)}
           escludi={() => escludi(aperto.id, aperto.pasto)} />
       )}
     </>

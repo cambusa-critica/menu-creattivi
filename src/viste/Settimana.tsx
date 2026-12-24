@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { CATEGORIE, GIORNI, MESI, durata, ricetta } from '../lib/dati'
 import { minutiPasto } from '../lib/settimana'
 import type { Momento, Pasto, Ritmo, Tempo } from '../lib/tipi'
+import { VotoSettimana } from './Voto'
 
 const TEMPI: [Tempo, string][] = [['no', 'Niente'], ['veloce', 'Veloce'], ['calma', 'Con calma']]
 const MOMENTI: Momento[] = ['pranzo', 'cena']
@@ -13,9 +14,9 @@ const Lucchetto = ({ chiuso }: { chiuso: boolean }) => (
   </svg>
 )
 
-export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, persone, prepara, fissa, apri }: {
+export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, persone, vegetariana, prepara, fissa, apri }: {
   settimana: Pasto[]; ritmo: Ritmo; setRitmo: (r: Ritmo) => void; mese: number; setMese: (m: number) => void
-  persone: number; prepara: () => void; fissa: (p: Pasto) => void; apri: (id: string, p: Pasto) => void
+  persone: number; vegetariana: boolean; prepara: () => void; fissa: (p: Pasto) => void; apri: (id: string, p: Pasto) => void
 }) {
   const [ritmoAperto, setRitmoAperto] = useState(settimana.length === 0)
   const imposta = (g: number, m: Momento, t: Tempo) => setRitmo(ritmo.map((x, i) => (i === g ? { ...x, [m]: t } : x)))
@@ -62,6 +63,8 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
         {settimana.length > 0 && <span className="nota">I pasti bloccati non cambiano.</span>}
       </div>
 
+      {settimana.length > 0 && <VotoSettimana settimana={settimana} vegetariana={vegetariana} mese={mese} />}
+
       {prima.length > 0 && (
         <aside className="prima">
           <h2>Da pensare prima</h2>
@@ -85,7 +88,7 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
                   <ul>
                     {p.piatti.map((id) => {
                       const r = ricetta(id)
-                      return r && <li key={id}><button onClick={() => apri(id, p)}><small>{CATEGORIE[r.categoria]}</small>{r.nome}</button></li>
+                      return r && <li key={id} className={r.mia ? 'mia' : undefined}><button onClick={() => apri(id, p)}><small>{CATEGORIE[r.categoria]}{r.mia && ', ricetta tua'}</small>{r.nome}</button></li>
                     })}
                   </ul>
                 </article>

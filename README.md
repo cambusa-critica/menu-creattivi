@@ -22,6 +22,15 @@ sconsigliato, `facoltativo` un ingrediente che si può togliere, `daRivedere` un
 Le dosi sono per una bambina di 10 anni, tranne dove c'è `resa` (salse, impasti e dolci: dosi totali); i coefficienti per età vengono dai LARN 2024 (SINU), con il calcolo in
 `src/lib/larn.test.ts`. I minuti sono preparazione e cottura; ammolli e lievitazioni sono indicati a parte (`prima`).
 
+Ogni utente può scrivere ricette sue (`src/lib/personali.ts`): restano sul dispositivo, si salvano in un file e si possono
+mandare al team per mail, con in fondo i dati pronti da importare. Gruppi alimentari e stagione si ricavano dagli ingredienti
+(`src/lib/gruppi.ts`). Un ingrediente fuori elenco va nella spesa, ma non conta nel voto e i suoi allergeni sono indicati
+come non controllati: quello che non si sa non va mai mostrato come assente.
+
+Il voto della settimana (`src/lib/voto.ts`) usa frequenze e pesi di Cambusa Critica, sui soli pranzi e cene.
+
+Chi prova l'app ha già dati salvati (`mc:…` nel browser) e file esportati: ogni versione deve continuare a leggerli.
+
 Da fare: provare in cucina le ricette con `daRivedere` (51), uso senza rete.
 
 ## Licenze

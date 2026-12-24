@@ -1,5 +1,6 @@
 // Prova nel browser: usa l'app compilata in Chrome headless e salva le schermate.
 // uso: npm run build && node tools/prova.mjs /cartella/schermate
+// con «telefono» o «computer» come secondo argomento prova solo quello (si possono lanciare insieme)
 import { spawn } from 'node:child_process'
 import { createServer } from 'node:http'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -35,10 +36,12 @@ const pausa = (ms = 250) => new Promise((r) => setTimeout(r, ms))
 const controlla = (ok, cosa) => { console.log(ok ? 'ok  ' : 'NO  ', cosa); if (!ok) problemi.push(cosa) }
 const foto = async (nome, intera = true) => { const r = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: intera }); await writeFile(join(uscita, `${nome}.png`), Buffer.from(r.result.data, 'base64')) }
 const clic = async (testo) => { await js(`[...document.querySelectorAll('button')].find(b => b.textContent.includes(${JSON.stringify(testo)})).click()`); await pausa() }
+const clicEsatto = async (testo) => { await js(`[...document.querySelectorAll('button')].find(b => b.textContent === ${JSON.stringify(testo)}).click()`); await pausa() }
+const scrivi = async (sel, testo) => { await js(`document.querySelector(${JSON.stringify(sel)}).focus()`); await cdp('Input.insertText', { text: testo }); await pausa(60) }
 const vai = async (p) => { await js(`location.hash = ${JSON.stringify(p)}`); await pausa() }
 
 await cdp('Runtime.enable'); await cdp('Log.enable'); await cdp('Page.enable')
-for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 900]]) {
+for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 900]].filter(([n]) => !process.argv[3] || n === process.argv[3])) {
   await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: nome === 'telefono' })
   await cdp('Page.navigate', { url: base }); await pausa(900)
   await js('localStorage.clear()'); await cdp('Page.navigate', { url: 'about:blank' }); await pausa(); await cdp('Page.navigate', { url: base }); await pausa(900)
@@ -57,6 +60,31 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await foto(`${nome}-3-ricetta`, false)
   await clic('Cambia a caso')
   controlla(await js(`document.querySelectorAll('.pasto')[1].querySelector('li button').lastChild.textContent`) !== piatto, `${nome}: il piatto si cambia`)
+  controlla(await js(`!!document.querySelector('.voto .numero')`), `${nome}: c'è il voto della settimana`)
+  await js(`document.querySelector('.voto').open = true`); await pausa(); await foto(`${nome}-2c-voto`, false)
+
+  // ricetta dell'utente, con un ingrediente fuori elenco
+  await vai('ricette'); await clic('Scrivi una ricetta'); await clic('Salva la ricetta')
+  controlla(await js(`document.querySelectorAll('.errori li').length`) > 0, `${nome}: il modulo vuoto non si salva`)
+  await scrivi('.modulo label input', 'Ceci e tofu <b>di casa</b>'); await scrivi('.modulo input[inputmode=numeric]', '25')
+  await scrivi('[aria-label="Ingrediente 1"]', 'ceci in scatola'); await scrivi('[aria-label="Quantità 1"]', '400')
+  await clic('Aggiungi un ingrediente')
+  await scrivi('[aria-label="Ingrediente 2"]', 'Tofu affumicato'); await scrivi('[aria-label="Quantità 2"]', '200')
+  await scrivi('.modulo textarea', 'Scaldare tutto in padella.')
+  await foto(`${nome}-7-scrivi`)
+  controlla(await js('document.documentElement.scrollWidth <= innerWidth'), `${nome}: il modulo non sborda`)
+  await clic('Salva la ricetta')
+  controlla(await js(`document.querySelector('dialog h2').textContent`) === 'Ceci e tofu <b>di casa</b>', `${nome}: la ricetta si salva e si apre`)
+  controlla(await js(`document.querySelector('dialog').innerText.includes('Allergeni non controllati: Tofu affumicato')`), `${nome}: allergeni non controllati segnalati`)
+  controlla(await js(`document.querySelector('dialog a.principale').href.startsWith('mailto:')`), `${nome}: si può mandare al team`)
+  await foto(`${nome}-8-ricetta-tua`, false)
+  await clicEsatto('Metti')
+  controlla(await js(`document.querySelectorAll('.pasto li.mia').length`) === 1, `${nome}: la ricetta è nella settimana, segnata in blu`)
+  await foto(`${nome}-9-settimana-tua`)
+  await vai('spesa'); controlla(await js(`document.querySelector('.reparti').innerText.includes('Tofu affumicato')`), `${nome}: l'ingrediente fuori elenco è nella spesa`)
+  await vai('ricette'); await foto(`${nome}-10-ricette-tue`, false)
+  await js('window.confirm = () => true'); await js(`document.querySelector('.mie li button').click()`); await pausa(); await clicEsatto('Cancella')
+  controlla(await js(`document.querySelectorAll('.mie li').length === 0 && JSON.parse(localStorage.getItem('mc:ricette')).length === 0 && !localStorage.getItem('mc:settimana').includes('mia-')`), `${nome}: la ricetta si cancella dappertutto`)
   const settimana = await js(`localStorage.getItem('mc:settimana')`)
   await vai('spesa')
   await js(`document.querySelector('.reparti input').click()`); await pausa()

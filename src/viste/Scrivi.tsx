@@ -1,0 +1,87 @@
+import { useState } from 'react'
+import { CATEGORIE, INGREDIENTI, MESI } from '../lib/dati'
+import { CATEGORIE_MIE, RIGA_VUOTA, UNITA, aResa, daBozza, errori, inElenco, inRicetta, type Bozza } from '../lib/personali'
+import { REPARTI } from '../lib/spesa'
+import type { Personale } from '../lib/tipi'
+
+const GRUPPI: Record<string, string> = {
+  PASTA: 'pasta', RISO: 'riso', CEREALI: 'cereali', VERDURA: 'verdura', LEGUMI: 'legumi', PESCE: 'pesce', CARNEROSSA: 'carne rossa',
+  CARNEBIANCA: 'carne bianca', AFFETTATO: 'salumi', UOVA: 'uova', FORMAGGIO: 'formaggio', PATATE: 'patate',
+}
+const mesi = (m: number[]) => (m.length === 12 ? 'tutto l’anno' : m.map((x) => MESI[x - 1]).join(', '))
+
+export function VistaScrivi({ bozza, setBozza, salva, svuota }: { bozza: Bozza; setBozza: (b: Bozza) => void; salva: (b: Bozza) => void; svuota: () => void }) {
+  const [provato, setProvato] = useState(false)
+  const b = bozza
+  const metti = (x: Partial<Bozza>) => setBozza({ ...b, ...x })
+  const riga = (n: number, x: Partial<Bozza['ingredienti'][number]>) => metti({ ingredienti: b.ingredienti.map((i, k) => (k === n ? { ...i, ...x } : i)) })
+  const mancano = errori(b)
+  const resa = aResa(b.categoria)
+  const capita = mancano.length || resa ? null : inRicetta(daBozza(b, () => 'mia-prova') as Personale)
+
+  return (
+    <>
+      <div className="titolo">
+        <h1>{b.id ? 'Modifica la tua ricetta' : 'Scrivi una ricetta tua'}</h1>
+        <p>Resta su questo dispositivo. Se ti va, poi puoi mandarla al team.</p>
+      </div>
+      <form className="modulo" noValidate onSubmit={(e) => { e.preventDefault(); setProvato(true); if (!mancano.length) salva(b) }}>
+        <label className="intero">Nome<input type="text" maxLength={80} value={b.nome} onChange={(e) => metti({ nome: e.target.value })} /></label>
+        <label>Che cos’è
+          <select value={b.categoria} onChange={(e) => metti({ categoria: e.target.value as Bozza['categoria'] })}>
+            {CATEGORIE_MIE.map((c) => <option key={c} value={c}>{CATEGORIE[c]}</option>)}
+          </select>
+        </label>
+        <label>Minuti, senza ammolli e lievitazioni<input type="text" inputMode="numeric" maxLength={4} value={b.minuti} onChange={(e) => metti({ minuti: e.target.value.replace(/\D/g, '') })} /></label>
+        {resa
+          ? <label className="intero">Per quanto sono le dosi (per esempio: 30 biscotti)<input type="text" maxLength={60} value={b.resa} onChange={(e) => metti({ resa: e.target.value })} /></label>
+          : <label className="intero">Per quanti adulti sono le dosi<input type="text" inputMode="decimal" maxLength={4} value={b.per} onChange={(e) => metti({ per: e.target.value })} /><small>Un bambino sotto i 10 anni conta circa due terzi di un adulto. Poi l’app adatta le dosi alla tua famiglia.</small></label>}
+
+        <fieldset className="intero">
+          <legend>Ingredienti</legend>
+          <datalist id="elenco">{INGREDIENTI.filter((i) => !i.nonComprare).map((i) => <option key={i.nome} value={i.nome} />)}</datalist>
+          {b.ingredienti.map((i, n) => {
+            const fuori = i.nome.trim() !== '' && !inElenco(i.nome)
+            return (
+              <div className={fuori ? 'riga-ing fuori' : 'riga-ing'} key={n}>
+                <input type="text" list="elenco" maxLength={80} placeholder="Ingrediente" aria-label={`Ingrediente ${n + 1}`} value={i.nome} onChange={(e) => riga(n, { nome: e.target.value })} />
+                <input type="text" inputMode="decimal" maxLength={8} placeholder="Quanto" aria-label={`Quantità ${n + 1}`} disabled={i.unita === 'qb'} value={i.unita === 'qb' ? '' : i.dose} onChange={(e) => riga(n, { dose: e.target.value })} />
+                <select aria-label={`Unità ${n + 1}`} value={i.unita} onChange={(e) => riga(n, { unita: e.target.value })}>{UNITA.map(([id, nome]) => <option key={id} value={id}>{nome}</option>)}</select>
+                <button type="button" className="togli" aria-label={`Togli ingrediente ${n + 1}`} disabled={b.ingredienti.length === 1} onClick={() => metti({ ingredienti: b.ingredienti.filter((_, k) => k !== n) })}>×</button>
+                {fuori && (
+                  <div className="dettagli">
+                    <p>Non è nell’elenco: andrà nella spesa, ma non conta nel voto e i suoi allergeni non si conoscono.</p>
+                    <label>Reparto<select value={i.reparto} onChange={(e) => riga(n, { reparto: e.target.value })}>{Object.entries(REPARTI).map(([id, nome]) => <option key={id} value={id}>{nome}</option>)}</select></label>
+                    <label>Contiene carne o pesce?
+                      <select value={i.carnePesce === null ? '' : i.carnePesce ? 'si' : 'no'} onChange={(e) => riga(n, { carnePesce: e.target.value === '' ? null : e.target.value === 'si' })}>
+                        <option value="">Non lo so</option><option value="no">No</option><option value="si">Sì</option>
+                      </select>
+                    </label>
+                  </div>
+                )}
+              </div>
+            )
+          })}
+          <button type="button" className="secondario" onClick={() => metti({ ingredienti: [...b.ingredienti, RIGA_VUOTA] })}>Aggiungi un ingrediente</button>
+        </fieldset>
+
+        <label className="intero">Come si fa<textarea rows={7} maxLength={10000} value={b.testo} onChange={(e) => metti({ testo: e.target.value })} /></label>
+        <label className="intero">Da pensare prima (ammollo, lievitazione…)<input type="text" maxLength={120} value={b.prima} onChange={(e) => metti({ prima: e.target.value })} /></label>
+        <div className="intero">
+          <label className="scelta"><input type="checkbox" checked={b.forno} onChange={(e) => metti({ forno: e.target.checked })} />Serve il forno</label>
+          {!resa && <label className="scelta"><input type="checkbox" checked={b.tuttoAnno} onChange={(e) => metti({ tuttoAnno: e.target.checked })} />Va bene tutto l’anno, anche fuori stagione</label>}
+          {!resa && <label className="scelta"><input type="checkbox" checked={b.proponi} onChange={(e) => metti({ proponi: e.target.checked })} />Proponila quando preparo la settimana</label>}
+        </div>
+
+        {capita && (
+          <p className="intero capita"><strong>Dagli ingredienti:</strong> {capita.etichette.length ? `conta come ${capita.etichette.map((g) => GRUPPI[g]).join(', ')}` : 'nessun gruppo alimentare in quantità da contare nel voto'}. Di stagione: {mesi(capita.mesi)}.</p>
+        )}
+        {provato && mancano.length > 0 && <ul className="intero errori" role="alert">{mancano.map((x) => <li key={x}>{x}</li>)}</ul>}
+        <div className="azioni intero">
+          <button className="principale">Salva la ricetta</button>
+          <button type="button" className="testo" onClick={() => { if (confirm(b.id ? 'Lasciare la ricetta com’era?' : 'Cancellare quello che hai scritto?')) svuota() }}>{b.id ? 'Annulla le modifiche' : 'Svuota'}</button>
+        </div>
+      </form>
+    </>
+  )
+}
