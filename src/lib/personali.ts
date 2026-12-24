@@ -29,7 +29,8 @@ export const inElenco = (nome: string) => elenco.get(chiaro(nome))
 /** Fino a 3 ingredienti dell'elenco che cominciano in modo simile («zucchina» → Zucchine). */
 export function simili(nome: string): string[] {
   const parole = chiaro(nome).split(' ').filter((p) => p.length >= 4).map((p) => p.slice(0, Math.max(4, p.length - 2)))
-  return INGREDIENTI.filter((i) => !i.nonComprare && chiaro(i.nome).split(' ').some((x) => parole.some((p) => x.startsWith(p)))).slice(0, 3).map((i) => i.nome)
+  const posto = (nome: string) => parole.findIndex((p) => chiaro(nome).split(' ').some((x) => x.startsWith(p)))
+  return INGREDIENTI.filter((i) => !i.nonComprare && posto(i.nome) >= 0).sort((a, b) => posto(a.nome) - posto(b.nome)).slice(0, 3).map((i) => i.nome)
 }
 const numero = (s: string) => Number(s.trim().replace(',', '.') || NaN)
 

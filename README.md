@@ -27,6 +27,9 @@ mandare al team per mail, con in fondo i dati pronti da importare. Gruppi alimen
 (`src/lib/gruppi.ts`). Tra gli ingredienti si accettano solo quelli dell'elenco; quello che manca si scrive tra
 le «aggiunte alla spesa»: va nella lista, non conta nel voto e i suoi allergeni sono indicati come non controllati: quello che non si sa non va mai mostrato come assente.
 
+`data/ingredienti.json` contiene anche ingredienti che le ricette dell'app non usano, per chi scrive le proprie. Per ognuno:
+reparto, allergeni, carne o pesce, gruppo alimentare e mesi di stagione (se manca, tutto l'anno).
+
 Il voto della settimana (`src/lib/voto.ts`) usa frequenze e pesi di Cambusa Critica, sui soli pranzi e cene.
 
 Chi prova l'app ha già dati salvati (`mc:…` nel browser) e file esportati: ogni versione deve continuare a leggerli.

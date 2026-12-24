@@ -2,9 +2,9 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { INGREDIENTI, RICETTE, impostaPersonali, nonControllati, ricetta, vegetariana } from './dati'
 import { FAMIGLIA_INIZIALE, doseFamiglia } from './famiglia'
 import { conStagione, gruppiDa, periodo } from './gruppi'
-import { BOZZA_VUOTA, RIGA_VUOTA, daBozza, errori, inBozza, inRicetta, leggi, leggiFile, mailProposta, scriviFile, simili, testoProposta, type Bozza } from './personali'
+import { BOZZA_VUOTA, RIGA_VUOTA, daBozza, errori, inBozza, inElenco, inRicetta, leggi, leggiFile, mailProposta, scriviFile, simili, testoProposta, type Bozza } from './personali'
 import { RITMO_INIZIALE, mettiPiatto, possibili, preparaSettimana } from './settimana'
-import { listaSpesa } from './spesa'
+import { REPARTI, listaSpesa } from './spesa'
 import type { Pasto } from './tipi'
 import { valuta } from './voto'
 
@@ -26,7 +26,19 @@ describe('gruppi alimentari ricavati dagli ingredienti', () => {
     }
   })
   it('ogni carne o pesce in elenco ha un gruppo', () => {
-    expect(INGREDIENTI.filter((i) => i.carnePesce && !i.gruppo).map((i) => i.nome)).toEqual([])
+    expect(INGREDIENTI.filter((i) => i.carnePesce && !i.gruppo).map((i) => i.nome)).toEqual(['Brodo di carne', 'Brodo di pesce', 'Colla di pesce', 'Salsa Worcester', 'Strutto'])
+  })
+  it('elenco: nomi tutti diversi, reparti e allergeni conosciuti, allergeni ovvi presenti', () => {
+    const allergeni = ['glutine', 'crostacei', 'uova', 'pesce', 'arachidi', 'soia', 'latte', 'frutta_guscio', 'sedano', 'senape', 'sesamo', 'solfiti', 'lupini', 'molluschi']
+    expect(new Set(INGREDIENTI.map((i) => inElenco(i.nome))).size).toBe(INGREDIENTI.length)
+    for (const i of INGREDIENTI) {
+      expect(Object.keys(REPARTI), i.nome).toContain(i.reparto)
+      for (const a of i.allergeni) expect(allergeni, i.nome).toContain(a)
+      if (i.gruppo === 'FORMAGGIO') expect(i.allergeni, i.nome).toContain('latte')
+      if (i.gruppo === 'UOVA') expect(i.allergeni, i.nome).toContain('uova')
+      if (i.gruppo === 'PESCE') expect(i.allergeni.some((a) => ['pesce', 'crostacei', 'molluschi'].includes(a)), i.nome).toBe(true)
+      if (i.gruppo === 'PASTA' && !/senza glutine/.test(i.nome)) expect(i.allergeni, i.nome).toContain('glutine')
+    }
   })
 })
 
@@ -61,6 +73,8 @@ describe('ricette dell’utente', () => {
     expect(errori({ ...bozza, ingredienti: [riga('Tofu affumicato', '200', 'gr', { aggiunta: true })] })).toEqual(['Aggiungi almeno un ingrediente dell’elenco.'])
     expect(simili('zucchina')).toContain('Zucchine')
     expect(simili('xyz')).toEqual([])
+    // la prima parola conta di più: il tofu affumicato è tofu, non pancetta
+    expect(simili('tofu affumicato')[0]).toBe('Tofu')
   })
   it('stagioni che non si incontrano: mai proposta e fuori stagione nel voto, salvo surgelati', () => {
     const p = daBozza({ ...bozza, ingredienti: [riga('asparagi', '400'), riga('zucca', '400')] }, () => 'mia-2')
@@ -95,7 +109,7 @@ describe('ricette dell’utente', () => {
     for (const guasto of [null, {}, { ...mia, id: 'pasta-al-ragu' }, { ...mia, minuti: 'x' }, { ...mia, per: 0 }, { ...mia, ingredienti: [{ nome: 'riso', dose: -1, unita: 'gr' }] }, { ...mia, categoria: 'pane' }]) expect(leggi(guasto)).toBeNull()
   })
   it('un ingrediente fuori elenco senza dettagli resta segnalato', () => {
-    const r = leggi({ ...mia, ingredienti: [{ nome: 'Seitan', dose: 100, unita: 'gr' }] })!
+    const r = leggi({ ...mia, ingredienti: [{ nome: 'Alga inventata', dose: 100, unita: 'gr' }] })!
     expect(r.ingredienti[0].fuoriLista).toEqual({ reparto: 'Altro', carnePesce: null })
   })
   it('la mail per il team contiene la ricetta com’è stata scritta e i dati per importarla', () => {
