@@ -64,7 +64,9 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await js(`document.querySelector('.voto').open = true`); await pausa(); await foto(`${nome}-2c-voto`, false)
 
   // ricetta dell'utente, con un ingrediente fuori elenco
-  await vai('ricette'); await clic('Scrivi una ricetta'); await clic('Salva la ricetta')
+  await vai('ricette')
+  controlla(await js(`(() => { const t = document.querySelector('h1').getBoundingClientRect(), b = document.querySelector('.titolo-riga button').getBoundingClientRect(); return b.left > t.right && b.top < t.bottom && b.bottom > t.top && getComputedStyle(document.querySelector('.titolo-riga')).backgroundColor === 'rgba(0, 0, 0, 0)' })()`), `${nome}: «Scrivi una ricetta» è a destra del titolo`)
+  await clic('Scrivi una ricetta'); await clic('Salva la ricetta')
   controlla(await js(`document.querySelectorAll('.errori li').length`) > 0, `${nome}: il modulo vuoto non si salva`)
   await scrivi('.modulo label input', 'Ceci e tofu <b>di casa</b>'); await scrivi('.modulo input[inputmode=numeric]', '25')
   await scrivi('[aria-label="Ingrediente 1"]', 'ceci in scatola'); await scrivi('[aria-label="Quantità 1"]', '400')

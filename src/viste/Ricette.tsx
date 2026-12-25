@@ -35,9 +35,9 @@ export function VistaRicette({ mese, nomeMese, vegetariana, esclusi, personali, 
   const trovateMie = lista.filter((r) => r.mia).length
   return (
     <>
-      <div className="titolo"><h1>Le ricette</h1>
+      <div className="titolo">
+        <div className="titolo-riga"><h1>Le ricette</h1><button className="secondario" onClick={scrivi}>Scrivi una ricetta</button></div>
         <p>{lista.length} {lista.length === 1 ? 'ricetta' : 'ricette'}{trovateMie > 0 && trovateMie < lista.length && `, di cui ${trovateMie} ${trovateMie === 1 ? 'tua' : 'tue'}`}</p>
-        <div className="azioni"><button className="principale" onClick={scrivi}>Scrivi una ricetta tua</button>{mie === 0 && <span>Manca un piatto di casa? Aggiungilo: entra nel menù, nella spesa e nel voto.</span>}</div>
       </div>
       <div className="filtri">
         <input type="search" placeholder="Piatto o ingrediente" aria-label="Cerca un piatto o un ingrediente" value={cerca} onChange={(e) => setCerca(e.target.value)} />
@@ -47,7 +47,7 @@ export function VistaRicette({ mese, nomeMese, vegetariana, esclusi, personali, 
         <label className="scelta"><input type="checkbox" checked={stagione} onChange={(e) => setStagione(e.target.checked)} />Solo di stagione ({nomeMese})</label>
         {mie > 0 && <label className="scelta"><input type="checkbox" checked={solo} onChange={(e) => setSoloMie(e.target.checked)} />Solo le mie ({mie})</label>}
       </div>
-      {!lista.length && <p>Nessun piatto con questi filtri. Prova a togliere «{solo ? 'Solo le mie' : 'Solo di stagione'}».</p>}
+      {!lista.length && <p>Nessun piatto con questi filtri. Prova a togliere «{solo ? 'Solo le mie' : 'Solo di stagione'}». Se manca, puoi scriverlo tu.</p>}
       {(['piatto_unico', 'primo', 'secondo', 'contorno', 'base', 'dolce'] as Categoria[]).map((c) => {
         const qui = lista.filter((r) => r.categoria === c).sort((a, b) => a.nome.localeCompare(b.nome, 'it'))
         return qui.length > 0 && (

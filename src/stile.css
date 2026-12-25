@@ -23,7 +23,7 @@ nav { display: flex; gap: 2px; margin-inline: -10px; } nav a { color: inherit; t
 nav a:hover { background: #ffd34a; } nav a[aria-current] { background: var(--inchiostro); color: #fff; }
 main { padding-block: 36px 48px; display: grid; gap: 24px; } main > * { min-width: 0; }
 footer { padding-block: 20px 32px; color: var(--grigio); font-size: .9rem; }
-.titolo { display: grid; gap: 10px; } .titolo p { font-size: 1.1rem; }
+.titolo { display: grid; gap: 10px; } .titolo p { font-size: 1.1rem; } .titolo-riga { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; }
 
 .ritmo { background: #fff; border: 1.5px solid var(--bordo); border-radius: 12px; padding: 0 18px; }
 .ritmo summary { cursor: pointer; font-weight: 700; padding: 13px 0; } .ritmo[open] { padding-bottom: 16px; }
