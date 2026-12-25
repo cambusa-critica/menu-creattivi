@@ -1,4 +1,5 @@
 import { FASCE, quanti } from '../lib/famiglia'
+import { Icona } from './Icona'
 import type { Famiglia, Fascia } from '../lib/tipi'
 
 export function VistaFamiglia({ famiglia, setFamiglia }: { famiglia: Famiglia; setFamiglia: (f: Famiglia) => void }) {
@@ -22,6 +23,7 @@ export function VistaFamiglia({ famiglia, setFamiglia }: { famiglia: Famiglia; s
       </ul>
       <label className="scelta">
         <input type="checkbox" checked={famiglia.vegetariana} onChange={(e) => setFamiglia({ ...famiglia, vegetariana: e.target.checked })} />
+        <Icona nome="verdura" lato={22} />
         Cucina vegetariana (senza carne e pesce) per tutti
       </label>
       <p className="nota">Le modifiche alle persone aggiornano subito dosi e spesa. Per cambiare i piatti, ricrea il menù.</p>

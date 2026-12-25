@@ -1,6 +1,12 @@
 import { useMemo, useState } from 'react'
 import { ORDINE, listaSpesa, testoSpesa } from '../lib/spesa'
+import { Icona, type Disegno } from './Icona'
 import type { Famiglia, Pasto } from '../lib/tipi'
+
+const REPARTO: Record<string, Disegno> = {
+  'Frutta e verdura': 'carota', 'Carne e pesce': 'pesce', 'Banco frigo': 'formaggio', Pane: 'pane', 'Pasta, riso e dispensa': 'pasta',
+  'Scatolame e conserve': 'barattolo', 'Condimenti e aromi': 'olio',
+}
 
 export function VistaSpesa({ settimana, famiglia, presi, setPresi }: {
   settimana: Pasto[]; famiglia: Famiglia; presi: string[]; setPresi: (p: string[]) => void
@@ -8,7 +14,7 @@ export function VistaSpesa({ settimana, famiglia, presi, setPresi }: {
   const voci = useMemo(() => listaSpesa(settimana, famiglia), [settimana, famiglia])
   const [esito, setEsito] = useState('')
   const mancano = voci.filter((v) => !presi.includes(v.chiave))
-  if (!voci.length) return <div className="titolo"><h1>La spesa</h1><p>La lista si scrive da sola quando <a href="#settimana">prepari la settimana</a>.</p></div>
+  if (!voci.length) return <div className="titolo"><h1>La spesa</h1><p>La lista si scrive da sola quando <a href="#settimana">crei il menù</a>.</p></div>
 
   const segna = (k: string) => {
     const attuali = presi.filter((p) => voci.some((v) => v.chiave === p))
@@ -22,14 +28,14 @@ export function VistaSpesa({ settimana, famiglia, presi, setPresi }: {
     <>
       <div className="titolo"><h1>La spesa</h1><p>{mancano.length ? `Mancano ${mancano.length} cose su ${voci.length}.` : 'Hai preso tutto.'}</p></div>
       <div className="azioni">
-        <button className="principale" disabled={!mancano.length} onClick={copia}>Copia quello che manca</button>
+        <button className="principale" disabled={!mancano.length} onClick={copia}><Icona nome="copia" />Copia quello che manca</button>
         <span role="status">{esito}</span>
       </div>
       <div className="reparti">
         {ORDINE.map((r) => {
           const qui = voci.filter((v) => v.reparto === r)
           return qui.length > 0 && (
-            <section key={r}><h2>{r}</h2>
+            <section key={r}><h2><Icona nome={REPARTO[r] ?? 'spesa'} lato={24} />{r}</h2>
               <ul>{qui.map((v) => (
                 <li key={v.chiave}><label>
                   <input type="checkbox" checked={presi.includes(v.chiave)} onChange={() => segna(v.chiave)} />

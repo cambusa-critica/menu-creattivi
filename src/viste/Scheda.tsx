@@ -3,6 +3,8 @@ import { CATEGORIE, GIORNI, allergeni, ingredientiPer, nonControllati, tempoRice
 import { doseFamiglia, quanti, scriviDose } from '../lib/famiglia'
 import { conStagione } from '../lib/gruppi'
 import { EMAIL, daCondividere, linkTelegram, linkWhatsApp, mailProposta } from '../lib/personali'
+import { disegno } from '../lib/disegno'
+import { Icona, Quadratino } from './Icona'
 import { scarica } from '../lib/scarica'
 import type { Famiglia, Pasto, Personale, Ricetta } from '../lib/tipi'
 
@@ -35,8 +37,13 @@ export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, pers
     <dialog ref={ref} aria-labelledby="nome-piatto" onClose={chiudi} onClick={(e) => { if (e.target === ref.current) chiudi() }}>
       <div className={r.mia ? 'scheda mia' : 'scheda'}>
         <button className="chiudi" onClick={chiudi}>Chiudi</button>
-        <h2 id="nome-piatto">{r.nome}</h2>
-        <p className="dati">{CATEGORIE[r.categoria]}{r.minuti > 0 && `, ${tempoRicetta(r)}`}{r.forno && ', serve il forno'}</p>
+        <div className="testa">
+          <Quadratino nome={disegno(r)} grande />
+          <div>
+            <h2 id="nome-piatto">{r.nome}</h2>
+            <p className="dati">{CATEGORIE[r.categoria]}{r.minuti > 0 && `, ${tempoRicetta(r)}`}{r.forno && ', serve il forno'}</p>
+          </div>
+        </div>
         {salvata && <p className="salvata" role="status"><strong>Ricetta salvata.</strong> La trovi nella pagina Ricette insieme alle altre, alla voce «{CATEGORIE[r.categoria]}», segnata in viola.</p>}
         {salvata === false && personale && (
           <div className="avviso" role="alert"><p><strong>Ricetta non salvata:</strong> la memoria del browser è piena o bloccata. Se chiudi l’app si perde. Mettila in un file, che poi potrai ricaricare dalla pagina Ricette.</p>
@@ -61,15 +68,15 @@ export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, pers
           <div className="metti">
             <h3>Mettila nella settimana</h3>
             <select aria-label="Pasto" value={dove} onChange={(e) => setDove(Number(e.target.value))}>{pasti.map((p, i) => <option key={i} value={i}>{GIORNI[p.giorno]}, {p.momento}</option>)}</select>
-            <button className="principale" onClick={() => metti(pasti[dove])}>Metti</button>
+            <button className="principale" onClick={() => metti(pasti[dove])}><Icona nome="settimana" />Metti</button>
             <p className="nota">Prende il posto del piatto uguale per tipo e blocca il pasto.</p>
           </div>
         )}
         {personale && (
           <>
             <div className="azioni">
-              <button className="secondario" aria-expanded={scelte || undefined} onClick={() => void condividi(personale)}>Condividi</button>
-              <button className="secondario" onClick={modifica}>Modifica</button>
+              <button className="secondario" aria-expanded={scelte || undefined} onClick={() => void condividi(personale)}><Icona nome="condividi" />Condividi</button>
+              <button className="secondario" onClick={modifica}><Icona nome="modifica" />Modifica</button>
               <button className="testo" onClick={() => { if (confirm(`Cancellare «${personale.nome}»? Non si può annullare.`)) cancella() }}>Cancella</button>
             </div>
             {scelte && (

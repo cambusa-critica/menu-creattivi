@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { RICETTE, VELOCE, ingrediente, ingredientiPer, ricetta, vegetariana } from './dati'
+import { disegno } from './disegno'
 import { FAMIGLIA_INIZIALE, doseFamiglia, scriviDose } from './famiglia'
 import { RITMO_INIZIALE, alternative, possibili, preparaSettimana } from './settimana'
 import { listaSpesa } from './spesa'
@@ -10,6 +11,11 @@ const piena: Ritmo = RITMO_INIZIALE.map((_, g) => ({ pranzo: g > 4 ? 'calma' : '
 const veg: Famiglia = { ...FAMIGLIA_INIZIALE, vegetariana: true }
 
 describe('dati', () => {
+  it('ogni piatto ha l’icona di quello che contiene', () => {
+    const di = (nome: string) => disegno(RICETTE.find((r) => r.nome === nome)!)
+    expect(['Gnocchi al pomodoro', 'Pasta al ragù', 'Risotto ai funghi', 'Pollo alla brace', 'Merluzzo alla pizzaiola', 'Melanzane alla pizzaiola', 'Pizza Margherita', 'Frittata di zucchine', 'Falafel', 'Minestra di legumi', 'Spaghetti di carote', 'Pane integrale'].map(di))
+      .toEqual(['pasta', 'pasta', 'riso', 'carne', 'pesce', 'formaggio', 'pizza', 'uova', 'legumi', 'zuppa', 'carota', 'pane'])
+  })
   it('id unici e ingredienti tutti conosciuti', () => {
     expect(new Set(RICETTE.map((r) => r.id)).size).toBe(RICETTE.length)
     for (const r of RICETTE) for (const i of r.ingredienti) expect(ingrediente(i.nome), i.nome).toBeDefined()

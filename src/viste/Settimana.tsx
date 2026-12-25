@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { CATEGORIE, GIORNI, MESI, durata, ricetta } from '../lib/dati'
 import { minutiPasto } from '../lib/settimana'
 import type { Momento, Pasto, Ritmo, Tempo } from '../lib/tipi'
+import { disegno } from '../lib/disegno'
+import { Icona, Quadratino } from './Icona'
 import { VotoSettimana } from './Voto'
 
 const TEMPI: [Tempo, string][] = [['no', 'Niente'], ['veloce', 'Veloce'], ['calma', 'Con calma']]
@@ -56,9 +58,9 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
       </details>
 
       <div className={fatta ? 'titolo-riga settimana-riga' : 'azioni'}>
-        {fatta && <h2>La tua settimana</h2>}
+        {fatta && <h2>La settimana</h2>}
         <button className={fatta ? 'secondario' : 'principale'} disabled={nessuno || !persone} onClick={() => { prepara(); setRitmoAperto(false) }}>
-          {fatta ? 'Ricrea il menù' : 'Crea il menù della settimana'}
+          <Icona nome={fatta ? 'ricrea' : 'settimana'} />{fatta ? 'Ricrea il menù' : 'Crea il menù della settimana'}
         </button>
         {!persone && <span>Prima indica <a href="#famiglia">chi mangia</a>.</span>}
         {nessuno && <span>Scegli almeno un pasto.</span>}
@@ -69,7 +71,7 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
 
       {prima.length > 0 && (
         <aside className="prima">
-          <h2>Da pensare prima</h2>
+          <h2><Icona nome="tempo" lato={22} />Da pensare prima</h2>
           <ul>{prima.map(({ p, r }) => <li key={`${p.giorno}${p.momento}${r!.id}`}><strong>{GIORNI[p.giorno]}, {p.momento}:</strong> {r!.prima} ({r!.nome})</li>)}</ul>
         </aside>
       )}
@@ -83,14 +85,14 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
               {pasti.map((p) => (
                 <article key={p.momento} className={`pasto ${p.tempo}`}>
                   <header>
-                    <h3>{p.momento}</h3>
+                    <h3><Icona nome={p.momento} />{p.momento}</h3>
                     <span className="tempo">{durata(minutiPasto(p))}</span>
                     <button className="blocca" aria-pressed={!!p.fisso} aria-label={`Blocca ${p.momento} di ${g}`} onClick={() => fissa(p)}><Lucchetto chiuso={!!p.fisso} />{p.fisso ? 'Bloccato' : 'Blocca'}</button>
                   </header>
                   <ul>
                     {p.piatti.map((id) => {
                       const r = ricetta(id)
-                      return r && <li key={id} className={r.mia ? 'mia' : undefined}><button onClick={() => apri(id, p)}><small>{CATEGORIE[r.categoria]}{r.mia && ', ricetta tua'}</small>{r.nome}</button></li>
+                      return r && <li key={id} className={r.mia ? 'mia' : undefined}><button onClick={() => apri(id, p)}><Quadratino nome={disegno(r)} /><span className="nome"><small>{CATEGORIE[r.categoria]}{r.mia && ', ricetta tua'}</small>{r.nome}</span></button></li>
                     })}
                   </ul>
                 </article>

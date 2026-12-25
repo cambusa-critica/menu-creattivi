@@ -2,6 +2,8 @@ import { useRef, useState } from 'react'
 import { CATEGORIE, VELOCE, tempoRicetta, ricetta, tutteLeRicette, vegetariana as eVegetariana } from '../lib/dati'
 import { leggiFile } from '../lib/personali'
 import type { Categoria, Personale, Ricetta } from '../lib/tipi'
+import { disegno } from '../lib/disegno'
+import { Icona, Quadratino } from './Icona'
 import { scarica } from '../lib/scarica'
 
 const senzaAccenti = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -36,7 +38,7 @@ export function VistaRicette({ mese, nomeMese, vegetariana, esclusi, personali, 
   return (
     <>
       <div className="titolo">
-        <div className="titolo-riga"><h1>Le ricette</h1><button className="secondario" onClick={scrivi}>Scrivi una ricetta</button></div>
+        <div className="titolo-riga"><h1>Le ricette</h1><button className="secondario" onClick={scrivi}><Icona nome="modifica" />Scrivi una ricetta</button></div>
         <p>{lista.length} {lista.length === 1 ? 'ricetta' : 'ricette'}{trovateMie > 0 && trovateMie < lista.length && `, di cui ${trovateMie} ${trovateMie === 1 ? 'tua' : 'tue'}`}</p>
       </div>
       <div className="filtri">
@@ -52,7 +54,7 @@ export function VistaRicette({ mese, nomeMese, vegetariana, esclusi, personali, 
         const qui = lista.filter((r) => r.categoria === c).sort((a, b) => a.nome.localeCompare(b.nome, 'it'))
         return qui.length > 0 && (
           <section className="ricettario" key={c}><h2>{CATEGORIE[c]}</h2>
-            <ul>{qui.map((r) => <li key={r.id} className={r.mia ? 'mia' : undefined}><button onClick={() => apri(r.id)}><span>{r.nome}{r.mia && <mark className="tua">tua</mark>}{r.daRivedere && <mark>da rivedere</mark>}</span><small>{perche(r)}{tempoRicetta(r)}</small></button></li>)}</ul>
+            <ul>{qui.map((r) => <li key={r.id} className={r.mia ? 'mia' : undefined}><button onClick={() => apri(r.id)}><Quadratino nome={disegno(r)} /><span className="nome">{r.nome}{r.mia && <mark className="tua">tua</mark>}{r.daRivedere && <mark>da rivedere</mark>}</span><small>{perche(r)}{tempoRicetta(r)}</small></button></li>)}</ul>
           </section>
         )
       })}

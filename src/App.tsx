@@ -7,6 +7,7 @@ import { RITMO_INIZIALE, alternative, mettiPiatto, preparaSettimana } from './li
 import type { Famiglia, Pasto, Personale, Ritmo } from './lib/tipi'
 import { VistaFamiglia } from './viste/Famiglia'
 import { VistaRicette } from './viste/Ricette'
+import { Icona, type Disegno } from './viste/Icona'
 import { SchedaRicetta } from './viste/Scheda'
 import { VistaScrivi } from './viste/Scrivi'
 import { VistaSettimana } from './viste/Settimana'
@@ -90,9 +91,9 @@ export default function App() {
     <>
       <header className="testata">
         <div className="largo">
-          <a className="marchio" href="#settimana"><img src="./icona.svg" alt="" width="44" height="44" /><span>Menù CreAttivi</span></a>
+          <a className="marchio" href="#settimana"><img src="./logo.svg" alt="" width="52" height="52" /><span>Menù CreAttivi</span></a>
           <nav aria-label="Pagine">
-            {PAGINE.map(([id, nome]) => <a key={id} href={`#${id}`} aria-current={pagina === id || (pagina === 'scrivi' && id === 'ricette') ? 'page' : undefined}>{nome}</a>)}
+            {PAGINE.map(([id, nome]) => <a key={id} href={`#${id}`} aria-current={pagina === id || (pagina === 'scrivi' && id === 'ricette') ? 'page' : undefined}><Icona nome={id as Disegno} lato={22} />{nome}</a>)}
           </nav>
         </div>
       </header>
