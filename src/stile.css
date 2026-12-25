@@ -71,7 +71,7 @@ dialog { border: 0; border-radius: 16px; padding: 0; width: min(600px, calc(100v
 :root { --blu-ch: #e4edfa; }
 .mia { background: var(--blu-ch); box-shadow: inset 5px 0 0 var(--blu); } .pasto li.mia button { padding-left: 18px; } .pasto li.mia small { color: var(--blu); font-weight: 600; } .pasto li.mia button:hover { background: #d3e1f6; }
 .scheda.mia { background: #fff; box-shadow: inset 0 7px 0 var(--blu); } p.tua, mark.tua { background: var(--blu); color: #fff; } p.tua { border-radius: 8px; padding: 5px 12px; font-weight: 600; font-size: .92rem; }
-.mie { background: var(--blu-ch); border: 1.5px solid var(--blu); border-radius: 12px; padding: 18px; gap: 12px; } .mie li button { background: transparent; border-color: #a9c1e4; } .mie .nota { color: #3f4a59; }
+.mie { background: var(--blu-ch); border: 1.5px solid var(--blu); border-radius: 12px; padding: 18px; gap: 12px; } .ricettario li.mia button { background: transparent; border-color: #a9c1e4; padding-left: 16px; } .ricettario li.mia button:hover { background: #d3e1f6; } .ricettario li.mia small { white-space: normal; text-align: right; }
 .secondario { background: #fff; color: var(--inchiostro); text-decoration: none; border: 1.5px solid var(--bordo); border-radius: 10px; font-weight: 600; padding: 10px 16px; } .secondario:hover { border-color: var(--inchiostro); } .mie .secondario { border-color: var(--blu); }
 a.principale { text-decoration: none; display: inline-block; }
 .tua-azioni { background: var(--blu-ch); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; width: 100%; } .metti { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; width: 100%; } .metti h3, .metti .nota { flex-basis: 100%; }
