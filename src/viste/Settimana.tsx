@@ -20,6 +20,7 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
 }) {
   const [ritmoAperto, setRitmoAperto] = useState(settimana.length === 0)
   const imposta = (g: number, m: Momento, t: Tempo) => setRitmo(ritmo.map((x, i) => (i === g ? { ...x, [m]: t } : x)))
+  const fatta = settimana.length > 0
   const nessuno = ritmo.every((g) => g.pranzo === 'no' && g.cena === 'no')
   const prima = settimana.flatMap((p) => p.piatti.map((id) => ({ p, r: ricetta(id) }))).filter((x) => x.r?.prima)
 
@@ -54,13 +55,14 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
         </div>
       </details>
 
-      <div className="azioni">
-        <button className="principale" disabled={nessuno || !persone} onClick={() => { prepara(); setRitmoAperto(false) }}>
-          {settimana.length ? 'Rifai la settimana' : 'Prepara la settimana'}
+      <div className={fatta ? 'titolo-riga settimana-riga' : 'azioni'}>
+        {fatta && <h2>La tua settimana</h2>}
+        <button className={fatta ? 'secondario' : 'principale'} aria-label={fatta ? 'Rifai la settimana' : undefined} disabled={nessuno || !persone} onClick={() => { prepara(); setRitmoAperto(false) }}>
+          {fatta ? 'Rifai' : 'Prepara la settimana'}
         </button>
         {!persone && <span>Prima indica <a href="#famiglia">chi mangia</a>.</span>}
         {nessuno && <span>Scegli almeno un pasto.</span>}
-        {settimana.length > 0 && <span className="nota">I pasti bloccati non cambiano.</span>}
+        {fatta && <p className="nota">«Rifai» cambia tutti i pasti, tranne quelli bloccati.</p>}
       </div>
 
       {settimana.length > 0 && <VotoSettimana settimana={settimana} vegetariana={vegetariana} mese={mese} />}

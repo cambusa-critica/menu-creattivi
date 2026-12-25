@@ -1,11 +1,11 @@
 :root {
   --giallo: #f5b800; --inchiostro: #1c1a17; --grigio: #5d5a54; --riga: #dfe6ee; --bordo: #c5ced8;
-  --verde: #17704a; --verde-ch: #dff2e8; --rosso: #b3361f; --rosso-ch: #fde6df; --blu: #1d4f91;
-  color: var(--inchiostro); background: #fff;
+  --verde: #17704a; --verde-ch: #dff2e8; --rosso: #b3361f; --rosso-ch: #fde6df; --blu: #1d4f91; --sfondo: #e9eef3;
+  color: var(--inchiostro); background: var(--sfondo);
   font: 1rem/1.5 'Bricolage Grotesque Variable', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: #fff linear-gradient(var(--riga) 1px, transparent 1px) 0 0 / 24px 24px; background-image: linear-gradient(#eef2f6 1px, transparent 1px), linear-gradient(90deg, #eef2f6 1px, transparent 1px); min-height: 100vh; }
+body { margin: 0; background: var(--sfondo); min-height: 100vh; }
 .largo { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
 h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
 h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.05; font-weight: 750; letter-spacing: -.02em; text-wrap: balance; }
@@ -23,7 +23,7 @@ nav { display: flex; gap: 2px; margin-inline: -10px; } nav a { color: inherit; t
 nav a:hover { background: #ffd34a; } nav a[aria-current] { background: var(--inchiostro); color: #fff; }
 main { padding-block: 36px 48px; display: grid; gap: 24px; } main > * { min-width: 0; }
 footer { padding-block: 20px 32px; color: var(--grigio); font-size: .9rem; }
-.titolo { display: grid; gap: 10px; } .titolo p { font-size: 1.1rem; } .titolo-riga { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; }
+.titolo { display: grid; gap: 10px; } .titolo p { font-size: 1.1rem; } .settimana-riga h2 { font-size: 1.45rem; } .settimana-riga .nota { flex-basis: 100%; max-width: none; } .titolo-riga { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; }
 
 .ritmo { background: #fff; border: 1.5px solid var(--bordo); border-radius: 12px; padding: 0 18px; }
 .ritmo summary { cursor: pointer; font-weight: 700; padding: 13px 0; } .ritmo[open] { padding-bottom: 16px; }
@@ -54,7 +54,7 @@ small { color: var(--grigio); font-weight: 400; font-size: .85rem; }
 .reparti li + li { border-top: 1px solid var(--riga); } .reparti label { display: flex; gap: 12px; align-items: center; padding: 9px 16px; cursor: pointer; } .reparti label span { display: grid; flex: 1; min-width: 0; line-height: 1.3; } .reparti b { font-weight: 600; } .reparti em { font-style: normal; font-weight: 600; white-space: nowrap; } .reparti label:has(:checked) :is(b, em) { text-decoration: line-through; color: var(--grigio); }
 
 .filtri { display: flex; flex-wrap: wrap; gap: 10px 14px; } .filtri input[type=search] { flex: 1 1 240px; }
-.ricettario { display: grid; gap: 8px; } .ricettario ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 0 20px; }
+.ricettario { display: grid; gap: 8px; } .ricettario ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 0 20px; background: #fff; border: 1.5px solid var(--bordo); border-radius: 12px; padding: 4px 10px; overflow: hidden; } .ricettario li button { height: 100%; }
 .ricettario li button, .altre button { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; text-align: left; background: #fff; border: 0; border-bottom: 1px solid var(--bordo); padding: 11px 8px; } .ricettario small, .altre small { white-space: nowrap; }
 mark { background: var(--giallo); color: inherit; font-size: .78rem; padding: 1px 7px; border-radius: 6px; margin-left: 8px; white-space: nowrap; }
 
