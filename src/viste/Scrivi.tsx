@@ -101,7 +101,7 @@ export function VistaScrivi({ bozza, setBozza, salva, svuota }: { bozza: Bozza; 
         <label className="intero">Da pensare prima (ammollo, lievitazione…)<input type="text" maxLength={120} value={b.prima} onChange={(e) => metti({ prima: e.target.value })} /></label>
         <div className="intero">
           <label className="scelta"><input type="checkbox" checked={b.forno} onChange={(e) => metti({ forno: e.target.checked })} />Serve il forno</label>
-          {!resa && <label className="scelta"><input type="checkbox" checked={b.proponi} onChange={(e) => metti({ proponi: e.target.checked })} />Proponila quando preparo la settimana</label>}
+          {!resa && <label className="scelta"><input type="checkbox" checked={b.proponi} onChange={(e) => metti({ proponi: e.target.checked })} />Proponila quando creo il menù</label>}
         </div>
 
         {capita && (

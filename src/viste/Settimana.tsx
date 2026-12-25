@@ -57,12 +57,12 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
 
       <div className={fatta ? 'titolo-riga settimana-riga' : 'azioni'}>
         {fatta && <h2>La tua settimana</h2>}
-        <button className={fatta ? 'secondario' : 'principale'} aria-label={fatta ? 'Rifai la settimana' : undefined} disabled={nessuno || !persone} onClick={() => { prepara(); setRitmoAperto(false) }}>
-          {fatta ? 'Rifai' : 'Prepara la settimana'}
+        <button className={fatta ? 'secondario' : 'principale'} disabled={nessuno || !persone} onClick={() => { prepara(); setRitmoAperto(false) }}>
+          {fatta ? 'Ricrea il menù' : 'Crea il menù della settimana'}
         </button>
         {!persone && <span>Prima indica <a href="#famiglia">chi mangia</a>.</span>}
         {nessuno && <span>Scegli almeno un pasto.</span>}
-        {fatta && <p className="nota">«Rifai» cambia tutti i pasti, tranne quelli bloccati.</p>}
+        {fatta && <p className="nota">Se lo ricrei, cambiano tutti i pasti tranne quelli bloccati.</p>}
       </div>
 
       {settimana.length > 0 && <VotoSettimana settimana={settimana} vegetariana={vegetariana} mese={mese} />}

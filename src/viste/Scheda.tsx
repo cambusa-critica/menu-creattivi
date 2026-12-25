@@ -37,7 +37,7 @@ export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, pers
         <button className="chiudi" onClick={chiudi}>Chiudi</button>
         <h2 id="nome-piatto">{r.nome}</h2>
         <p className="dati">{CATEGORIE[r.categoria]}{r.minuti > 0 && `, ${tempoRicetta(r)}`}{r.forno && ', serve il forno'}</p>
-        {salvata && <p className="salvata" role="status"><strong>Ricetta salvata.</strong> La trovi nella pagina Ricette insieme alle altre, alla voce «{CATEGORIE[r.categoria]}», segnata in blu.</p>}
+        {salvata && <p className="salvata" role="status"><strong>Ricetta salvata.</strong> La trovi nella pagina Ricette insieme alle altre, alla voce «{CATEGORIE[r.categoria]}», segnata in viola.</p>}
         {salvata === false && personale && (
           <div className="avviso" role="alert"><p><strong>Ricetta non salvata:</strong> la memoria del browser è piena o bloccata. Se chiudi l’app si perde. Mettila in un file, che poi potrai ricaricare dalla pagina Ricette.</p>
             <button className="secondario" onClick={() => scarica([personale], id.replace(/^mia-/, 'ricetta-'))}>Salva in un file</button></div>
