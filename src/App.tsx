@@ -124,8 +124,8 @@ export default function App() {
       </main>
       <footer className="largo">
         <Avvertenze />
-        Versione di prova. Tutto resta su questo dispositivo: niente registrazione, niente pubblicità.{' '}
-        <a href="mailto:cambusecritiche.ricette@gmail.com?subject=Prova%20di%20Men%C3%B9%20CreAttivi">Scrivici cosa ne pensi</a>{' '}
+        Tutto resta su questo dispositivo: niente registrazione, niente pubblicità.{' '}
+        <a href="mailto:cambusecritiche.ricette@gmail.com?subject=Men%C3%B9%20CreAttivi">Scrivici cosa ne pensi</a>{' '}
         o guarda il <a href="https://github.com/cambusa-critica/menu-creattivi">codice</a>.
       </footer>
       {aperto && (
