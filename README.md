@@ -43,6 +43,8 @@ sceglie quando crea il menù e chi la usa la cambia dal pasto. Non si salva: si 
 usa una, l'app dice quali piatti oggi non vanno (stagione, vegetariani, glutine, età) e cambia solo quelli. Le ricette si riconoscono dal nome: chi ne
 rinomina una mette il vecchio id in `vecchiId`, e ogni ricetta nuova va aggiunta a `data/id-pubblicati.json` (`src/lib/menu.test.ts` lo controlla).
 
+Frutta e verdura di stagione (`src/lib/stagione.ts`, pagina `#stagione`): usa i `mesi` degli ingredienti, gli stessi con cui si scelgono le ricette.
+
 Il voto della settimana (`src/lib/voto.ts`) usa frequenze e pesi di Cambusa Critica, sui soli pranzi e cene.
 
 Chi prova l'app ha già dati salvati (`mc:…` nel browser) e file esportati: ogni versione deve continuare a leggerli.

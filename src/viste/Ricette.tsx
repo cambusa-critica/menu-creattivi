@@ -52,6 +52,7 @@ export function VistaRicette({ mese, nomeMese, vegetariana, senzaGlutine, esclus
         <label className="scelta"><input type="checkbox" checked={stagione} onChange={(e) => setStagione(e.target.checked)} />Solo di stagione ({nomeMese})</label>
         {mie > 0 && <label className="scelta"><input type="checkbox" checked={solo} onChange={(e) => setSoloMie(e.target.checked)} />Solo le mie ({mie})</label>}
       </div>
+      <p><a className="con-icona" href="#stagione"><Icona nome="verdura" />Frutta e verdura di stagione</a></p>
       {!lista.length && <p>Nessun piatto con questi filtri. Prova a togliere «{solo ? 'Solo le mie' : 'Solo di stagione'}». Se manca, puoi scriverlo tu.</p>}
       {(['piatto_unico', 'primo', 'secondo', 'contorno', 'base', 'dolce'] as Categoria[]).map((c) => {
         const qui = lista.filter((r) => r.categoria === c).sort((a, b) => a.nome.localeCompare(b.nome, 'it'))

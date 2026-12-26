@@ -15,10 +15,11 @@ import { SchedaRicetta } from './viste/Scheda'
 import { VistaScrivi } from './viste/Scrivi'
 import { VistaSettimana } from './viste/Settimana'
 import { VistaSpesa } from './viste/Spesa'
+import { VistaStagione } from './viste/Stagione'
 
 const PAGINE = [['settimana', 'Settimana'], ['menu', 'I miei menù'], ['spesa', 'Spesa'], ['ricette', 'Ricette'], ['famiglia', 'Chi mangia']] as const
-type Pagina = (typeof PAGINE)[number][0] | 'scrivi'
-const daIndirizzo = (): Pagina => (location.hash === '#scrivi' ? 'scrivi' : undefined) ?? PAGINE.find(([id]) => `#${id}` === location.hash)?.[0] ?? 'settimana'
+type Pagina = (typeof PAGINE)[number][0] | 'scrivi' | 'stagione'
+const daIndirizzo = (): Pagina => (['scrivi', 'stagione'] as const).find((p) => location.hash === `#${p}`) ?? PAGINE.find(([id]) => `#${id}` === location.hash)?.[0] ?? 'settimana'
 
 export default function App() {
   const [pagina, setPagina] = useState(daIndirizzo)
@@ -136,7 +137,7 @@ export default function App() {
         <div className="largo">
           <a className="marchio" href="#settimana"><img src="./logo.svg" alt="" width="52" height="52" /><span>Menù CreAttivi</span></a>
           <nav aria-label="Pagine">
-            {PAGINE.map(([id, nome]) => <a key={id} href={`#${id}`} aria-current={pagina === id || (pagina === 'scrivi' && id === 'ricette') ? 'page' : undefined}><Icona nome={id as Disegno} lato={22} />{nome}</a>)}
+            {PAGINE.map(([id, nome]) => <a key={id} href={`#${id}`} aria-current={pagina === id || ((pagina === 'scrivi' || pagina === 'stagione') && id === 'ricette') ? 'page' : undefined}><Icona nome={id as Disegno} lato={22} />{nome}</a>)}
           </nav>
         </div>
       </header>
@@ -162,12 +163,13 @@ export default function App() {
             rinomina={(m, nome) => scriviMenu(menu.map((x) => (x.id === m.id ? { ...x, nome } : x)))}
             cancella={(m) => { scriviMenu(menu.filter((x) => x.id !== m.id)); if (origine === m.id) setOrigine('') }} />
         )}
-        {pagina === 'spesa' && <VistaSpesa settimana={settimana} famiglia={famiglia} presi={presi} setPresi={setPresi} />}
+        {pagina === 'spesa' && <VistaSpesa mese={mese} settimana={settimana} famiglia={famiglia} presi={presi} setPresi={setPresi} />}
         {pagina === 'ricette' && (
           <VistaRicette mese={mese} nomeMese={MESI[mese - 1]} vegetariana={famiglia.vegetariana} senzaGlutine={!!famiglia.senzaGlutine} esclusi={esclusi} personali={personali}
             scrivi={() => { location.hash = 'scrivi' }} carica={carica}
             riammetti={(id) => setEsclusi((e) => e.filter((x) => x !== id))} apri={(id) => setAperto({ id })} />
         )}
+        {pagina === 'stagione' && <VistaStagione regole={regole} apri={(id) => setAperto({ id })} />}
         {pagina === 'scrivi' && <VistaScrivi key={bozza.id ?? 'nuova'} bozza={bozza} setBozza={setBozza} salva={salva} svuota={() => { setBozza(BOZZA_VUOTA); location.hash = 'ricette' }} />}
         {pagina === 'famiglia' && <VistaFamiglia famiglia={famiglia} setFamiglia={setFamiglia} />}
       </main>

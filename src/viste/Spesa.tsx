@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react'
 import { ORDINE, listaSpesa, testoSpesa } from '../lib/spesa'
 import { Icona, type Disegno } from './Icona'
 import { AvvisoGlutine, NonPerCeliaci } from './Glutine'
+import { diStagione } from '../lib/stagione'
+import { aMese } from './Stagione'
 import type { Famiglia, Pasto } from '../lib/tipi'
 
 const REPARTO: Record<string, Disegno> = {
@@ -9,8 +11,8 @@ const REPARTO: Record<string, Disegno> = {
   'Scatolame e conserve': 'barattolo', 'Condimenti e aromi': 'olio',
 }
 
-export function VistaSpesa({ settimana, famiglia, presi, setPresi }: {
-  settimana: Pasto[]; famiglia: Famiglia; presi: string[]; setPresi: (p: string[]) => void
+export function VistaSpesa({ mese, settimana, famiglia, presi, setPresi }: {
+  mese: number; settimana: Pasto[]; famiglia: Famiglia; presi: string[]; setPresi: (p: string[]) => void
 }) {
   const voci = useMemo(() => listaSpesa(settimana, famiglia), [settimana, famiglia])
   const [esito, setEsito] = useState('')
@@ -48,6 +50,8 @@ export function VistaSpesa({ settimana, famiglia, presi, setPresi }: {
           )
         })}
       </div>
+      <aside className="frutta"><h2><Icona nome="frutta" lato={24} />Ricordati la frutta</h2>
+        <p>La lista conta solo gli ingredienti dei piatti. Di stagione {aMese(mese)}: {diStagione('frutta', mese).map((p) => p.nome.toLowerCase()).join(', ')}. <a href="#stagione">Vedi anche la verdura</a></p></aside>
     </>
   )
 }

@@ -159,10 +159,20 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   controlla(await js(`document.querySelector('dialog .ingredienti').innerText.includes('pasta senza glutine')`), `${nome}: nella ricetta c'è la pasta senza glutine`); await foto(`${nome}-13-glutine-ricetta`, false); await clicEsatto('Chiudi')
   await vai('spesa'); controlla(await js(`[...document.querySelectorAll('.reparti li')].find(l => l.innerText.includes('Curry'))?.innerText.includes('Solo con la scritta') && document.querySelector('.reparti').innerText.includes('Pasta senza glutine')`), `${nome}: nella spesa si dice quali prodotti vogliono la scritta`)
   await foto(`${nome}-14-glutine-spesa`)
-  for (const p of ['settimana', 'menu', 'spesa', 'ricette', 'famiglia']) { await vai(p); controlla(await js('document.documentElement.scrollWidth <= innerWidth'), `${nome}: filtro glutine, ${p} non sborda`); controlla(await js(`document.querySelector('main').innerText.includes('non sono pensati per celiaci')`), `${nome}: filtro glutine, in ${p} c'è l'avviso`) }
+  for (const p of ['settimana', 'menu', 'spesa', 'ricette', 'stagione', 'famiglia']) { await vai(p); controlla(await js('document.documentElement.scrollWidth <= innerWidth'), `${nome}: filtro glutine, ${p} non sborda`); controlla(await js(`document.querySelector('main').innerText.includes('non sono pensati per celiaci')`), `${nome}: filtro glutine, in ${p} c'è l'avviso`) }
   await js(`document.querySelector('.avvertenze summary').click()`); await pausa(); await foto(`${nome}-15-avvertenze`); await js(`document.querySelector('.avvertenze summary').click()`)
   await js(`${casella}.click()`); await pausa(); await js(`localStorage.setItem('mc:settimana', ${JSON.stringify(prima)})`); await cdp('Page.reload'); await pausa(900)
 
+  // di stagione: si arriva da tre pagine, si sfogliano i mesi senza toccare il menù, si apre una ricetta
+  for (const p of ['settimana', 'ricette', 'spesa']) { await vai(p); controlla(await js(`!!document.querySelector('main a[href="#stagione"]')`), `${nome}: da ${p} si va a frutta e verdura di stagione`) }
+  await js(`document.querySelector('.frutta').scrollIntoView({ block: 'center' })`); await pausa(); await foto(`${nome}-20-frutta-spesa`, false)
+  await vai('ricette'); await foto(`${nome}-21-ricette`, false); await vai('settimana'); const meseMenu = await js(`document.querySelector('[aria-label=Mese]').value`)
+  await js(`document.querySelector('main a[href="#stagione"]').click()`); await pausa(); await foto(`${nome}-22-stagione`)
+  await js(`(() => { const s = document.querySelector('[aria-label="Mese da vedere"]'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, '7'); s.dispatchEvent(new Event('change', { bubbles: true })) })()`); await pausa()
+  controlla(await js(`(() => { const t = document.querySelector('.stagioni').innerText; return t.includes('Melanzane') && t.includes('Pesche') && !t.includes('Cavolfiore') && !t.includes('Arance') })()`), `${nome}: a luglio melanzane e pesche, niente cavolfiore e arance`)
+  await js(`[...document.querySelectorAll('.prodotti summary')].find(s => s.textContent.includes('Zucchine')).click()`); await pausa(); await js(`[...document.querySelectorAll('.prodotti details[open]')][0].scrollIntoView({ block: 'center' })`); await pausa(); await foto(`${nome}-23-zucchine`, false)
+  await js(`document.querySelector('.prodotti details[open] li button').click()`); await pausa(); controlla(await js(`/zucchin/i.test(document.querySelector('dialog').innerText)`), `${nome}: dalla verdura si apre una ricetta che la usa`); await clicEsatto('Chiudi')
+  await vai('settimana'); controlla(await js(`document.querySelector('[aria-label=Mese]').value`) === meseMenu, `${nome}: sfogliare i mesi non cambia il menù`)
   // menù salvati: si salva, si cambia, si richiama; poi uno d'inverno usato a luglio
   await vai('menu'); controlla(await js(`document.querySelector('main').innerText.includes('Non ne hai ancora salvata nessuna')`), `${nome}: I miei menù, da vuoto, dice come fare`)
   await vai('settimana'); await clicEsatto('Salva questo menù'); await foto(`${nome}-16-salva-menu`, false); await clicEsatto('Salva')
@@ -186,7 +196,7 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await vai('menu'); await clicEsatto('Rinomina'); await cdp('Input.insertText', { text: 'Con i nonni' }); await pausa(); await clicEsatto('Salva'); controlla(await js(`[...document.querySelectorAll('.salvati h2')].some(h => h.innerText.includes('Con i nonni'))`), `${nome}: il menù si rinomina`)
   await clicEsatto('Usa questo menù'); await vai('menu'); await js(`[...document.querySelectorAll('.salvati > li')].find(l => l.innerText.includes('Con i nonni')).querySelector('.testo').click()`); await pausa(); controlla(await js(`document.querySelectorAll('.salvati > li').length`) === 1, `${nome}: il menù si cancella`)
 
-  for (const p of ['settimana', 'menu', 'spesa', 'ricette', 'famiglia']) { await vai(p); controlla(await js('document.documentElement.scrollWidth <= innerWidth'), `${nome}: ${p} non sborda`) }
+  for (const p of ['settimana', 'menu', 'spesa', 'ricette', 'stagione', 'famiglia']) { await vai(p); controlla(await js('document.documentElement.scrollWidth <= innerWidth'), `${nome}: ${p} non sborda`) }
   await cdp('Page.reload'); await pausa(900)
   controlla(await js(`localStorage.getItem('mc:settimana')`) === settimana, `${nome}: la settimana resta dopo il riavvio`)
   controlla(await js(`Object.keys(localStorage).every(k => k.startsWith('mc:'))`), `${nome}: si usa solo il prefisso mc:`)

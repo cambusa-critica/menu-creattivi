@@ -32,7 +32,7 @@ export function periodo(mesi: number[]): string {
   return mesi.filter((m) => !mesi.includes(prec(m))).map((inizio) => {
     let fine = inizio
     while (mesi.includes((fine % 12) + 1)) fine = (fine % 12) + 1
-    return inizio === fine ? MESI[inizio - 1] : `da ${MESI[inizio - 1]} a ${MESI[fine - 1]}`
+    return inizio === fine ? MESI[inizio - 1] : `da ${MESI[inizio - 1]} ${/^a/.test(MESI[fine - 1]) ? 'ad' : 'a'} ${MESI[fine - 1]}`
   }).join(' e ')
 }
 /** Gli ingredienti che hanno una stagione, con i loro mesi: servono a spiegare perché non stanno insieme. */

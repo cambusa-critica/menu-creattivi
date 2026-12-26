@@ -43,7 +43,7 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
           Per <a href="#famiglia">{persone} {persone === 1 ? 'persona' : 'persone'}</a>, con i prodotti di{' '}
           <select aria-label="Mese" value={mese} onChange={(e) => setMese(Number(e.target.value))}>
             {MESI.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
-          </select>{senzaGlutine && ', con il filtro glutine'}
+          </select> (<a href="#stagione">quali sono?</a>){senzaGlutine && ', con il filtro glutine'}
         </p>
       </div>
 
