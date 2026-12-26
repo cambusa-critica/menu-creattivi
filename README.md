@@ -1,4 +1,4 @@
-# Menù CreAttivi (versione di prova)
+# Menù CreAttivi
 
 Il menù della settimana per la casa: persone di età diverse, piatti di stagione, sere veloci e giorni con calma,
 lista della spesa per reparto. Gratis, senza pubblicità e senza registrazione.
