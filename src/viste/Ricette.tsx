@@ -3,6 +3,7 @@ import { CATEGORIE, VELOCE, problemiGlutine, tempoRicetta, ricetta, tutteLeRicet
 import { leggiFile } from '../lib/personali'
 import type { Categoria, Personale, Ricetta } from '../lib/tipi'
 import { disegno } from '../lib/disegno'
+import { NonPerCeliaci } from './Glutine'
 import { Icona, Quadratino } from './Icona'
 import { scarica } from '../lib/scarica'
 
@@ -40,8 +41,9 @@ export function VistaRicette({ mese, nomeMese, vegetariana, senzaGlutine, esclus
     <>
       <div className="titolo">
         <div className="titolo-riga"><h1>Le ricette</h1><button className="secondario" onClick={scrivi}><Icona nome="modifica" />Scrivi una ricetta</button></div>
-        <p>{lista.length} {lista.length === 1 ? 'ricetta' : 'ricette'}{trovateMie > 0 && trovateMie < lista.length && `, di cui ${trovateMie} ${trovateMie === 1 ? 'tua' : 'tue'}`}{senzaGlutine && '. Per chi cucina senza glutine'}</p>
+        <p>{lista.length} {lista.length === 1 ? 'ricetta' : 'ricette'}{trovateMie > 0 && trovateMie < lista.length && `, di cui ${trovateMie} ${trovateMie === 1 ? 'tua' : 'tue'}`}{senzaGlutine && '. Con il filtro glutine'}</p>
       </div>
+      {senzaGlutine && <NonPerCeliaci />}
       <div className="filtri">
         <input type="search" placeholder="Piatto o ingrediente" aria-label="Cerca un piatto o un ingrediente" value={cerca} onChange={(e) => setCerca(e.target.value)} />
         <select aria-label="Tempo" value={tempo} onChange={(e) => setTempo(e.target.value as typeof tempo)}>

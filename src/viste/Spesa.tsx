@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ORDINE, listaSpesa, testoSpesa } from '../lib/spesa'
 import { Icona, type Disegno } from './Icona'
-import { AvvisoGlutine } from './Glutine'
+import { AvvisoGlutine, NonPerCeliaci } from './Glutine'
 import type { Famiglia, Pasto } from '../lib/tipi'
 
 const REPARTO: Record<string, Disegno> = {
@@ -22,7 +22,7 @@ export function VistaSpesa({ settimana, famiglia, presi, setPresi }: {
     setPresi(attuali.includes(k) ? attuali.filter((p) => p !== k) : [...attuali, k])
   }
   const copia = async () => {
-    try { await navigator.clipboard.writeText(testoSpesa(mancano)); setEsito('Copiata: puoi incollarla in un messaggio.') }
+    try { await navigator.clipboard.writeText(testoSpesa(mancano, !!famiglia.senzaGlutine)); setEsito('Copiata: puoi incollarla in un messaggio.') }
     catch { setEsito('Il browser non permette di copiare.') }
   }
   return (
@@ -32,7 +32,7 @@ export function VistaSpesa({ settimana, famiglia, presi, setPresi }: {
         <button className="principale" disabled={!mancano.length} onClick={copia}><Icona nome="copia" />Copia quello che manca</button>
         <span role="status">{esito}</span>
       </div>
-      {famiglia.senzaGlutine && <AvvisoGlutine settimana={settimana} collega />}
+      {famiglia.senzaGlutine && <><NonPerCeliaci /><AvvisoGlutine settimana={settimana} collega /></>}
       <div className="reparti">
         {ORDINE.map((r) => {
           const qui = voci.filter((v) => v.reparto === r)

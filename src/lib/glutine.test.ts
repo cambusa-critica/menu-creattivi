@@ -73,6 +73,7 @@ describe('senza glutine', () => {
     expect(senza.some((v) => v.scritta)).toBe(false)
     expect(con.find((v) => v.nome === 'Curry')!.chiave).not.toBe(senza.find((v) => v.nome === 'Curry')!.chiave)
     expect(testoSpesa(con)).toContain('Curry (con la scritta «senza glutine»)')
+    expect(testoSpesa(con, true)).toContain('non pensata per celiaci')
     expect(rischioGlutine('riso')).toBe(false)
   })
 })

@@ -45,7 +45,8 @@ export function listaSpesa(settimana: Pasto[], f: Famiglia): Voce[] {
   }).sort((a, b) => ORDINE.indexOf(a.reparto) - ORDINE.indexOf(b.reparto) || a.nome.localeCompare(b.nome, 'it'))
 }
 
-export const testoSpesa = (voci: Voce[]) =>
+/** `filtro`: è attivo il filtro glutine, e chi riceve la lista deve sapere che non è pensata per un celiaco. */
+export const testoSpesa = (voci: Voce[], filtro = false) =>
   ORDINE.filter((r) => voci.some((v) => v.reparto === r))
     .map((r) => `${r.toUpperCase()}\n${voci.filter((v) => v.reparto === r).map((v) => `- ${v.nome}${v.scritta ? ' (con la scritta «senza glutine»)' : ''}: ${v.quanto}`).join('\n')}`)
-    .join('\n\n')
+    .join('\n\n') + (filtro ? '\n\nAttenzione: lista non pensata per celiaci. L’app fa solo un filtro sugli ingredienti: controlla ogni etichetta.' : '')

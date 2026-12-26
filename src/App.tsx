@@ -5,6 +5,7 @@ import { scriviMemoria, useMemoria } from './lib/memoria'
 import { BOZZA_VUOTA, daBozza, inBozza, inRicetta, leggi, type Bozza } from './lib/personali'
 import { RITMO_INIZIALE, alternative, mettiPiatto, preparaSettimana } from './lib/settimana'
 import type { Famiglia, Pasto, Personale, Ritmo } from './lib/tipi'
+import { Avvertenze } from './viste/Glutine'
 import { VistaFamiglia } from './viste/Famiglia'
 import { VistaRicette } from './viste/Ricette'
 import { Icona, type Disegno } from './viste/Icona'
@@ -116,6 +117,7 @@ export default function App() {
         {pagina === 'famiglia' && <VistaFamiglia famiglia={famiglia} setFamiglia={setFamiglia} />}
       </main>
       <footer className="largo">
+        <Avvertenze />
         Versione di prova. Tutto resta su questo dispositivo: niente registrazione, niente pubblicità.{' '}
         <a href="mailto:cambusecritiche.ricette@gmail.com?subject=Prova%20di%20Men%C3%B9%20CreAttivi">Scrivici cosa ne pensi</a>{' '}
         o guarda il <a href="https://github.com/cambusa-critica/menu-creattivi">codice</a>.

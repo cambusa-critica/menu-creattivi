@@ -96,3 +96,4 @@ a.principale { text-decoration: none; display: inline-block; }
 .dettagli-voto { margin-left: auto; color: var(--viola); text-decoration: underline; } .voto[open] .dettagli-voto { visibility: hidden; }
 .scritta { display: block; color: var(--rosso); font-weight: 600; } mark.no { background: var(--rosso); color: #fff; }
 .glutine { display: grid; gap: 8px; max-width: 65ch; } .glutine ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; list-style: disc; }
+.avvertenze { margin-bottom: 16px; } .avvertenze summary { cursor: pointer; font-weight: 600; text-decoration: underline; } .avvertenze p { margin: 10px 0; } .avvertenze ul { list-style: disc; margin: 10px 0; padding-left: 20px; } .avvertenze li { margin: 6px 0; }

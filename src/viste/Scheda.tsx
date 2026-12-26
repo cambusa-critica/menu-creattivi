@@ -4,6 +4,7 @@ import { doseFamiglia, quanti, scriviDose } from '../lib/famiglia'
 import { conStagione } from '../lib/gruppi'
 import { EMAIL, daCondividere, linkTelegram, linkWhatsApp, mailProposta } from '../lib/personali'
 import { disegno } from '../lib/disegno'
+import { NonPerCeliaci } from './Glutine'
 import { Icona, Quadratino } from './Icona'
 import { scarica } from '../lib/scarica'
 import type { Famiglia, Pasto, Personale, Ricetta } from '../lib/tipi'
@@ -53,7 +54,8 @@ export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, pers
             <button className="secondario" onClick={() => scarica([personale], id.replace(/^mia-/, 'ricetta-'))}>Salva in un file</button></div>
         )}
         {r.mia && <p className="tua">Ricetta tua, non controllata dal team</p>}
-        {glutine && <p className="avviso" role="alert"><strong>{glutine.contiene.length ? 'Non va bene per chi è celiaco.' : 'Glutine da controllare.'}</strong>{glutine.contiene.length > 0 && ` Contiene glutine: ${glutine.contiene.join(', ')}.`}{glutine.ignoti.length > 0 && ` L’app non sa se contengono glutine: ${glutine.ignoti.join(', ')}.`}</p>}
+        {glutine && <p className="avviso" role="alert"><strong>{glutine.contiene.length ? 'Non va bene per chi evita il glutine.' : 'Glutine da controllare.'}</strong>{glutine.contiene.length > 0 && ` Contiene glutine: ${glutine.contiene.join(', ')}.`}{glutine.ignoti.length > 0 && ` L’app non sa se contengono glutine: ${glutine.ignoti.join(', ')}.`}</p>}
+        {sg && !glutine && <NonPerCeliaci />}
         {r.nota && <p className="avviso">{r.nota}</p>}
         {r.prima && <p className="avviso">{r.prima}</p>}
         <h3>Per {r.resa ?? `${n} ${n === 1 ? 'persona' : 'persone'}`}</h3>

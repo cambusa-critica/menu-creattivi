@@ -1,4 +1,5 @@
 import { FASCE, quanti } from '../lib/famiglia'
+import { NonPerCeliaci } from './Glutine'
 import { Icona } from './Icona'
 import type { Famiglia, Fascia } from '../lib/tipi'
 
@@ -29,18 +30,20 @@ export function VistaFamiglia({ famiglia, setFamiglia }: { famiglia: Famiglia; s
       <label className="scelta">
         <input type="checkbox" checked={!!famiglia.senzaGlutine} onChange={(e) => setFamiglia({ ...famiglia, senzaGlutine: e.target.checked })} />
         <Icona nome="pane" lato={22} />
-        Cucina senza glutine (per celiaci) per tutti
+        Filtro glutine: solo piatti con ingredienti che non dovrebbero contenerne
       </label>
+      {famiglia.senzaGlutine && <NonPerCeliaci />}
       {famiglia.senzaGlutine && (
         <div className="avviso glutine">
-          <p>L’app propone solo piatti senza glutine: pasta, pane e farina diventano le versioni senza glutine. Nella spesa segna i prodotti da comprare solo con la scritta <strong>«senza glutine»</strong>.</p>
+          <p>Con il filtro l’app toglie i piatti con ingredienti che contengono glutine, e scrive pasta, pane e farina nella versione senza glutine. Nella spesa segna i prodotti da comprare solo con la scritta <strong>«senza glutine»</strong>.</p>
+          <p>Alcune regole di base, che non bastano da sole:</p>
           <ul>
             <li>Non riusare l’acqua della pasta o l’olio di frittura di cibi con glutine.</li>
             <li>Lava bene mani, utensili e strofinacci, e metti la carta da forno su teglie e griglie.</li>
             <li>Il formaggio già grattugiato va controllato, tranne Parmigiano Reggiano e Grana Padano DOP.</li>
             <li>Leggi sempre le etichette, anche dei prodotti non segnalati.</li>
           </ul>
-          <p>Le regole sono quelle dell’<a href="https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/">Associazione Italiana Celiachia</a>, che non ha controllato l’app. Non è pensata per l’allergia al grano: alcuni prodotti senza glutine contengono amido di frumento.</p>
+          <p>Le regole vengono dall’ABC della dieta del celiaco dell’<a href="https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/">Associazione Italiana Celiachia</a>, che non ha controllato l’app. Non va bene nemmeno per l’allergia al grano: alcuni prodotti senza glutine contengono amido di frumento.</p>
         </div>
       )}
       <p className="nota">Le modifiche alle persone aggiornano subito dosi e spesa. Per cambiare i piatti, ricrea il menù.</p>

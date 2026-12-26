@@ -4,7 +4,7 @@ import { minutiPasto } from '../lib/settimana'
 import type { Momento, Pasto, Ritmo, Tempo } from '../lib/tipi'
 import { disegno } from '../lib/disegno'
 import { Icona, Quadratino } from './Icona'
-import { AvvisoGlutine } from './Glutine'
+import { AvvisoGlutine, NonPerCeliaci } from './Glutine'
 import { VotoSettimana } from './Voto'
 
 const TEMPI: [Tempo, string][] = [['no', 'Niente'], ['veloce', 'Veloce'], ['calma', 'Con calma']]
@@ -35,7 +35,7 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
           Per <a href="#famiglia">{persone} {persone === 1 ? 'persona' : 'persone'}</a>, con i prodotti di{' '}
           <select aria-label="Mese" value={mese} onChange={(e) => setMese(Number(e.target.value))}>
             {MESI.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
-          </select>{senzaGlutine && ', senza glutine'}
+          </select>{senzaGlutine && ', con il filtro glutine'}
         </p>
       </div>
 
@@ -68,7 +68,7 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
         {fatta && <p className="nota">Se lo ricrei, cambiano tutti i pasti tranne quelli bloccati.</p>}
       </div>
 
-      {senzaGlutine && <AvvisoGlutine settimana={settimana} />}
+      {senzaGlutine && <><NonPerCeliaci /><AvvisoGlutine settimana={settimana} /></>}
       {settimana.length > 0 && <VotoSettimana settimana={settimana} vegetariana={vegetariana} mese={mese} />}
 
       {prima.length > 0 && (

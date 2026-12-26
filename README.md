@@ -30,7 +30,8 @@ le «aggiunte alla spesa»: va nella lista, non conta nel voto e i suoi allergen
 `data/ingredienti.json` contiene anche ingredienti che le ricette dell'app non usano, per chi scrive le proprie. Per ognuno:
 reparto, allergeni, carne o pesce, gruppo alimentare e mesi di stagione (se manca, tutto l'anno).
 
-Cucina senza glutine (`problemiGlutine` e `ingredientiPer` in `src/lib/dati.ts`): segue l'[ABC della dieta del celiaco](https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/)
+Filtro glutine: le ricette **non sono pensate per celiaci** e l'app lo dice ovunque il filtro è attivo (`src/viste/Glutine.tsx`); di una
+ricetta non si scrive mai che è «senza glutine». Il filtro (`problemiGlutine` e `ingredientiPer` in `src/lib/dati.ts`) segue l'[ABC della dieta del celiaco](https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/)
 dell'AIC, letto a dicembre 2026. Negli ingredienti l'allergene `glutine` vuol dire vietato, `senzaGlutine` è la versione che lo sostituisce,
 `rischioGlutine` un prodotto che va bene solo con la scritta «senza glutine». Nelle ricette `soloConGlutine` esclude quelle che con la farina o il pane
 senza glutine andrebbero rifatte. Un ingrediente nuovo o una ricetta nuova vanno controllati anche per questo (`src/lib/glutine.test.ts`).
