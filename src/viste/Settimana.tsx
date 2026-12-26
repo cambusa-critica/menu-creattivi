@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { CATEGORIE, GIORNI, MESI, durata, problemiGlutine, ricetta } from '../lib/dati'
-import { minutiPasto } from '../lib/settimana'
+import { STRUTTURE, minutiPasto, strutturaDi, type Struttura } from '../lib/settimana'
 import type { Momento, Pasto, Ritmo, Tempo } from '../lib/tipi'
 import { disegno } from '../lib/disegno'
 import { Icona, Quadratino } from './Icona'
@@ -17,11 +17,14 @@ const Lucchetto = ({ chiuso }: { chiuso: boolean }) => (
   </svg>
 )
 
-export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, persone, vegetariana, senzaGlutine, prepara, fissa, apri }: {
+export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, persone, vegetariana, senzaGlutine, prepara, fissa, struttura, contorno, apri }: {
   settimana: Pasto[]; ritmo: Ritmo; setRitmo: (r: Ritmo) => void; mese: number; setMese: (m: number) => void
-  persone: number; vegetariana: boolean; senzaGlutine: boolean; prepara: () => void; fissa: (p: Pasto) => void; apri: (id: string, p: Pasto) => void
+  persone: number; vegetariana: boolean; senzaGlutine: boolean; prepara: () => void; fissa: (p: Pasto) => void
+  struttura: (p: Pasto, s: Struttura) => void; contorno: (p: Pasto) => void; apri: (id: string, p: Pasto) => void
 }) {
   const [ritmoAperto, setRitmoAperto] = useState(settimana.length === 0)
+  /** il pasto di cui si sta cambiando la struttura */
+  const [cambio, setCambio] = useState('')
   const imposta = (g: number, m: Momento, t: Tempo) => setRitmo(ritmo.map((x, i) => (i === g ? { ...x, [m]: t } : x)))
   const fatta = settimana.length > 0
   const nessuno = ritmo.every((g) => g.pranzo === 'no' && g.cena === 'no')
@@ -84,7 +87,10 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
           return pasti.length > 0 && (
             <section className="giorno" key={g}>
               <h2>{g}</h2>
-              {pasti.map((p) => (
+              {pasti.map((p) => {
+                const chiave = `${p.giorno}-${p.momento}`
+                const ora = strutturaDi(p)
+                return (
                 <article key={p.momento} className={`pasto ${p.tempo}`}>
                   <header>
                     <h3><Icona nome={p.momento} />{p.momento}</h3>
@@ -97,8 +103,23 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
                       return r && <li key={id} className={r.mia ? 'mia' : undefined}><button onClick={() => apri(id, p)}><Quadratino nome={disegno(r)} /><span className="nome"><small>{CATEGORIE[r.categoria]}{r.mia && ', ricetta tua'}</small>{r.nome}{senzaGlutine && problemiGlutine(r) && <mark className="no">{problemiGlutine(r)!.contiene.length ? 'con glutine' : 'glutine da controllare'}</mark>}</span></button></li>
                     })}
                   </ul>
+                  <div className="struttura">
+                    <button className="cambia" aria-expanded={cambio === chiave} aria-label={`Cambia struttura: ${g}, ${p.momento}`} onClick={() => setCambio(cambio === chiave ? '' : chiave)}><Icona nome="modifica" lato={16} />Cambia struttura</button>
+                    {cambio === chiave && (
+                      <>
+                        <div className="tipi">
+                          {(Object.keys(STRUTTURE) as Struttura[]).map((s) => (
+                            <button key={s} aria-pressed={s === ora} onClick={() => { if (s !== ora) struttura(p, s); setCambio('') }}>{STRUTTURE[s].nome}</button>
+                          ))}
+                          {!p.piatti.some((id) => ricetta(id)?.categoria === 'contorno') && <button onClick={() => { contorno(p); setCambio('') }}>Aggiungi un contorno</button>}
+                        </div>
+                        <p className="nota">L’app sceglie i piatti che mancano e blocca il pasto. Poi puoi cambiarli o toglierli aprendoli.</p>
+                      </>
+                    )}
+                  </div>
                 </article>
-              ))}
+                )
+              })}
             </section>
           )
         })}

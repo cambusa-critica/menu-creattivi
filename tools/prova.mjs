@@ -64,6 +64,17 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await foto(`${nome}-3-ricetta`, false)
   await clic('Cambia a caso')
   controlla(await js(`document.querySelectorAll('.pasto')[1].querySelector('li button').querySelector('.nome').lastChild.textContent`) !== piatto, `${nome}: il piatto si cambia`)
+  // struttura del pasto: si provano tutte sul terzo, poi si toglie e si rimette il contorno
+  const terzo = `document.querySelectorAll('.pasto')[2]`
+  const tipi = () => js(`[...${terzo}.querySelectorAll('li small')].map(s => s.textContent).join(', ')`)
+  const scegliTipo = async (t) => { await js(`${terzo}.querySelector('.cambia').click()`); await pausa(); await js(`[...${terzo}.querySelectorAll('.tipi button')].find(b => b.textContent === ${JSON.stringify(t)}).click()`); await pausa() }
+  for (const [t, atteso] of [['Primo e secondo', 'Primo, Secondo, Contorno'], ['Piatto unico', 'Piatto unico, Contorno'], ['Solo secondo', 'Secondo, Contorno, Pane'], ['Solo primo', 'Primo, Contorno']]) { await scegliTipo(t); const c = await tipi(); controlla(c.toLowerCase() === atteso.toLowerCase(), `${nome}: struttura «${t}» (${c})`) }
+  controlla(await js(`${terzo}.querySelector('.blocca').getAttribute('aria-pressed')`) === 'true', `${nome}: cambiando struttura il pasto si blocca`)
+  await js(`${terzo}.querySelectorAll('li button')[1].click()`); await pausa(); await js(`[...document.querySelectorAll('dialog button')].find(b => b.textContent === 'Togli dal pasto').scrollIntoView({ block: 'center' })`); await pausa(); await foto(`${nome}-2d-togli`, false)
+  await clicEsatto('Togli dal pasto'); controlla((await tipi()).toLowerCase() === 'primo' && !(await js(`!!document.querySelector('dialog')`)), `${nome}: il contorno si toglie`)
+  await js(`${terzo}.querySelector('li button').click()`); await pausa(); controlla(await js(`!document.querySelector('dialog').innerText.includes('Togli dal pasto')`), `${nome}: l'ultimo piatto non si toglie`); await clicEsatto('Chiudi')
+  await js(`${terzo}.querySelector('.cambia').click()`); await pausa(); controlla(await js('document.documentElement.scrollWidth <= innerWidth'), `${nome}: le scelte della struttura non sbordano`); await js(`${terzo}.scrollIntoView({ block: 'center' })`); await pausa(); await foto(`${nome}-2e-struttura`, false); await js(`${terzo}.querySelector('.cambia').click()`); await pausa()
+  await scegliTipo('Aggiungi un contorno'); controlla((await tipi()).toLowerCase() === 'primo, contorno', `${nome}: il contorno si rimette`)
   controlla(await js(`!!document.querySelector('.voto .numero')`), `${nome}: c'è il voto della settimana`)
   await js(`document.querySelector('.voto').open = true`); await pausa(); await foto(`${nome}-2c-voto`, false)
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { RICETTE, VELOCE, ingrediente, ingredientiPer, ricetta, vegetariana } from './dati'
 import { disegno } from './disegno'
 import { FAMIGLIA_INIZIALE, doseFamiglia, scriviDose } from './famiglia'
-import { RITMO_INIZIALE, alternative, possibili, preparaSettimana } from './settimana'
+import { RITMO_INIZIALE, STRUTTURE, aggiungiContorno, alternative, cambiaStruttura, possibili, preparaSettimana, strutturaDi, togliPiatto, type Struttura } from './settimana'
 import { listaSpesa } from './spesa'
 import type { Famiglia, Ritmo } from './tipi'
 
@@ -36,7 +36,7 @@ describe('settimana', () => {
       expect(new Set(ids).size).toBe(ids.length)
       for (const p of sett) {
         const piatti = p.piatti.map((id) => ricetta(id)!)
-        expect(piatti.some((r) => r.categoria === 'secondo' || r.categoria === 'piatto_unico')).toBe(true)
+        expect(strutturaDi(p)).not.toBeNull()
         expect(piatti.some((r) => r.categoria === 'contorno')).toBe(true)
         for (const r of piatti) {
           expect(r.mesi).toContain(mese)
@@ -44,6 +44,62 @@ describe('settimana', () => {
         }
       }
     }
+  })
+  it('ogni tanto un primo da solo, al massimo in un pasto su quattro', () => {
+    let soli = 0
+    for (const ritmo of [RITMO_INIZIALE, piena]) for (let s = 1; s <= 200; s++) {
+      const sett = preparaSettimana(ritmo, { famiglia: FAMIGLIA_INIZIALE, mese: (s % 12) + 1, esclusi: [] }, [], casuale(s * 41))
+      const n = sett.filter((p) => strutturaDi(p) === 'primo').length
+      expect(n).toBeLessThanOrEqual(Math.floor(sett.length / 4))
+      soli += n
+    }
+    expect(soli).toBeGreaterThan(100)
+  })
+  it('cambiare struttura: piatti giusti, contorno e altri pasti come prima, pasto bloccato', () => {
+    const vuole: Record<Struttura, string[]> = { unico: ['piatto_unico'], primo: ['primo'], secondo: ['secondo', 'pane'], completo: ['primo', 'secondo'] }
+    for (const famiglia of [FAMIGLIA_INIZIALE, veg, { ...FAMIGLIA_INIZIALE, senzaGlutine: true }]) for (let mese = 1; mese <= 12; mese++) {
+      const x = { famiglia, mese, esclusi: [] }
+      const sett = preparaSettimana(RITMO_INIZIALE, x, [], casuale(mese * 7))
+      const copia = JSON.stringify(sett)
+      for (const p of sett) for (const s of Object.keys(STRUTTURE) as Struttura[]) {
+        const n = cambiaStruttura(sett, p, s, x, casuale(mese * 13))!
+        const piatti = n.piatti.map((id) => ricetta(id)!)
+        expect(strutturaDi(n)).toBe(s)
+        expect(n.fisso).toBe(true)
+        expect(piatti.map((r) => r.categoria).filter((c) => c !== 'contorno').sort()).toEqual([...vuole[s]].sort())
+        const contorno = (q: { piatti: string[] }) => q.piatti.filter((id) => ricetta(id)!.categoria === 'contorno')
+        expect(contorno(n)).toEqual(contorno(p))
+        for (const r of piatti) if (r.categoria !== 'pane') {
+          expect(r.mesi).toContain(mese)
+          if (famiglia.vegetariana) expect(vegetariana(r), r.nome).toBe(true)
+          expect(sett.filter((q) => q !== p).flatMap((q) => q.piatti)).not.toContain(r.id)
+        }
+      }
+      expect(JSON.stringify(sett)).toBe(copia)
+    }
+  })
+  it('passando da primo e secondo al solo primo, il primo resta quello', () => {
+    const x = { famiglia: FAMIGLIA_INIZIALE, mese: 12, esclusi: [] as string[] }
+    const sett = preparaSettimana(RITMO_INIZIALE, x, [], casuale(3))
+    const completo = cambiaStruttura(sett, sett[7], 'completo', x, casuale(4))!
+    expect(cambiaStruttura(sett.with(7, completo), completo, 'primo', x, casuale(9))!.piatti[0]).toBe(completo.piatti[0])
+  })
+  it('un piatto si toglie, il contorno si rimette, l’ultimo piatto resta', () => {
+    const x = { famiglia: FAMIGLIA_INIZIALE, mese: 12, esclusi: [] as string[] }
+    const sett = preparaSettimana(RITMO_INIZIALE, x, [], casuale(3))
+    const contorno = sett[0].piatti.find((id) => ricetta(id)!.categoria === 'contorno')!
+    const senza = togliPiatto(sett[0], contorno)
+    expect(senza.piatti).toEqual(sett[0].piatti.filter((id) => id !== contorno))
+    expect(senza.fisso).toBe(true)
+    const con = aggiungiContorno(sett.with(0, senza), senza, x, casuale(8))!
+    expect(con.piatti.filter((id) => ricetta(id)!.categoria === 'contorno')).toHaveLength(1)
+    const solo = { ...sett[0], piatti: [contorno] }
+    expect(togliPiatto(solo, contorno)).toBe(solo)
+  })
+  it('se non c’è niente di adatto lo dice, invece di lasciare un pasto a metà', () => {
+    const x = { famiglia: FAMIGLIA_INIZIALE, mese: 12, esclusi: RICETTE.filter((r) => r.categoria === 'primo').map((r) => r.id) }
+    const sett = preparaSettimana(RITMO_INIZIALE, x, [], casuale(3))
+    expect(cambiaStruttura(sett, sett[0], 'completo', x)).toBeNull()
   })
   it('mai cous cous, bulgur, farro o quinoa in due pasti di fila', () => {
     const cereali = (p: { piatti: string[] }) => p.piatti.some((id) => /cous-cous|bulgur|farro|quinoa/.test(id))

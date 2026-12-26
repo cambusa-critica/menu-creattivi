@@ -9,8 +9,8 @@ import { Icona, Quadratino } from './Icona'
 import { scarica } from '../lib/scarica'
 import type { Famiglia, Pasto, Personale, Ricetta } from '../lib/tipi'
 
-export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, personale, cambia, metti, modifica, cancella, escludi, chiudi }: {
-  id: string; salvata?: boolean; famiglia: Famiglia; altre: Ricetta[]; usate: string[]; pasti: Pasto[]; personale?: Personale; cambia: (id: string) => void; metti: (p: Pasto) => void
+export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, personale, cambia, togli, metti, modifica, cancella, escludi, chiudi }: {
+  id: string; salvata?: boolean; famiglia: Famiglia; altre: Ricetta[]; usate: string[]; pasti: Pasto[]; personale?: Personale; cambia: (id: string) => void; togli?: () => void; metti: (p: Pasto) => void
   modifica: () => void; cancella: () => void; escludi: () => void; chiudi: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -104,10 +104,13 @@ export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, pers
             </div>
           </>
         )}
-        {altre.length > 0 && (
+        {(altre.length > 0 || togli) && (
           <><h3>Oppure</h3>
-            <button className="principale" onClick={() => cambia(aCaso[Math.floor(Math.random() * aCaso.length)].id)}>Cambia a caso</button>
-            <ul className="altre">{altre.map((a) => <li key={a.id}><button onClick={() => cambia(a.id)}><span>{a.nome}{a.mia && <mark className="tua">tua</mark>}</span><small>{tempoRicetta(a)}</small></button></li>)}</ul></>
+            <div className="azioni">
+              {altre.length > 0 && <button className="principale" onClick={() => cambia(aCaso[Math.floor(Math.random() * aCaso.length)].id)}>Cambia a caso</button>}
+              {togli && <button className="secondario" onClick={togli}>Togli dal pasto</button>}
+            </div>
+            {altre.length > 0 && <ul className="altre">{altre.map((a) => <li key={a.id}><button onClick={() => cambia(a.id)}><span>{a.nome}{a.mia && <mark className="tua">tua</mark>}</span><small>{tempoRicetta(a)}</small></button></li>)}</ul>}</>
         )}
         {r.categoria !== 'pane' && !r.resa && !r.mia && <button className="testo" onClick={escludi}>Non ci piace: non proporlo più</button>}
       </div>

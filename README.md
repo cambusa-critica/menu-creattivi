@@ -36,6 +36,9 @@ dell'AIC, letto a dicembre 2026. Negli ingredienti l'allergene `glutine` vuol di
 `rischioGlutine` un prodotto che va bene solo con la scritta «senza glutine». Nelle ricette `soloConGlutine` esclude quelle che con la farina o il pane
 senza glutine andrebbero rifatte. Un ingrediente nuovo o una ricetta nuova vanno controllati anche per questo (`src/lib/glutine.test.ts`).
 
+Ogni pasto ha una struttura (`STRUTTURE` in `src/lib/settimana.ts`): piatto unico, solo primo, solo secondo, primo e secondo; l'app la
+sceglie quando crea il menù e chi la usa la cambia dal pasto. Non si salva: si ricava dai piatti. Un primo da solo si propone al massimo in un pasto su quattro.
+
 Il voto della settimana (`src/lib/voto.ts`) usa frequenze e pesi di Cambusa Critica, sui soli pranzi e cene.
 
 Chi prova l'app ha già dati salvati (`mc:…` nel browser) e file esportati: ogni versione deve continuare a leggerli.

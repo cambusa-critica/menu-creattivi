@@ -3,7 +3,7 @@ import { MESI, impostaPersonali } from './lib/dati'
 import { FAMIGLIA_INIZIALE, quanti } from './lib/famiglia'
 import { scriviMemoria, useMemoria } from './lib/memoria'
 import { BOZZA_VUOTA, daBozza, inBozza, inRicetta, leggi, type Bozza } from './lib/personali'
-import { RITMO_INIZIALE, alternative, mettiPiatto, preparaSettimana } from './lib/settimana'
+import { RITMO_INIZIALE, aggiungiContorno, alternative, cambiaStruttura, mettiPiatto, preparaSettimana, togliPiatto } from './lib/settimana'
 import type { Famiglia, Pasto, Personale, Ritmo } from './lib/tipi'
 import { Avvertenze } from './viste/Glutine'
 import { VistaFamiglia } from './viste/Famiglia'
@@ -45,6 +45,10 @@ export default function App() {
   const sostituisci = (pasto: Pasto, id: string, nuovo: string) => {
     setSettimana((s) => s.map((p) => (stesso(p, pasto) ? { ...p, piatti: p.piatti.map((x) => (x === id ? nuovo : x)) } : p)))
     setAperto(null)
+  }
+  const aggiorna = (nuovo: Pasto | null) => {
+    if (!nuovo) return alert('Non c’è un piatto adatto a stagione e scelte della famiglia: il pasto resta com’era.')
+    setSettimana((s) => s.map((p) => (stesso(p, nuovo) ? nuovo : p)))
   }
   const escludi = (id: string, pasto?: Pasto) => {
     setEsclusi((e) => [...new Set([...e, id])])
@@ -104,6 +108,8 @@ export default function App() {
             settimana={settimana} ritmo={ritmo} setRitmo={setRitmo} mese={mese} setMese={setMese} persone={n} vegetariana={famiglia.vegetariana} senzaGlutine={!!famiglia.senzaGlutine}
             prepara={() => setSettimana(preparaSettimana(ritmo, regole, settimana))}
             fissa={(p) => setSettimana((s) => s.map((x) => (stesso(x, p) ? { ...x, fisso: !x.fisso } : x)))}
+            struttura={(p, s) => aggiorna(cambiaStruttura(settimana, p, s, regole))}
+            contorno={(p) => aggiorna(aggiungiContorno(settimana, p, regole))}
             apri={(id, pasto) => setAperto({ id, pasto })}
           />
         )}
@@ -126,6 +132,7 @@ export default function App() {
         <SchedaRicetta key={aperto.id} id={aperto.id} salvata={aperto.salvata} famiglia={famiglia} chiudi={() => setAperto(null)}
           altre={aperto.pasto ? alternative(settimana, aperto.pasto, aperto.id, regole) : []}
           cambia={(nuovo) => sostituisci(aperto.pasto!, aperto.id, nuovo)}
+          togli={aperto.pasto && aperto.pasto.piatti.length > 1 ? () => { aggiorna(togliPiatto(aperto.pasto!, aperto.id)); setAperto(null) } : undefined}
           usate={settimana.flatMap((p) => p.piatti)}
           pasti={aperto.pasto ? [] : settimana} personale={personali.find((p) => p.id === aperto.id)}
           metti={(p) => { setSettimana((s) => s.map((x) => (stesso(x, p) ? mettiPiatto(x, aperto.id) : x))); setAperto(null); location.hash = 'settimana' }}
