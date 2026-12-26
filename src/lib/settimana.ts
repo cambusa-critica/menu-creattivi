@@ -11,7 +11,7 @@ const MASSIMO: Record<string, number> = { PESCE: 3, LEGUMI: 4, CARNEBIANCA: 2, U
 const BASI = ['PASTA', 'RISO', 'PIZZA', 'PATATE', 'CEREALI', 'MINESTRA']
 
 export const proteina = (r: Ricetta) => Object.keys(MASSIMO).find((p) => r.etichette.includes(p))
-const base = (r: Ricetta) => (/^pasta|gnocch|lasagn|pizzocch|ravioli/i.test(r.nome) ? 'PASTA' : /cous cous|bulgur|farro/i.test(r.nome) ? 'CEREALI' : BASI.find((b) => r.etichette.includes(b)))
+const base = (r: Ricetta) => (/^pasta|gnocch|lasagn|pizzocch|ravioli/i.test(r.nome) ? 'PASTA' : /cous cous|bulgur|farro|quinoa/i.test(r.nome) ? 'CEREALI' : BASI.find((b) => r.etichette.includes(b)))
 
 export interface Regole {
   famiglia: Famiglia

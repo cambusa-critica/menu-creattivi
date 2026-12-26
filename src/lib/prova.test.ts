@@ -45,8 +45,8 @@ describe('settimana', () => {
       }
     }
   })
-  it('mai cous cous, bulgur o farro in due pasti di fila', () => {
-    const cereali = (p: { piatti: string[] }) => p.piatti.some((id) => /cous-cous|bulgur|farro/.test(id))
+  it('mai cous cous, bulgur, farro o quinoa in due pasti di fila', () => {
+    const cereali = (p: { piatti: string[] }) => p.piatti.some((id) => /cous-cous|bulgur|farro|quinoa/.test(id))
     let vicini = 0
     for (let s = 1; s <= 200; s++) {
       const sett = preparaSettimana(RITMO_INIZIALE, { famiglia: FAMIGLIA_INIZIALE, mese: 12, esclusi: [] }, [], casuale(s * 31))

@@ -13299,5 +13299,312 @@
   "testo": "Frullare le mandorle, non troppo fini. Mescolarle in una ciotola con la farina e lo zucchero. Aggiungere il burro a pezzi, l'uovo, il miele (circa 2 cucchiai), un pizzico di bicarbonato e uno di sale. Amalgamare a mano e lasciar riposare l'impasto in frigo. Stenderlo alto 6-8 millimetri e tagliare i biscotti con gli stampini. Cuocere in forno statico a 200°C per 13 minuti, o a 180°C per 16, finché cominciano a dorarsi. Il miele non va dato ai bambini sotto l'anno.",
   "prima": "Impasto: almeno 1 ora in frigo",
   "soloConGlutine": true
+ },
+ {
+  "nome": "Quinoa con fagioli neri, mais e avocado",
+  "categoria": "piatto_unico",
+  "etichette": [
+   "LEGUMI",
+   "CEREALI"
+  ],
+  "minuti": 30,
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "forno": false,
+  "ingredienti": [
+   {
+    "nome": "quinoa",
+    "dose": 70,
+    "unita": "gr"
+   },
+   {
+    "nome": "acqua",
+    "dose": 160,
+    "unita": "ml"
+   },
+   {
+    "nome": "fagioli neri in scatola",
+    "dose": 80,
+    "unita": "gr"
+   },
+   {
+    "nome": "mais in scatola",
+    "dose": 30,
+    "unita": "gr"
+   },
+   {
+    "nome": "avocado",
+    "dose": 40,
+    "unita": "gr"
+   },
+   {
+    "nome": "cipolla rossa",
+    "dose": 15,
+    "unita": "gr"
+   },
+   {
+    "nome": "lime",
+    "dose": 0.3,
+    "unita": "unità"
+   },
+   {
+    "nome": "cumino",
+    "dose": 0.35,
+    "unita": "gr"
+   },
+   {
+    "nome": "coriandolo fresco",
+    "dose": 1,
+    "unita": "gr",
+    "facoltativo": true
+   },
+   {
+    "nome": "olio EVO",
+    "dose": 5,
+    "unita": "ml"
+   },
+   {
+    "nome": "sale marino",
+    "dose": 0.4,
+    "unita": "gr"
+   }
+  ],
+  "testo": "Sciacquare bene la quinoa in un colino fine, finché l'acqua non fa più schiuma: così perde l'amaro. Portarla a bollore nell'acqua indicata, con metà del sale, coprire e cuocere a fuoco basso per 12-15 minuti, finché ha assorbito tutta l'acqua; lasciarla riposare 5 minuti e sgranarla con una forchetta. Affettare la cipolla molto sottile e lasciarla nel succo di lime mentre la quinoa cuoce: diventa più dolce. Scolare e sciacquare i fagioli, scolare il mais. Mescolare tutto con l'olio, il cumino e il sale rimasto. L'avocado a dadini si aggiunge all'ultimo, perché annerisce. È buona tiepida o fredda.",
+  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina."
+ },
+ {
+  "nome": "Quinoa con zucca arrosto, ceci e cavolo nero",
+  "categoria": "piatto_unico",
+  "etichette": [
+   "LEGUMI",
+   "VERDURA",
+   "CEREALI"
+  ],
+  "minuti": 45,
+  "mesi": [
+   1,
+   2,
+   10,
+   11,
+   12
+  ],
+  "forno": true,
+  "ingredienti": [
+   {
+    "nome": "quinoa",
+    "dose": 65,
+    "unita": "gr"
+   },
+   {
+    "nome": "acqua",
+    "dose": 145,
+    "unita": "ml"
+   },
+   {
+    "nome": "zucca",
+    "dose": 120,
+    "unita": "gr"
+   },
+   {
+    "nome": "ceci in scatola",
+    "dose": 70,
+    "unita": "gr"
+   },
+   {
+    "nome": "cavolo nero",
+    "dose": 40,
+    "unita": "gr"
+   },
+   {
+    "nome": "semi di zucca",
+    "dose": 5,
+    "unita": "gr"
+   },
+   {
+    "nome": "paprika dolce",
+    "dose": 0.5,
+    "unita": "gr"
+   },
+   {
+    "nome": "aglio",
+    "dose": 0.2,
+    "unita": "spicchio"
+   },
+   {
+    "nome": "limone",
+    "dose": 0.2,
+    "unita": "unità"
+   },
+   {
+    "nome": "olio EVO",
+    "dose": 8,
+    "unita": "ml"
+   },
+   {
+    "nome": "sale marino",
+    "dose": 0.5,
+    "unita": "gr"
+   }
+  ],
+  "testo": "Scaldare il forno a 200°C. Tagliare la zucca a cubetti, scolare e asciugare i ceci, condirli con metà dell'olio, la paprika e un pizzico di sale e cuocerli su una teglia con carta da forno per 25-30 minuti, finché la zucca è morbida e i ceci sono dorati. Intanto sciacquare bene la quinoa in un colino fine, finché l'acqua non fa più schiuma: così perde l'amaro. Portarla a bollore nell'acqua indicata, con metà del sale, coprire e cuocere a fuoco basso per 12-15 minuti, finché ha assorbito tutta l'acqua; lasciarla riposare 5 minuti e sgranarla con una forchetta. Togliere la costa dura del cavolo nero, tagliarlo a strisce sottili e saltarlo in padella con l'aglio, l'olio rimasto e un goccio d'acqua per 6-8 minuti. Unire tutto alla quinoa e finire con il succo di limone e i semi di zucca.",
+  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina."
+ },
+ {
+  "nome": "Quinoa con gamberi, zucchine e menta",
+  "categoria": "piatto_unico",
+  "etichette": [
+   "PESCE",
+   "VERDURA",
+   "CEREALI"
+  ],
+  "minuti": 30,
+  "mesi": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "forno": false,
+  "ingredienti": [
+   {
+    "nome": "quinoa",
+    "dose": 70,
+    "unita": "gr"
+   },
+   {
+    "nome": "acqua",
+    "dose": 160,
+    "unita": "ml"
+   },
+   {
+    "nome": "gamberi",
+    "dose": 90,
+    "unita": "gr"
+   },
+   {
+    "nome": "zucchine",
+    "dose": 100,
+    "unita": "gr"
+   },
+   {
+    "nome": "limone",
+    "dose": 0.3,
+    "unita": "unità"
+   },
+   {
+    "nome": "menta",
+    "dose": 1,
+    "unita": "gr"
+   },
+   {
+    "nome": "aglio",
+    "dose": 0.2,
+    "unita": "spicchio"
+   },
+   {
+    "nome": "olio EVO",
+    "dose": 7,
+    "unita": "ml"
+   },
+   {
+    "nome": "pepe",
+    "dose": 0,
+    "unita": "qb"
+   },
+   {
+    "nome": "sale marino",
+    "dose": 0.4,
+    "unita": "gr"
+   }
+  ],
+  "testo": "Sciacquare bene la quinoa in un colino fine, finché l'acqua non fa più schiuma: così perde l'amaro. Portarla a bollore nell'acqua indicata, con metà del sale, coprire e cuocere a fuoco basso per 12-15 minuti, finché ha assorbito tutta l'acqua; lasciarla riposare 5 minuti e sgranarla con una forchetta. Intanto tagliare le zucchine a mezze rondelle sottili e saltarle a fuoco vivo con metà dell'olio e l'aglio per 5-6 minuti: devono restare un po' croccanti. Metterle da parte e nella stessa padella cuocere i gamberi già sgusciati e puliti, 1-2 minuti per lato, finché sono rosa e opachi anche dentro. Unire quinoa, zucchine e gamberi, condire con l'olio rimasto, il succo e un po' di scorza di limone, il pepe e la menta spezzettata. Con i gamberi ancora da sgusciare ne serve circa il doppio.",
+  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina."
+ },
+ {
+  "nome": "Polpettine di quinoa, cannellini e broccoli",
+  "categoria": "secondo",
+  "etichette": [
+   "LEGUMI",
+   "VERDURA"
+  ],
+  "minuti": 50,
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   9,
+   10,
+   11,
+   12
+  ],
+  "forno": true,
+  "ingredienti": [
+   {
+    "nome": "quinoa",
+    "dose": 30,
+    "unita": "gr"
+   },
+   {
+    "nome": "acqua",
+    "dose": 70,
+    "unita": "ml"
+   },
+   {
+    "nome": "fagioli cannellini in scatola",
+    "dose": 60,
+    "unita": "gr"
+   },
+   {
+    "nome": "broccoli",
+    "dose": 80,
+    "unita": "gr"
+   },
+   {
+    "nome": "uova",
+    "dose": 0.3,
+    "unita": "unità"
+   },
+   {
+    "nome": "parmigiano",
+    "dose": 10,
+    "unita": "gr"
+   },
+   {
+    "nome": "olio EVO",
+    "dose": 5,
+    "unita": "ml"
+   },
+   {
+    "nome": "pepe",
+    "dose": 0,
+    "unita": "qb"
+   },
+   {
+    "nome": "sale marino",
+    "dose": 0.4,
+    "unita": "gr"
+   }
+  ],
+  "testo": "Sciacquare bene la quinoa in un colino fine, finché l'acqua non fa più schiuma: così perde l'amaro. Portarla a bollore nell'acqua indicata, con metà del sale, coprire e cuocere a fuoco basso per 12-15 minuti, finché ha assorbito tutta l'acqua; lasciarla riposare 5 minuti e sgranarla con una forchetta. Lasciarla intiepidire. Scaldare il forno a 200°C. Lessare i broccoli per 5-6 minuti, scolarli molto bene e tritarli al coltello. Schiacciare i cannellini con una forchetta, unire quinoa, broccoli, uova, parmigiano, pepe e il sale rimasto e lasciar riposare 10 minuti: la quinoa assorbe l'umidità e il pan grattato non serve. Con le mani bagnate formare delle polpettine un po' schiacciate, disporle su carta da forno, irrorare con l'olio e cuocere 20-25 minuti, girandole a metà.",
+  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina.",
+  "gruppi": [
+   "polpette-verdura"
+  ]
  }
 ]

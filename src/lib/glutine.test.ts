@@ -33,6 +33,11 @@ describe('senza glutine', () => {
     expect(ingredientiPer(ricetta('pasta-al-pomodoro')!, sg)[0].nome).toBe('pasta senza glutine')
     expect(ingredientiPer(ricetta('pasta-al-pomodoro')!, FAMIGLIA_INIZIALE)[0].nome).toBe('pasta')
   })
+  it('i piatti di quinoa vanno bene così come sono, senza prodotti da controllare', () => {
+    const quinoa = RICETTE.filter((r) => /quinoa/i.test(r.nome))
+    expect(quinoa).toHaveLength(4)
+    for (const r of quinoa) { expect(problemiGlutine(r)).toBeNull(); expect(ingredientiPer(r, sg)).toEqual(r.ingredienti); expect(r.ingredienti.some((i) => rischioGlutine(i.nome)), r.nome).toBe(false) }
+  })
   it('se il testo parla di brodo, il brodo è tra gli ingredienti', () => {
     for (const r of RICETTE) if (/\bbrodo (vegetale|di)/i.test(r.testo)) expect(r.ingredienti.some((i) => /brodo/.test(i.nome)), r.nome).toBe(true)
   })

@@ -39,7 +39,7 @@ Il voto della settimana (`src/lib/voto.ts`) usa frequenze e pesi di Cambusa Crit
 
 Chi prova l'app ha già dati salvati (`mc:…` nel browser) e file esportati: ogni versione deve continuare a leggerli.
 
-Da fare: provare in cucina le ricette con `daRivedere` (51), uso senza rete.
+Da fare: provare in cucina le ricette con `daRivedere` (55), uso senza rete.
 
 ## Licenze
 
