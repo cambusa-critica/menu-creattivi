@@ -1,4 +1,4 @@
-import { VELOCE, ricetta, tutteLeRicette, vegetariana } from './dati'
+import { VELOCE, problemiGlutine, ricetta, tutteLeRicette, vegetariana } from './dati'
 import type { Categoria, Famiglia, Momento, Pasto, Ricetta, Ritmo, Tempo } from './tipi'
 
 export const RITMO_INIZIALE: Ritmo = [0, 1, 2, 3, 4, 5, 6].map((g) => ({
@@ -24,8 +24,12 @@ export interface Regole {
 export function possibili(categoria: Categoria, tempo: Exclude<Tempo, 'no'> | null, x: Regole): Ricetta[] {
   return tutteLeRicette().filter((r) =>
     r.categoria === categoria && r.mesi.includes(x.mese) && !x.esclusi.includes(r.id) &&
-    (!x.famiglia.vegetariana || vegetariana(r)) && !r.nonPer?.some((e) => x.famiglia.persone[e]) && (tempo !== 'veloce' || r.minuti <= VELOCE))
+    (!x.famiglia.vegetariana || vegetariana(r)) && (!x.famiglia.senzaGlutine || !problemiGlutine(r)) && !r.nonPer?.some((e) => x.famiglia.persone[e]) && (tempo !== 'veloce' || r.minuti <= VELOCE))
 }
+
+/** I piatti in settimana che non vanno bene a chi cucina senza glutine: scelti prima di attivare l'opzione, o messi a mano. */
+export const conGlutineIn = (settimana: Pasto[]) =>
+  [...new Set(settimana.flatMap((p) => p.piatti))].map((id) => ricetta(id)).filter((r) => !!r).filter(problemiGlutine)
 
 export const minutiPasto = (p: Pasto) => Math.max(0, ...p.piatti.map((id) => ricetta(id)?.minuti ?? 0))
 
@@ -89,7 +93,7 @@ export function preparaSettimana(ritmo: Ritmo, x: Regole, prima: Pasto[] = [], c
     }
     scegli('contorno')
     const ids = piatti.map((r) => r.id)
-    if (b.tempo === 'veloce' && piatti.some((r) => r.categoria === 'secondo')) ids.push('pane-integrale')
+    if (b.tempo === 'veloce' && piatti.some((r) => r.categoria === 'secondo')) ids.push(x.famiglia.senzaGlutine ? 'pane-senza-glutine' : 'pane-integrale')
     risultato.push({ ...b, piatti: ids })
   }
   return risultato

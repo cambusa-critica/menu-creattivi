@@ -1,8 +1,10 @@
-import { ingrediente, ingredientiPer, ricetta } from './dati'
+import { ingrediente, ingredientiPer, ricetta, rischioGlutine } from './dati'
 import { doseFamiglia, scriviDose } from './famiglia'
 import type { Famiglia, Pasto } from './tipi'
 
-export interface Voce { chiave: string; nome: string; quanto: string; reparto: string; per: string[] }
+export interface Voce { chiave: string; nome: string; quanto: string; reparto: string; per: string[]
+  /** per chi cucina senza glutine: va comprato solo con la scritta sulla confezione */
+  scritta?: boolean }
 
 export const REPARTI: Record<string, string> = {
   Fresco: 'Frutta e verdura', 'Carne-Pesce': 'Carne e pesce', Frigo: 'Banco frigo', Pane: 'Pane',
@@ -37,11 +39,13 @@ export function listaSpesa(settimana: Pasto[], f: Famiglia): Voce[] {
     const poco = v.unita !== 'spicchio' && v.unita !== 'unità' && v.dose < (v.reparto === REPARTI.Condimenti ? 15 : v.reparto === REPARTI.Fresco ? 6 : 0)
     const quanto = poco ? 'q.b.' : scriviDose(v.dose, v.unita)
     // la quantità è nella chiave: se cambia il menù e ne serve di più, la voce torna da comprare
-    return { chiave: `${k}|${quanto}`, nome: v.nome, quanto, reparto: v.reparto, per: [...v.per] }
+    // attivando «senza glutine» quello che era già spuntato va ricontrollato: cambia la chiave
+    const scritta = !!f.senzaGlutine && rischioGlutine(v.nome)
+    return { chiave: `${k}|${quanto}${scritta ? '|sg' : ''}`, nome: v.nome, quanto, reparto: v.reparto, per: [...v.per], ...(scritta && { scritta }) }
   }).sort((a, b) => ORDINE.indexOf(a.reparto) - ORDINE.indexOf(b.reparto) || a.nome.localeCompare(b.nome, 'it'))
 }
 
 export const testoSpesa = (voci: Voce[]) =>
   ORDINE.filter((r) => voci.some((v) => v.reparto === r))
-    .map((r) => `${r.toUpperCase()}\n${voci.filter((v) => v.reparto === r).map((v) => `- ${v.nome}: ${v.quanto}`).join('\n')}`)
+    .map((r) => `${r.toUpperCase()}\n${voci.filter((v) => v.reparto === r).map((v) => `- ${v.nome}${v.scritta ? ' (con la scritta «senza glutine»)' : ''}: ${v.quanto}`).join('\n')}`)
     .join('\n\n')

@@ -26,6 +26,23 @@ export function VistaFamiglia({ famiglia, setFamiglia }: { famiglia: Famiglia; s
         <Icona nome="verdura" lato={22} />
         Cucina vegetariana (senza carne e pesce) per tutti
       </label>
+      <label className="scelta">
+        <input type="checkbox" checked={!!famiglia.senzaGlutine} onChange={(e) => setFamiglia({ ...famiglia, senzaGlutine: e.target.checked })} />
+        <Icona nome="pane" lato={22} />
+        Cucina senza glutine (per celiaci) per tutti
+      </label>
+      {famiglia.senzaGlutine && (
+        <div className="avviso glutine">
+          <p>L’app propone solo piatti senza glutine: pasta, pane e farina diventano le versioni senza glutine. Nella spesa segna i prodotti da comprare solo con la scritta <strong>«senza glutine»</strong>.</p>
+          <ul>
+            <li>Non riusare l’acqua della pasta o l’olio di frittura di cibi con glutine.</li>
+            <li>Lava bene mani, utensili e strofinacci, e metti la carta da forno su teglie e griglie.</li>
+            <li>Il formaggio già grattugiato va controllato, tranne Parmigiano Reggiano e Grana Padano DOP.</li>
+            <li>Leggi sempre le etichette, anche dei prodotti non segnalati.</li>
+          </ul>
+          <p>Le regole sono quelle dell’<a href="https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/">Associazione Italiana Celiachia</a>, che non ha controllato l’app. Non è pensata per l’allergia al grano: alcuni prodotti senza glutine contengono amido di frumento.</p>
+        </div>
+      )}
       <p className="nota">Le modifiche alle persone aggiornano subito dosi e spesa. Per cambiare i piatti, ricrea il menù.</p>
       {!!famiglia.persone['1-3'] && <p className="nota">Per i più piccoli, sale, consistenza e cibi a rischio di soffocamento (come i pinoli interi) vanno valutati con il pediatra: le ricette non sono pensate per loro.</p>}
     </>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { ORDINE, listaSpesa, testoSpesa } from '../lib/spesa'
 import { Icona, type Disegno } from './Icona'
+import { AvvisoGlutine } from './Glutine'
 import type { Famiglia, Pasto } from '../lib/tipi'
 
 const REPARTO: Record<string, Disegno> = {
@@ -31,6 +32,7 @@ export function VistaSpesa({ settimana, famiglia, presi, setPresi }: {
         <button className="principale" disabled={!mancano.length} onClick={copia}><Icona nome="copia" />Copia quello che manca</button>
         <span role="status">{esito}</span>
       </div>
+      {famiglia.senzaGlutine && <AvvisoGlutine settimana={settimana} collega />}
       <div className="reparti">
         {ORDINE.map((r) => {
           const qui = voci.filter((v) => v.reparto === r)
@@ -39,7 +41,7 @@ export function VistaSpesa({ settimana, famiglia, presi, setPresi }: {
               <ul>{qui.map((v) => (
                 <li key={v.chiave}><label>
                   <input type="checkbox" checked={presi.includes(v.chiave)} onChange={() => segna(v.chiave)} />
-                  <span><b>{v.nome}</b>{v.per.length <= 4 && v.per[0] !== v.nome && <small>{v.per.join(', ')}</small>}</span><em>{v.quanto}</em>
+                  <span><b>{v.nome}</b>{v.scritta && <small className="scritta">Solo con la scritta «senza glutine»</small>}{v.per.length <= 4 && v.per[0] !== v.nome && <small>{v.per.join(', ')}</small>}</span><em>{v.quanto}</em>
                 </label></li>
               ))}</ul>
             </section>

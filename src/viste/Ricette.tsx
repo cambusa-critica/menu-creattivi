@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { CATEGORIE, VELOCE, tempoRicetta, ricetta, tutteLeRicette, vegetariana as eVegetariana } from '../lib/dati'
+import { CATEGORIE, VELOCE, problemiGlutine, tempoRicetta, ricetta, tutteLeRicette, vegetariana as eVegetariana } from '../lib/dati'
 import { leggiFile } from '../lib/personali'
 import type { Categoria, Personale, Ricetta } from '../lib/tipi'
 import { disegno } from '../lib/disegno'
@@ -8,8 +8,8 @@ import { scarica } from '../lib/scarica'
 
 const senzaAccenti = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
-export function VistaRicette({ mese, nomeMese, vegetariana, esclusi, personali, scrivi, carica, riammetti, apri }: {
-  mese: number; nomeMese: string; vegetariana: boolean; esclusi: string[]; personali: Personale[]; scrivi: () => void; carica: (r: Personale[]) => string; riammetti: (id: string) => void; apri: (id: string) => void
+export function VistaRicette({ mese, nomeMese, vegetariana, senzaGlutine, esclusi, personali, scrivi, carica, riammetti, apri }: {
+  mese: number; nomeMese: string; vegetariana: boolean; senzaGlutine: boolean; esclusi: string[]; personali: Personale[]; scrivi: () => void; carica: (r: Personale[]) => string; riammetti: (id: string) => void; apri: (id: string) => void
 }) {
   const [cerca, setCerca] = useState('')
   const [tempo, setTempo] = useState<'tutte' | 'veloce' | 'calma'>('tutte')
@@ -31,15 +31,16 @@ export function VistaRicette({ mese, nomeMese, vegetariana, esclusi, personali, 
   const lista = tutteLeRicette().filter((r) => {
     const testo = senzaAccenti(`${r.nome} ${r.ingredienti.map((i) => i.nome).join(' ')}`)
     return r.categoria !== 'pane' && parole.every((p) => testo.includes(p)) && (tempo === 'tutte' || (tempo === 'veloce') === (r.minuti <= VELOCE)) &&
-      (r.mia || (!solo && (!stagione || !fuori(r)) && (!vegetariana || eVegetariana(r))))
+      (r.mia || (!solo && (!stagione || !fuori(r)) && (!vegetariana || eVegetariana(r)) && (!senzaGlutine || !problemiGlutine(r))))
   })
-  const perche = (r: Ricetta) => !r.mia ? '' : vegetariana && !eVegetariana(r) ? (r.ingredienti.some((i) => i.fuoriLista?.carnePesce === null) ? 'carne o pesce da controllare, ' : 'con carne o pesce, ') : fuori(r) ? 'fuori stagione, ' : ''
+  const glutine = (r: Ricetta) => { const p = senzaGlutine && problemiGlutine(r); return !p ? '' : p.contiene.length ? 'con glutine, ' : 'glutine da controllare, ' }
+  const perche = (r: Ricetta) => !r.mia ? '' : glutine(r) ? glutine(r) : vegetariana && !eVegetariana(r) ? (r.ingredienti.some((i) => i.fuoriLista?.carnePesce === null) ? 'carne o pesce da controllare, ' : 'con carne o pesce, ') : fuori(r) ? 'fuori stagione, ' : ''
   const trovateMie = lista.filter((r) => r.mia).length
   return (
     <>
       <div className="titolo">
         <div className="titolo-riga"><h1>Le ricette</h1><button className="secondario" onClick={scrivi}><Icona nome="modifica" />Scrivi una ricetta</button></div>
-        <p>{lista.length} {lista.length === 1 ? 'ricetta' : 'ricette'}{trovateMie > 0 && trovateMie < lista.length && `, di cui ${trovateMie} ${trovateMie === 1 ? 'tua' : 'tue'}`}</p>
+        <p>{lista.length} {lista.length === 1 ? 'ricetta' : 'ricette'}{trovateMie > 0 && trovateMie < lista.length && `, di cui ${trovateMie} ${trovateMie === 1 ? 'tua' : 'tue'}`}{senzaGlutine && '. Per chi cucina senza glutine'}</p>
       </div>
       <div className="filtri">
         <input type="search" placeholder="Piatto o ingrediente" aria-label="Cerca un piatto o un ingrediente" value={cerca} onChange={(e) => setCerca(e.target.value)} />

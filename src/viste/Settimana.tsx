@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { CATEGORIE, GIORNI, MESI, durata, ricetta } from '../lib/dati'
+import { CATEGORIE, GIORNI, MESI, durata, problemiGlutine, ricetta } from '../lib/dati'
 import { minutiPasto } from '../lib/settimana'
 import type { Momento, Pasto, Ritmo, Tempo } from '../lib/tipi'
 import { disegno } from '../lib/disegno'
 import { Icona, Quadratino } from './Icona'
+import { AvvisoGlutine } from './Glutine'
 import { VotoSettimana } from './Voto'
 
 const TEMPI: [Tempo, string][] = [['no', 'Niente'], ['veloce', 'Veloce'], ['calma', 'Con calma']]
@@ -16,9 +17,9 @@ const Lucchetto = ({ chiuso }: { chiuso: boolean }) => (
   </svg>
 )
 
-export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, persone, vegetariana, prepara, fissa, apri }: {
+export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, persone, vegetariana, senzaGlutine, prepara, fissa, apri }: {
   settimana: Pasto[]; ritmo: Ritmo; setRitmo: (r: Ritmo) => void; mese: number; setMese: (m: number) => void
-  persone: number; vegetariana: boolean; prepara: () => void; fissa: (p: Pasto) => void; apri: (id: string, p: Pasto) => void
+  persone: number; vegetariana: boolean; senzaGlutine: boolean; prepara: () => void; fissa: (p: Pasto) => void; apri: (id: string, p: Pasto) => void
 }) {
   const [ritmoAperto, setRitmoAperto] = useState(settimana.length === 0)
   const imposta = (g: number, m: Momento, t: Tempo) => setRitmo(ritmo.map((x, i) => (i === g ? { ...x, [m]: t } : x)))
@@ -34,7 +35,7 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
           Per <a href="#famiglia">{persone} {persone === 1 ? 'persona' : 'persone'}</a>, con i prodotti di{' '}
           <select aria-label="Mese" value={mese} onChange={(e) => setMese(Number(e.target.value))}>
             {MESI.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}
-          </select>
+          </select>{senzaGlutine && ', senza glutine'}
         </p>
       </div>
 
@@ -67,6 +68,7 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
         {fatta && <p className="nota">Se lo ricrei, cambiano tutti i pasti tranne quelli bloccati.</p>}
       </div>
 
+      {senzaGlutine && <AvvisoGlutine settimana={settimana} />}
       {settimana.length > 0 && <VotoSettimana settimana={settimana} vegetariana={vegetariana} mese={mese} />}
 
       {prima.length > 0 && (
@@ -92,7 +94,7 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
                   <ul>
                     {p.piatti.map((id) => {
                       const r = ricetta(id)
-                      return r && <li key={id} className={r.mia ? 'mia' : undefined}><button onClick={() => apri(id, p)}><Quadratino nome={disegno(r)} /><span className="nome"><small>{CATEGORIE[r.categoria]}{r.mia && ', ricetta tua'}</small>{r.nome}</span></button></li>
+                      return r && <li key={id} className={r.mia ? 'mia' : undefined}><button onClick={() => apri(id, p)}><Quadratino nome={disegno(r)} /><span className="nome"><small>{CATEGORIE[r.categoria]}{r.mia && ', ricetta tua'}</small>{r.nome}{senzaGlutine && problemiGlutine(r) && <mark className="no">{problemiGlutine(r)!.contiene.length ? 'con glutine' : 'glutine da controllare'}</mark>}</span></button></li>
                     })}
                   </ul>
                 </article>

@@ -132,6 +132,23 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await foto(`${nome}-4-spesa`)
   await vai('ricette'); await foto(`${nome}-5-ricette`, false)
   await vai('famiglia'); await js(`document.querySelector('[aria-label="Aggiungi: 1-3 anni"]').click()`); await pausa(); await foto(`${nome}-6-famiglia`)
+  // senza glutine: il menù già fatto si segnala, poi si ricrea
+  const prima = await js(`localStorage.getItem('mc:settimana')`)
+  const finto = JSON.parse(prima); finto[0] = { ...finto[0], piatti: ['cous-cous-con-verdure', 'pane-integrale'], fisso: false }; finto[1] = { ...finto[1], piatti: ['ceci-al-curry', 'pasta-al-pomodoro'], fisso: true }
+  await js(`localStorage.setItem('mc:settimana', ${JSON.stringify(JSON.stringify(finto))})`); await cdp('Page.reload'); await pausa(900)
+  const casella = `[...document.querySelectorAll('label.scelta')].find(l => l.textContent.includes('senza glutine')).querySelector('input')`
+  await js(`${casella}.click()`); await pausa(); controlla(await js(`document.querySelector('.glutine')?.innerText.includes('Associazione Italiana Celiachia')`), `${nome}: attivando «senza glutine» compaiono le regole`)
+  await foto(`${nome}-11-glutine-famiglia`)
+  await vai('settimana'); controlla(await js(`document.querySelector('[role=alert]')?.innerText.includes('Cous cous con verdure, Pane integrale') && document.querySelectorAll('mark.no').length >= 2 && [...document.querySelectorAll('.pasto li')].every(l => !/cous|Pane integrale/i.test(l.innerText) || l.querySelector('mark.no'))`), `${nome}: i piatti con glutine già in menù sono segnalati`)
+  await foto(`${nome}-12-glutine-avviso`)
+  await clicEsatto('Ricrea il menù'); controlla(await js(`!document.querySelector('[role=alert]') && !document.querySelector('mark.no')`), `${nome}: ricreando il menù spariscono`)
+  await js(`[...document.querySelectorAll('.pasto li button')].find(b => b.textContent.includes('Pasta al pomodoro')).click()`); await pausa()
+  controlla(await js(`document.querySelector('dialog .ingredienti').innerText.includes('pasta senza glutine')`), `${nome}: nella ricetta c'è la pasta senza glutine`); await foto(`${nome}-13-glutine-ricetta`, false); await clicEsatto('Chiudi')
+  await vai('spesa'); controlla(await js(`[...document.querySelectorAll('.reparti li')].find(l => l.innerText.includes('Curry'))?.innerText.includes('Solo con la scritta') && document.querySelector('.reparti').innerText.includes('Pasta senza glutine')`), `${nome}: nella spesa si dice quali prodotti vogliono la scritta`)
+  await foto(`${nome}-14-glutine-spesa`)
+  for (const p of ['settimana', 'spesa', 'ricette', 'famiglia']) { await vai(p); controlla(await js('document.documentElement.scrollWidth <= innerWidth'), `${nome}: senza glutine, ${p} non sborda`) }
+  await js(`${casella}.click()`); await pausa(); await js(`localStorage.setItem('mc:settimana', ${JSON.stringify(prima)})`); await cdp('Page.reload'); await pausa(900)
+
   for (const p of ['settimana', 'spesa', 'ricette', 'famiglia']) { await vai(p); controlla(await js('document.documentElement.scrollWidth <= innerWidth'), `${nome}: ${p} non sborda`) }
   await cdp('Page.reload'); await pausa(900)
   controlla(await js(`localStorage.getItem('mc:settimana')`) === settimana, `${nome}: la settimana resta dopo il riavvio`)

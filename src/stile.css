@@ -94,3 +94,5 @@ a.principale { text-decoration: none; display: inline-block; }
 .capita { background: var(--viola-ch); border-radius: 8px; padding: 10px 14px; } .errori { color: var(--rosso); font-weight: 600; }
 @media (max-width: 560px) { .modulo { grid-template-columns: 1fr; padding: 16px; } .riga-ing { grid-template-columns: minmax(0, 1fr) 96px 42px; } .riga-ing > input:first-child { grid-column: 1 / -1; } }
 .dettagli-voto { margin-left: auto; color: var(--viola); text-decoration: underline; } .voto[open] .dettagli-voto { visibility: hidden; }
+.scritta { display: block; color: var(--rosso); font-weight: 600; } mark.no { background: var(--rosso); color: #fff; }
+.glutine { display: grid; gap: 8px; max-width: 65ch; } .glutine ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; list-style: disc; }

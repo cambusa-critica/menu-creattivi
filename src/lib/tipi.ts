@@ -38,6 +38,8 @@ export interface Ricetta {
   mia?: boolean
   /** solo a mano: non si propone quando si prepara la settimana */
   nonProporre?: boolean
+  /** con gli ingredienti senza glutine non viene (o va rifatta con altre dosi): a chi cucina senza glutine non si propone */
+  soloConGlutine?: boolean
   /** cosa va fatto molto prima (ammollo, lievitazione) */
   prima?: string
   /** ricetta della vecchia app o nuova, non ancora provata: che cosa controllare */
@@ -49,6 +51,10 @@ export interface Ingrediente {
   reparto: string
   carnePesce: boolean
   allergeni: string[]
+  /** contiene glutine, ma c'è una versione senza che si usa allo stesso modo: il suo nome in elenco */
+  senzaGlutine?: string
+  /** «a rischio» nell'ABC della dieta del celiaco (AIC): va bene solo con la scritta «senza glutine» */
+  rischioGlutine?: boolean
   nonComprare: boolean
   /** gruppo alimentare, per ricavare le etichette delle ricette scritte dagli utenti */
   gruppo?: string
@@ -80,6 +86,8 @@ export interface Personale {
 export interface Famiglia {
   persone: Partial<Record<Fascia, number>>
   vegetariana: boolean
+  /** manca nei dati salvati prima di questa opzione */
+  senzaGlutine?: boolean
 }
 
 export interface Pasto {

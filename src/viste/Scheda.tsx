@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CATEGORIE, GIORNI, allergeni, ingredientiPer, nonControllati, tempoRicetta, ricetta } from '../lib/dati'
+import { CATEGORIE, GIORNI, allergeni, ingredientiPer, nonControllati, problemiGlutine, rischioGlutine, tempoRicetta, ricetta } from '../lib/dati'
 import { doseFamiglia, quanti, scriviDose } from '../lib/famiglia'
 import { conStagione } from '../lib/gruppi'
 import { EMAIL, daCondividere, linkTelegram, linkWhatsApp, mailProposta } from '../lib/personali'
@@ -33,6 +33,9 @@ export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, pers
   const aCaso = nuove.length ? nuove : altre
   const ignoti = nonControllati(voci)
   const n = quanti(famiglia)
+  const sg = !!famiglia.senzaGlutine
+  const glutine = sg ? problemiGlutine(r) : null
+  const nomeVoce = (i: (typeof voci)[number]) => <span>{i.nome}{i.facoltativo && ' (a piacere)'}{sg && rischioGlutine(i.nome) && <small className="scritta">Solo con la scritta «senza glutine»</small>}</span>
   return (
     <dialog ref={ref} aria-labelledby="nome-piatto" onClose={chiudi} onClick={(e) => { if (e.target === ref.current) chiudi() }}>
       <div className={r.mia ? 'scheda mia' : 'scheda'}>
@@ -50,16 +53,18 @@ export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, pers
             <button className="secondario" onClick={() => scarica([personale], id.replace(/^mia-/, 'ricetta-'))}>Salva in un file</button></div>
         )}
         {r.mia && <p className="tua">Ricetta tua, non controllata dal team</p>}
+        {glutine && <p className="avviso" role="alert"><strong>{glutine.contiene.length ? 'Non va bene per chi è celiaco.' : 'Glutine da controllare.'}</strong>{glutine.contiene.length > 0 && ` Contiene glutine: ${glutine.contiene.join(', ')}.`}{glutine.ignoti.length > 0 && ` L’app non sa se contengono glutine: ${glutine.ignoti.join(', ')}.`}</p>}
         {r.nota && <p className="avviso">{r.nota}</p>}
         {r.prima && <p className="avviso">{r.prima}</p>}
         <h3>Per {r.resa ?? `${n} ${n === 1 ? 'persona' : 'persone'}`}</h3>
-        <ul className="ingredienti">{voci.filter((i) => !i.fuoriLista).map((i) => <li key={i.nome}><span>{i.nome}{i.facoltativo && ' (a piacere)'}</span><b>{scriviDose(r.resa ? i.dose : doseFamiglia(i.dose, i.unita, i.nome, famiglia), i.unita)}</b></li>)}</ul>
+        <ul className="ingredienti">{voci.filter((i) => !i.fuoriLista).map((i) => <li key={`${i.nome}${i.unita}`}>{nomeVoce(i)}<b>{scriviDose(r.resa ? i.dose : doseFamiglia(i.dose, i.unita, i.nome, famiglia), i.unita)}</b></li>)}</ul>
         {voci.some((i) => i.fuoriLista) && (
           <><h3>Aggiunte alla spesa</h3>
             <ul className="ingredienti">{voci.filter((i) => i.fuoriLista).map((i) => <li key={i.nome}><span>{i.nome}</span><b>{scriviDose(r.resa ? i.dose : doseFamiglia(i.dose, i.unita, i.nome, famiglia), i.unita)}</b></li>)}</ul></>
         )}
         {r.mia && !r.mesi.length && <p className="avviso"><strong>Mai di stagione tutta insieme:</strong> {conStagione(r.ingredienti).join(', ')}. L’app non la propone da sola.</p>}
         {r.testo && <><h3>Come si fa</h3><p>{r.testo}</p></>}
+        {sg && !glutine && <p className="nota">Pane, pan grattato, pasta e farina, anche dove il testo non lo ripete, vanno intesi senza glutine.{voci.some((i) => i.nome === 'farina senza glutine') && ' La farina senza glutine assorbe in modo diverso: regola i liquidi.'} I prodotti senza glutine possono contenere altri allergeni, come latte, uova, soia e lupini.</p>}
         {ignoti.length > 0 && <p className="avviso"><strong>Allergeni non controllati:</strong> {ignoti.join(', ')}. L’app non conosce questi ingredienti: leggi l’etichetta.</p>}
         {r.notaStagione && <p className="nota">{r.notaStagione}</p>}
         <p className="nota">{all.length ? `Allergeni negli ingredienti: ${all.join(', ').replaceAll('_', ' ')}.` : ignoti.length ? 'Nessun allergene segnalato negli altri ingredienti.' : 'Nessun allergene segnalato negli ingredienti.'} Controlla sempre le etichette.</p>

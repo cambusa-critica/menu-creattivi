@@ -100,7 +100,7 @@ export default function App() {
       <main className="largo">
         {pagina === 'settimana' && (
           <VistaSettimana
-            settimana={settimana} ritmo={ritmo} setRitmo={setRitmo} mese={mese} setMese={setMese} persone={n} vegetariana={famiglia.vegetariana}
+            settimana={settimana} ritmo={ritmo} setRitmo={setRitmo} mese={mese} setMese={setMese} persone={n} vegetariana={famiglia.vegetariana} senzaGlutine={!!famiglia.senzaGlutine}
             prepara={() => setSettimana(preparaSettimana(ritmo, regole, settimana))}
             fissa={(p) => setSettimana((s) => s.map((x) => (stesso(x, p) ? { ...x, fisso: !x.fisso } : x)))}
             apri={(id, pasto) => setAperto({ id, pasto })}
@@ -108,7 +108,7 @@ export default function App() {
         )}
         {pagina === 'spesa' && <VistaSpesa settimana={settimana} famiglia={famiglia} presi={presi} setPresi={setPresi} />}
         {pagina === 'ricette' && (
-          <VistaRicette mese={mese} nomeMese={MESI[mese - 1]} vegetariana={famiglia.vegetariana} esclusi={esclusi} personali={personali}
+          <VistaRicette mese={mese} nomeMese={MESI[mese - 1]} vegetariana={famiglia.vegetariana} senzaGlutine={!!famiglia.senzaGlutine} esclusi={esclusi} personali={personali}
             scrivi={() => { location.hash = 'scrivi' }} carica={carica}
             riammetti={(id) => setEsclusi((e) => e.filter((x) => x !== id))} apri={(id) => setAperto({ id })} />
         )}

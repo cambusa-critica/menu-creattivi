@@ -1797,6 +1797,11 @@
     "unita": "ml"
    },
    {
+    "nome": "brodo vegetale",
+    "dose": 0,
+    "unita": "qb"
+   },
+   {
     "nome": "sale marino",
     "dose": 0.3,
     "unita": "gr"
@@ -1996,6 +2001,11 @@
     "nome": "acqua",
     "dose": 200,
     "unita": "ml"
+   },
+   {
+    "nome": "brodo vegetale",
+    "dose": 0,
+    "unita": "qb"
    },
    {
     "nome": "parmigiano",
@@ -8008,6 +8018,16 @@
     "unita": "gr"
    },
    {
+    "nome": "cipolla bianca",
+    "dose": 20,
+    "unita": "gr"
+   },
+   {
+    "nome": "brodo vegetale",
+    "dose": 0,
+    "unita": "qb"
+   },
+   {
     "nome": "parmigiano",
     "dose": 6,
     "unita": "gr"
@@ -8064,7 +8084,8 @@
     "unita": "gr"
    }
   ],
-  "testo": "Pane fresco del fornaio, da acquistare in giornata."
+  "testo": "Pane fresco del fornaio, da acquistare in giornata.",
+  "soloConGlutine": true
  },
  {
   "nome": "Pane integrale",
@@ -8096,7 +8117,39 @@
     "unita": "gr"
    }
   ],
-  "testo": "Pane integrale fresco del fornaio, da acquistare in giornata."
+  "testo": "Pane integrale fresco del fornaio, da acquistare in giornata.",
+  "soloConGlutine": true
+ },
+ {
+  "nome": "Pane senza glutine",
+  "categoria": "pane",
+  "etichette": [
+   "PANE"
+  ],
+  "minuti": 0,
+  "mesi": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "forno": false,
+  "ingredienti": [
+   {
+    "nome": "pane senza glutine",
+    "dose": 50,
+    "unita": "gr"
+   }
+  ],
+  "testo": "Pane con la scritta «senza glutine», confezionato o di un forno che lo prepara a parte."
  },
  {
   "nome": "Minestra con broccoli",
@@ -9780,7 +9833,8 @@
   ],
   "testo": "Disporre a fontana la farina e il sale in una ciotola capiente. Stemperare il lievito in poca acqua tiepida e lasciare riposare 10 minuti. Unire alla farina il lievito e l’acqua e mescolare. Su un ripiano infarinato lavorare l’impasto, tirandolo e ripiegandolo più volte, finché non è più appiccicoso. Metterlo in una ciotola coperta con un canovaccio e lasciarlo lievitare due ore e mezza. Stenderlo nella teglia con le mani, senza mattarello, e lasciarlo riposare al tiepido ancora mezz’ora. Scaldare il forno a 220°C. Fare delle fossette con la punta delle dita e distribuire i carciofi a fettine sottili, le acciughe e la ricotta spezzettata. Salare, pepare e irrorare con poco olio. Infornare per 25-30 minuti e condire con l’olio rimasto.",
   "daRivedere": "Tempo stimato, senza la lievitazione (il testo originale indicava 90 minuti). 5 g di lievito a testa sembrano troppi.",
-  "prima": "Impasto: 3 ore di lievitazione"
+  "prima": "Impasto: 3 ore di lievitazione",
+  "soloConGlutine": true
  },
  {
   "nome": "Zuppa di ceci e crostini",
@@ -11142,7 +11196,8 @@
    }
   ],
   "testo": "Sbattere le uova con il latte, un pizzico di sale e la noce moscata; unire la farina e mescolare fino ad avere una pastella densa, che cade a fatica dal cucchiaio. Lasciarla riposare 10 minuti. Farla cadere nell'acqua bollente salata con l'attrezzo per spätzle, o premendola con una spatola in uno scolapasta a fori larghi. Quando vengono a galla sono cotti: scolarli e saltarli nel burro sciolto con la salvia. Finire con il parmigiano.",
-  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina."
+  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina.",
+  "soloConGlutine": true
  },
  {
   "nome": "Lasagna al ragù",
@@ -11682,7 +11737,8 @@
    }
   ],
   "testo": "Tagliare il pane a cubetti piccoli e bagnarlo con il latte e le uova sbattute. Rosolare nel burro la cipolla tritata e lo speck a dadini, lasciar intiepidire e unire al pane con il parmigiano, il prezzemolo e la farina. Mescolare e lasciar riposare 20 minuti. Con le mani bagnate formare delle palle grandi come un mandarino, ben compatte. Cuocerle nel brodo che bolle appena per 15 minuti. Servirle nel loro brodo.",
-  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina."
+  "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina.",
+  "soloConGlutine": true
  },
  {
   "nome": "Anelletti al forno",
@@ -13241,6 +13297,7 @@
    }
   ],
   "testo": "Frullare le mandorle, non troppo fini. Mescolarle in una ciotola con la farina e lo zucchero. Aggiungere il burro a pezzi, l'uovo, il miele (circa 2 cucchiai), un pizzico di bicarbonato e uno di sale. Amalgamare a mano e lasciar riposare l'impasto in frigo. Stenderlo alto 6-8 millimetri e tagliare i biscotti con gli stampini. Cuocere in forno statico a 200°C per 13 minuti, o a 180°C per 16, finché cominciano a dorarsi. Il miele non va dato ai bambini sotto l'anno.",
-  "prima": "Impasto: almeno 1 ora in frigo"
+  "prima": "Impasto: almeno 1 ora in frigo",
+  "soloConGlutine": true
  }
 ]
