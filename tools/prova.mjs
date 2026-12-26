@@ -49,6 +49,11 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await js('localStorage.clear()'); await cdp('Page.navigate', { url: 'about:blank' }); await pausa(); await cdp('Page.navigate', { url: base }); await pausa(900)
   await foto(`${nome}-1-inizio`)
   await clic('Crea il menù della settimana')
+  await js('scrollTo(0, 99999)'); await pausa()
+  controlla(await js(nome === 'telefono'
+    ? `(() => { const n = document.querySelector('nav').getBoundingClientRect(), u = [...document.querySelectorAll('footer a')].at(-1).getBoundingClientRect(); return Math.abs(n.bottom - innerHeight) < 1 && u.bottom <= n.top && document.querySelector('.testata').offsetHeight < 60 })()`
+    : `getComputedStyle(document.querySelector('nav')).position === 'static' && document.querySelector('.testata').offsetHeight < 80`), nome === 'telefono' ? 'telefono: le voci restano in basso e non coprono la fine della pagina' : 'computer: le voci sono nella testata')
+  await foto(`${nome}-1b-fondo`, false); await js('scrollTo(0, 0)'); await pausa()
   controlla(await js(`document.querySelectorAll('.pasto').length`) === 8, `${nome}: 8 pasti nella settimana iniziale`)
   controlla(await js(`[...document.querySelectorAll('.pasto li')].every(l => l.querySelector('.quadratino svg path')) && document.querySelector('.marchio img').naturalWidth > 0`), `${nome}: ogni piatto ha la sua icona e il logo si vede`)
   await foto(`${nome}-2-settimana`)

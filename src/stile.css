@@ -6,7 +6,7 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--sfondo); min-height: 100vh; }
-.largo { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+.largo { max-width: 1120px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
 h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
 h1 { font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.05; font-weight: 750; letter-spacing: -.02em; text-wrap: balance; }
 h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; } h3 { font-size: 1rem; font-weight: 700; }
@@ -16,7 +16,7 @@ button, select, input { font: inherit; color: inherit; } button { cursor: pointe
 select, input[type=search] { background: #fff; border: 1.5px solid var(--bordo); border-radius: 8px; padding: 7px 10px; min-height: 42px; }
 input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--inchiostro); flex: none; margin: 0; }
 
-.testata { background: var(--giallo); }
+.testata { background: var(--giallo); padding-top: env(safe-area-inset-top); }
 .testata .largo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 24px; padding-block: 10px; }
 .marchio { display: flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; font-weight: 800; font-size: 1.3rem; letter-spacing: -.01em; }
 nav { display: flex; gap: 2px; margin-inline: -10px; } nav a { display: flex; align-items: center; gap: 7px; color: inherit; text-decoration: none; font-weight: 600; padding: 9px 11px; border-radius: 8px; white-space: nowrap; }
@@ -67,8 +67,19 @@ dialog { border: 0; border-radius: 16px; padding: 0; width: min(600px, calc(100v
 .ingredienti li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--riga); } .ingredienti b { white-space: nowrap; } .avviso { background: #fff0bd; border-radius: 8px; padding: 10px 14px; }
 .testo { background: none; border: 0; padding: 8px 0; color: var(--rosso); text-decoration: underline; }
 @media (max-width: 560px) {
-  .riga { grid-template-columns: 1fr 1fr; } .riga strong { grid-column: 1 / -1; } .riga label { display: grid; gap: 2px; } main { padding-top: 26px; } .testa { align-items: flex-start; } .scheda h2 { font-size: 1.4rem; padding-right: 76px; } nav { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; } nav a { flex-direction: column; gap: 1px; padding: 6px 4px; font-size: clamp(.72rem, 3.5vw, .88rem); }
+  .riga { grid-template-columns: 1fr 1fr; } .riga strong { grid-column: 1 / -1; } .riga label { display: grid; gap: 2px; } main { padding-top: 26px; } .testa { align-items: flex-start; } .scheda h2 { font-size: 1.4rem; padding-right: 76px; }
 }
+
+/* telefono e tablet in verticale: le voci stanno in basso, a portata di pollice, e la testata resta bassa */
+@media (max-width: 860px) {
+  html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .testata .largo { padding-block: 6px; } .marchio { font-size: 1.15rem; } .marchio img { width: 40px; height: 40px; }
+  nav { position: fixed; inset: auto 0 0; z-index: 20; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; background: #fff; border-top: 1.5px solid var(--bordo); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  nav a { flex-direction: column; gap: 2px; padding: 7px 0 8px; border-radius: 0; font-size: clamp(.7rem, 3.2vw, .82rem); line-height: 1.2; color: var(--grigio); } nav a .icona { box-sizing: content-box; padding: 3px 15px; border-radius: 99px; }
+  nav a:hover { background: none; } nav a[aria-current] { background: none; color: var(--inchiostro); font-weight: 750; } nav a[aria-current] .icona { background: var(--giallo); }
+  footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+@media print { nav { display: none; } }
 
 /* ricette scritte dall'utente: sempre in viola melanzana, per distinguerle da quelle del team */
 .icona { flex: none; } button:has(> .icona) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } :is(h2, h3):has(> .icona) { display: flex; align-items: center; gap: 8px; }
