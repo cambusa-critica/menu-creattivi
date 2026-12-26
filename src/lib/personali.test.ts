@@ -102,7 +102,7 @@ describe('ricette dell’utente', () => {
     expect(q.piatti).toEqual(['pasta-al-ragu', 'carote-julienne'])
   })
   it('file: andata e ritorno, e contenuti rovinati scartati', () => {
-    expect(leggiFile(scriviFile([mia]))).toEqual({ ricette: [mia], scartate: 0 })
+    expect(leggiFile(scriviFile([mia]))).toEqual({ ricette: [mia], scartate: 0, menu: [], menuScartati: 0 })
     expect(daBozza(inBozza(mia), () => '')).toEqual(mia)
     expect(leggiFile('{"app":"altro","ricette":[]}')).toBeNull()
     expect(leggiFile('non json')).toBeNull()

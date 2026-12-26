@@ -39,6 +39,10 @@ senza glutine andrebbero rifatte. Un ingrediente nuovo o una ricetta nuova vanno
 Ogni pasto ha una struttura (`STRUTTURE` in `src/lib/settimana.ts`): piatto unico, solo primo, solo secondo, primo e secondo; l'app la
 sceglie quando crea il menù e chi la usa la cambia dal pasto. Non si salva: si ricava dai piatti. Un primo da solo si propone al massimo in un pasto su quattro.
 
+«I miei menù» (`src/lib/menu.ts`): settimane salvate con un nome sul dispositivo, da richiamare o portare altrove con un file. Quando se ne
+usa una, l'app dice quali piatti oggi non vanno (stagione, vegetariani, glutine, età) e cambia solo quelli. Le ricette si riconoscono dal nome: chi ne
+rinomina una mette il vecchio id in `vecchiId`, e ogni ricetta nuova va aggiunta a `data/id-pubblicati.json` (`src/lib/menu.test.ts` lo controlla).
+
 Il voto della settimana (`src/lib/voto.ts`) usa frequenze e pesi di Cambusa Critica, sui soli pranzi e cene.
 
 Chi prova l'app ha già dati salvati (`mc:…` nel browser) e file esportati: ogni versione deve continuare a leggerli.

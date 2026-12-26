@@ -6,6 +6,7 @@ import { disegno } from '../lib/disegno'
 import { Icona, Quadratino } from './Icona'
 import { AvvisoGlutine, NonPerCeliaci } from './Glutine'
 import { VotoSettimana } from './Voto'
+import type { ReactNode } from 'react'
 
 const TEMPI: [Tempo, string][] = [['no', 'Niente'], ['veloce', 'Veloce'], ['calma', 'Con calma']]
 const MOMENTI: Momento[] = ['pranzo', 'cena']
@@ -17,10 +18,14 @@ const Lucchetto = ({ chiuso }: { chiuso: boolean }) => (
   </svg>
 )
 
-export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, persone, vegetariana, senzaGlutine, prepara, fissa, struttura, contorno, apri }: {
+export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, persone, vegetariana, senzaGlutine, prepara, fissa, struttura, contorno, salvataggio, avviso, apri }: {
   settimana: Pasto[]; ritmo: Ritmo; setRitmo: (r: Ritmo) => void; mese: number; setMese: (m: number) => void
   persone: number; vegetariana: boolean; senzaGlutine: boolean; prepara: () => void; fissa: (p: Pasto) => void
-  struttura: (p: Pasto, s: Struttura) => void; contorno: (p: Pasto) => void; apri: (id: string, p: Pasto) => void
+  struttura: (p: Pasto, s: Struttura) => void; contorno: (p: Pasto) => void
+  /** per mettere da parte il menù */
+  salvataggio: ReactNode
+  /** che cosa non va bene in un menù appena richiamato */
+  avviso?: ReactNode; apri: (id: string, p: Pasto) => void
 }) {
   const [ritmoAperto, setRitmoAperto] = useState(settimana.length === 0)
   /** il pasto di cui si sta cambiando la struttura */
@@ -71,7 +76,9 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
         {fatta && <p className="nota">Se lo ricrei, cambiano tutti i pasti tranne quelli bloccati.</p>}
       </div>
 
-      {senzaGlutine && <><NonPerCeliaci /><AvvisoGlutine settimana={settimana} /></>}
+      {fatta && salvataggio}
+      {senzaGlutine && <NonPerCeliaci />}
+      {avviso || (senzaGlutine && <AvvisoGlutine settimana={settimana} />)}
       {settimana.length > 0 && <VotoSettimana settimana={settimana} vegetariana={vegetariana} mese={mese} />}
 
       {prima.length > 0 && (

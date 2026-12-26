@@ -40,6 +40,8 @@ export interface Ricetta {
   nonProporre?: boolean
   /** con gli ingredienti senza glutine non viene (o va rifatta con altre dosi): a chi cucina senza glutine non si propone */
   soloConGlutine?: boolean
+  /** i nomi (come id) che la ricetta aveva prima: servono a chi l'ha in un menù salvato */
+  vecchiId?: string[]
   /** cosa va fatto molto prima (ammollo, lievitazione) */
   prima?: string
   /** ricetta della vecchia app o nuova, non ancora provata: che cosa controllare */
@@ -98,6 +100,15 @@ export interface Pasto {
   piatti: string[]
   /** true = non cambia quando si rifà la settimana */
   fisso?: boolean
+}
+
+/** Una settimana messa da parte in «I miei menù». */
+export interface MenuSalvato {
+  id: string
+  nome: string
+  /** giorno in cui è stato salvato, AAAA-MM-GG */
+  quando: string
+  pasti: Pasto[]
 }
 
 export type Ritmo = Record<Momento, Tempo>[]

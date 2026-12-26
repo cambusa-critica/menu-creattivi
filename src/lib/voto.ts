@@ -1,5 +1,5 @@
 import { nonControllati, ricetta } from './dati'
-import type { Pasto } from './tipi'
+import type { Pasto, Ricetta } from './tipi'
 
 /**
  * Voto della settimana, con le stesse frequenze e gli stessi pesi di Cambusa Critica
@@ -23,6 +23,9 @@ export const MINIMO_PASTI = 4
 export interface Criterio { nome: string; volte: number; punti: number; max: number; consiglio: string; problema?: 'poco' | 'troppo'; piatti: string[] }
 export interface Voto { voto: number; criteri: Criterio[]; fuoriStagione: string[]; fuoriElenco: string[] }
 
+/** Di stagione si intende anche nel mese prima e in quello dopo. */
+export const fuoriStagione = (r: Ricetta, mese: number) => ![mese, (mese % 12) + 1, ((mese + 10) % 12) + 1].some((m) => r.mesi.includes(m))
+
 export function valuta(settimana: Pasto[], vegetariana: boolean, mese: number): Voto | null {
   const pasti = settimana.map((p) => p.piatti.map((id) => ricetta(id)).filter((r) => !!r)).filter((p) => p.length)
   if (pasti.length < MINIMO_PASTI) return null
@@ -33,11 +36,10 @@ export function valuta(settimana: Pasto[], vegetariana: boolean, mese: number): 
     const punti = x.punti(x.almeno ? (dove.length * 14) / pasti.length : dove.length)
     return { nome: x.nome, volte: dove.length, punti, max: x.max, consiglio: x.consiglio, piatti: [...new Set(dove.map((r) => r.nome))], ...(punti < x.max && { problema: x.almeno ? 'poco' as const : 'troppo' as const }) }
   })
-  const vicini = [mese, (mese % 12) + 1, ((mese + 10) % 12) + 1]
-  const fuoriStagione = [...new Set(piatti.filter((r) => !r.mesi.some((m) => vicini.includes(m))).map((r) => r.nome))]
+  const fuori = [...new Set(piatti.filter((r) => fuoriStagione(r, mese)).map((r) => r.nome))]
   const somma = (k: 'punti' | 'max') => criteri.reduce((t, c) => t + c[k], 0)
   return {
-    voto: Math.max(0, Math.round((100 * somma('punti')) / somma('max')) - Math.min(5, fuoriStagione.length)),
-    criteri, fuoriStagione, fuoriElenco: [...new Set(piatti.flatMap((r) => nonControllati(r.ingredienti)))],
+    voto: Math.max(0, Math.round((100 * somma('punti')) / somma('max')) - Math.min(5, fuori.length)),
+    criteri, fuoriStagione: fuori, fuoriElenco: [...new Set(piatti.flatMap((r) => nonControllati(r.ingredienti)))],
   }
 }

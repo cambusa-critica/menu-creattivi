@@ -9,8 +9,9 @@ import { Icona, Quadratino } from './Icona'
 import { scarica } from '../lib/scarica'
 import type { Famiglia, Pasto, Personale, Ricetta } from '../lib/tipi'
 
-export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, personale, cambia, togli, metti, modifica, cancella, escludi, chiudi }: {
-  id: string; salvata?: boolean; famiglia: Famiglia; altre: Ricetta[]; usate: string[]; pasti: Pasto[]; personale?: Personale; cambia: (id: string) => void; togli?: () => void; metti: (p: Pasto) => void
+export function SchedaRicetta({ inMenu, id, salvata, famiglia, altre, usate, pasti, personale, cambia, togli, metti, modifica, cancella, escludi, chiudi }: {
+  /** in quanti menù salvati si trova */
+  inMenu: number; id: string; salvata?: boolean; famiglia: Famiglia; altre: Ricetta[]; usate: string[]; pasti: Pasto[]; personale?: Personale; cambia: (id: string) => void; togli?: () => void; metti: (p: Pasto) => void
   modifica: () => void; cancella: () => void; escludi: () => void; chiudi: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -84,7 +85,7 @@ export function SchedaRicetta({ id, salvata, famiglia, altre, usate, pasti, pers
             <div className="azioni">
               <button className="secondario" aria-expanded={scelte || undefined} onClick={() => void condividi(personale)}><Icona nome="condividi" />Condividi</button>
               <button className="secondario" onClick={modifica}><Icona nome="modifica" />Modifica</button>
-              <button className="testo" onClick={() => { if (confirm(`Cancellare «${personale.nome}»? Non si può annullare.`)) cancella() }}>Cancella</button>
+              <button className="testo" onClick={() => { if (confirm(`Cancellare «${personale.nome}»? Non si può annullare.${inMenu ? ` Sparirà anche ${inMenu === 1 ? 'da un menù salvato' : `da ${inMenu} menù salvati`}.` : ''}`)) cancella() }}>Cancella</button>
             </div>
             {scelte && (
               <div className="azioni condividi">

@@ -67,7 +67,7 @@ dialog { border: 0; border-radius: 16px; padding: 0; width: min(600px, calc(100v
 .ingredienti li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--riga); } .ingredienti b { white-space: nowrap; } .avviso { background: #fff0bd; border-radius: 8px; padding: 10px 14px; }
 .testo { background: none; border: 0; padding: 8px 0; color: var(--rosso); text-decoration: underline; }
 @media (max-width: 560px) {
-  .riga { grid-template-columns: 1fr 1fr; } .riga strong { grid-column: 1 / -1; } .riga label { display: grid; gap: 2px; } main { padding-top: 26px; } .testa { align-items: flex-start; } .scheda h2 { font-size: 1.4rem; padding-right: 76px; } nav { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); } nav a { flex-direction: column; gap: 1px; padding: 6px 2px; font-size: .88rem; }
+  .riga { grid-template-columns: 1fr 1fr; } .riga strong { grid-column: 1 / -1; } .riga label { display: grid; gap: 2px; } main { padding-top: 26px; } .testa { align-items: flex-start; } .scheda h2 { font-size: 1.4rem; padding-right: 76px; } nav { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; } nav a { flex-direction: column; gap: 1px; padding: 6px 4px; font-size: clamp(.72rem, 3.5vw, .88rem); }
 }
 
 /* ricette scritte dall'utente: sempre in viola melanzana, per distinguerle da quelle del team */
@@ -86,6 +86,11 @@ a.principale { text-decoration: none; display: inline-block; }
 .voto { background: #fff; border: 1.5px solid var(--bordo); border-radius: 12px; padding: 0 18px; max-width: 720px; } .voto summary { cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 12px 0; line-height: 1.35; } .voto[open] { padding-bottom: 16px; } .voto > p { margin-top: 12px; }
 .numero { font-size: 1.9rem; font-weight: 750; line-height: 1; white-space: nowrap; border-radius: 10px; padding: 10px 12px; } .numero small { color: inherit; } .alto { background: var(--verde-ch); color: var(--verde); } .medio { background: #fff0bd; } .basso { background: var(--rosso-ch); color: var(--rosso); }
 .voto li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-top: 1px solid var(--riga); } .voto li small { display: block; } .voto li em { font-style: normal; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; } .voto .manca em, .voto .manca b { color: var(--rosso); }
+
+.salvati { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px 20px; align-items: start; } .salvati > li { background: #fff; border: 1.5px solid var(--bordo); border-radius: 12px; padding: 16px 18px; display: grid; gap: 10px; min-width: 0; } .salvati h2 { overflow-wrap: anywhere; } .salvati .dati { margin: 0; }
+.salvati summary { cursor: pointer; font-weight: 600; } .salvati details li { padding: 7px 0; border-top: 1px solid var(--riga); } .salvati details ul { margin-top: 8px; }
+.nome-menu { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; } .nome-menu label { display: grid; gap: 5px; font-weight: 600; flex: 0 1 320px; } .nome-menu input { font-weight: 400; background: #fff; border: 1.5px solid var(--bordo); border-radius: 8px; padding: 8px 10px; min-height: 46px; width: 100%; }
+.da-sostituire { display: grid; gap: 10px; } .da-sostituire ul { list-style: disc; padding-left: 1.2em; }
 
 .modulo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; max-width: 720px; background: #fff; border: 1.5px solid var(--viola); border-radius: 12px; padding: 20px; } .modulo > * { min-width: 0; } .intero { grid-column: 1 / -1; }
 .modulo label:not(.scelta) { display: grid; gap: 5px; font-weight: 600; align-content: end; } .modulo label small { font-weight: 400; } .modulo input[type=text], .modulo textarea { font: inherit; font-weight: 400; background: #fff; color: inherit; border: 1.5px solid var(--bordo); border-radius: 8px; padding: 8px 10px; width: 100%; min-height: 42px; } .modulo select { font-weight: 400; width: 100%; } .modulo textarea { resize: vertical; } .modulo input:disabled { background: var(--riga); }

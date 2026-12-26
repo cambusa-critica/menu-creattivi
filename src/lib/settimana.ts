@@ -1,4 +1,5 @@
 import { VELOCE, problemiGlutine, ricetta, tutteLeRicette, vegetariana } from './dati'
+import { fuoriStagione } from './voto'
 import type { Categoria, Famiglia, Momento, Pasto, Ricetta, Ritmo, Tempo } from './tipi'
 
 export const RITMO_INIZIALE: Ritmo = [0, 1, 2, 3, 4, 5, 6].map((g) => ({
@@ -162,6 +163,33 @@ export const aggiungiContorno = (settimana: Pasto[], pasto: Pasto, x: Regole, ca
 /** Toglie un piatto senza sostituirlo e blocca il pasto; l'ultimo rimasto non si toglie. */
 export const togliPiatto = (pasto: Pasto, id: string): Pasto =>
   pasto.piatti.length > 1 ? { ...pasto, piatti: pasto.piatti.filter((p) => p !== id), fisso: true } : pasto
+
+/** Perché un piatto oggi non va bene per questa famiglia, o null: serve per i menù salvati tempo fa. */
+export function nonAdatto(r: Ricetta, x: Regole): string | null {
+  const glutine = x.famiglia.senzaGlutine && problemiGlutine(r)
+  if (glutine) return glutine.contiene.length ? 'con glutine' : 'glutine da controllare'
+  if (x.famiglia.vegetariana && !vegetariana(r)) return r.ingredienti.some((i) => i.fuoriLista?.carnePesce === null) ? 'carne o pesce da controllare' : 'con carne o pesce'
+  if (r.nonPer?.some((e) => x.famiglia.persone[e])) return 'sconsigliato per l’età di chi mangia'
+  if (x.esclusi.includes(r.id)) return 'non lo volevi più'
+  return fuoriStagione(r, x.mese) ? 'fuori stagione' : null
+}
+export const nonAdatti = (settimana: Pasto[], x: Regole) =>
+  [...new Set(settimana.flatMap((p) => p.piatti))].map((id) => ricetta(id)).filter((r) => !!r).flatMap((r) => { const perche = nonAdatto(r, x); return perche ? [{ r, perche }] : [] })
+
+/** Cambia solo i piatti che oggi non vanno bene, con altri dello stesso tipo; dove non c'è niente di adatto il pasto resta com'era. */
+export function sostituisciNonAdatti(settimana: Pasto[], x: Regole, caso: () => number = Math.random): Pasto[] {
+  let ora = settimana
+  for (const p of settimana) {
+    const via = ricette(p).filter((r) => nonAdatto(r, x))
+    if (!via.length) continue
+    const tieni = ricette(p).filter((r) => !via.includes(r))
+    const nuovo = completa(ora, p, tieni, via.map((r) => r.categoria).filter((c) => c !== 'pane'), x, caso)
+    if (!nuovo) continue
+    const piatti = via.some((r) => r.categoria === 'pane') ? [...nuovo.piatti, pane(x)] : nuovo.piatti
+    ora = ora.map((q) => (q === p ? { ...p, piatti } : q))
+  }
+  return ora
+}
 
 /** I piatti che possono prendere il posto di `id` in quel pasto: prima quelli non ancora in settimana. */
 export function alternative(settimana: Pasto[], pasto: Pasto, id: string, x: Regole): Ricetta[] {

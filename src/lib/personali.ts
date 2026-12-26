@@ -1,8 +1,9 @@
 import { CATEGORIE, INGREDIENTI, MESI, ingrediente } from './dati'
 import { doseRiferimento } from './famiglia'
 import { gruppiDa, mesiDa } from './gruppi'
+import { leggiMenu } from './menu'
 import { REPARTI } from './spesa'
-import type { Categoria, Dose, Personale, Ricetta } from './tipi'
+import type { Categoria, Dose, MenuSalvato, Personale, Ricetta } from './tipi'
 
 export const EMAIL = 'cambusecritiche.ricette@gmail.com'
 export const UNITA: [string, string][] = [['gr', 'g'], ['ml', 'ml'], ['unità', 'pezzi'], ['spicchio', 'spicchi'], ['bustina', 'bustine'], ['qb', 'q.b.']]
@@ -102,14 +103,16 @@ export function leggi(x: unknown): Personale | null {
   }
 }
 
-export const scriviFile = (ricette: Personale[]) => JSON.stringify({ app: 'menu-creattivi', versione: 1, ricette }, null, 1)
+export const scriviFile = (ricette: Personale[], menu: MenuSalvato[] = []) => JSON.stringify({ app: 'menu-creattivi', versione: 1, ricette, ...(menu.length && { menu }) }, null, 1)
 
-export function leggiFile(contenuto: string): { ricette: Personale[]; scartate: number } | null {
+export function leggiFile(contenuto: string): { ricette: Personale[]; scartate: number; menu: MenuSalvato[]; menuScartati: number } | null {
   try {
-    const f = JSON.parse(contenuto) as { app?: string; ricette?: unknown[] }
+    const f = JSON.parse(contenuto) as { app?: string; ricette?: unknown[]; menu?: unknown[] }
     if (f?.app !== 'menu-creattivi' || !Array.isArray(f.ricette)) return null
     const ricette = f.ricette.map(leggi).filter((r) => !!r)
-    return { ricette, scartate: f.ricette.length - ricette.length }
+    const tutti = Array.isArray(f.menu) ? f.menu : []
+    const menu = tutti.map(leggiMenu).filter((m) => !!m)
+    return { ricette, scartate: f.ricette.length - ricette.length, menu, menuScartati: tutti.length - menu.length }
   } catch { return null }
 }
 

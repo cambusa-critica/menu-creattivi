@@ -18,8 +18,9 @@ const perId = new Map(RICETTE.map((r) => [r.id, r]))
 let personali = new Map<string, Ricetta>()
 /** Le ricette scritte dall'utente: le imposta App a ogni disegno, prima delle pagine. */
 export const impostaPersonali = (lista: Ricetta[]) => { personali = new Map(lista.map((r) => [r.id, r])) }
+const perVecchioId = new Map(RICETTE.flatMap((r) => (r.vecchiId ?? []).map((id) => [id, r] as const)))
 export const tutteLeRicette = () => [...RICETTE, ...personali.values()]
-export const ricetta = (id: string) => perId.get(id) ?? personali.get(id)
+export const ricetta = (id: string) => perId.get(id) ?? personali.get(id) ?? perVecchioId.get(id)
 
 export const INGREDIENTI = ingredientiJson as Ingrediente[]
 const perNome = new Map(INGREDIENTI.map((i) => [i.nome.toLowerCase(), i]))
