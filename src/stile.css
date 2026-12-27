@@ -23,8 +23,9 @@ nav { display: flex; gap: 2px; margin-inline: -10px; } nav a { display: flex; al
 nav a:hover { background: #ffd34a; } nav a[aria-current] { background: var(--inchiostro); color: #fff; }
 main { padding-block: 36px 48px; display: grid; gap: 24px; } main > * { min-width: 0; }
 footer { padding-block: 20px 32px; color: var(--grigio); font-size: .9rem; }
-.titolo { display: grid; gap: 10px; } .titolo p { font-size: 1.1rem; } .settimana-riga h2 { font-size: clamp(1.2rem, 5.6vw, 1.45rem); } .settimana-riga .nota { flex-basis: 100%; max-width: none; } .titolo-riga { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; }
+.titolo { display: grid; gap: 10px; } .titolo p { font-size: 1.1rem; } .titolo-riga { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; }
 
+.testata-settimana { display: grid; gap: 10px; } .riga-titolo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; } .riga-titolo h2 { font-size: 1.45rem; overflow-wrap: anywhere; } .riga-titolo .azioni { gap: 10px; }
 .ritmo { background: #fff; border: 1.5px solid var(--bordo); border-radius: 12px; padding: 0 18px; }
 .ritmo summary { cursor: pointer; font-weight: 700; padding: 13px 0; } .ritmo[open] { padding-bottom: 16px; }
 .righe { margin-top: 10px; } .riga { display: grid; grid-template-columns: 110px repeat(2, minmax(0, 220px)); gap: 8px 16px; align-items: center; padding: 6px 0; border-top: 1px solid var(--riga); }
@@ -72,6 +73,7 @@ dialog { border: 0; border-radius: 16px; padding: 0; width: min(600px, calc(100v
 }
 
 /* telefono e tablet in verticale: le voci stanno in basso, a portata di pollice, e la testata resta bassa */
+@media (max-width: 560px) { .riga-titolo .azioni { width: 100%; } .riga-titolo .secondario { flex: 1 1 auto; padding: 10px 10px; } }
 @media (max-width: 860px) {
   html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .testata .largo { padding-block: 6px; } .marchio { font-size: 1.15rem; } .marchio img { width: 40px; height: 40px; }
@@ -95,7 +97,7 @@ dialog { border: 0; border-radius: 16px; padding: 0; width: min(600px, calc(100v
 a.principale { text-decoration: none; display: inline-block; }
 .tua-azioni { background: var(--viola-ch); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; width: 100%; } .metti { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; width: 100%; } .metti h3, .metti .nota { flex-basis: 100%; }
 
-.voto { background: #fff; border: 1.5px solid var(--bordo); border-radius: 12px; padding: 0 18px; max-width: 720px; } .voto summary { cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 12px 0; line-height: 1.35; } .voto[open] { padding-bottom: 16px; } .voto > p { margin-top: 12px; }
+.voto { background: #fff; border: 1.5px solid var(--bordo); border-radius: 12px; padding: 0 18px; } .voto summary { cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 12px 0; line-height: 1.35; } .voto[open] { padding-bottom: 16px; } .voto > p { margin-top: 12px; }
 .numero { font-size: 1.9rem; font-weight: 750; line-height: 1; white-space: nowrap; border-radius: 10px; padding: 10px 12px; } .numero small { color: inherit; } .alto { background: var(--verde-ch); color: var(--verde); } .medio { background: #fff0bd; } .basso { background: var(--rosso-ch); color: var(--rosso); }
 .voto li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-top: 1px solid var(--riga); } .voto li small { display: block; } .voto li em { font-style: normal; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; } .voto .manca em, .voto .manca b { color: var(--rosso); }
 

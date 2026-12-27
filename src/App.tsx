@@ -8,7 +8,7 @@ import { RITMO_INIZIALE, aggiungiContorno, aggiungiPasto, alternative, cambiaStr
 import type { Famiglia, MenuSalvato, Pasto, Personale, Ritmo } from './lib/tipi'
 import { Avvertenze } from './viste/Glutine'
 import { VistaFamiglia } from './viste/Famiglia'
-import { DaSostituire, SalvaMenu, VistaMenu } from './viste/MieiMenu'
+import { DaSostituire, VistaMenu } from './viste/MieiMenu'
 import { VistaRicette } from './viste/Ricette'
 import { Icona, type Disegno } from './viste/Icona'
 import { SchedaRicetta } from './viste/Scheda'
@@ -159,8 +159,7 @@ export default function App() {
           <VistaSettimana
             settimana={settimana} ritmo={ritmo} setRitmo={setRitmo} mese={mese} setMese={setMese} persone={n} vegetariana={famiglia.vegetariana} senzaGlutine={!!famiglia.senzaGlutine}
             prepara={() => { setSettimana(preparaSettimana(ritmo, regole, settimana)); setTolti([]); setOrigine(''); setRichiamato(false) }}
-            salvataggio={<SalvaMenu key={origine} settimana={settimana} menu={menu} attuale={attuale} mese={mese} salva={salvaMenu}
-              aggiorna={() => { scriviMenu(menu.map((m) => (m.id === origine ? { ...m, quando: oggi(), pasti: settimana } : m))); setRichiamato(false) }} />}
+            salvataggio={{ menu, attuale, salva: salvaMenu, aggiorna: () => { scriviMenu(menu.map((m) => (m.id === origine ? { ...m, quando: oggi(), pasti: settimana } : m))); setRichiamato(false) } }}
             avviso={richiamato && attuale && (nonAdatti(settimana, regole).length > 0 || richiama(attuale).mancanti.length > 0) && (
               <DaSostituire settimana={settimana} mancanti={richiama(attuale).mancanti} regole={regole} lascia={() => setRichiamato(false)}
                 sostituisci={() => { const nuova = sostituisciNonAdatti(settimana, regole); setSettimana(nuova); setRichiamato(nonAdatti(nuova, regole).length > 0) }} />

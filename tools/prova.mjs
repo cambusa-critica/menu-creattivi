@@ -60,7 +60,8 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await clic('Blocca')
   const tenuto = await js(`document.querySelector('.pasto ul').innerText`)
   if (nome === 'telefono') await cdp('Emulation.setDeviceMetricsOverride', { width: 360, height, deviceScaleFactor: 1, mobile: true }) // anche sui telefoni stretti
-  controlla(await js(`(() => { const b = [...document.querySelectorAll('button')].find(b => b.textContent === 'Ricrea il menù').getBoundingClientRect(), t = document.querySelector('.settimana-riga h2').getBoundingClientRect(); return b.left > t.right && b.top < t.bottom && b.bottom > t.top })()`), `${nome}: «Ricrea il menù» è a destra del titolo della settimana`)
+  const affiancati = (a, b) => js(`(() => { const [x, y] = ${JSON.stringify([a, b])}.map(t => [...document.querySelectorAll('button')].find(b => b.textContent === t).getBoundingClientRect()); return Math.abs(x.top - y.top) < 2 && y.left > x.right && y.left - x.right < 30 && y.right <= innerWidth })()`)
+  controlla(await affiancati('Ricrea il menù', 'Salva menù'), `${nome}: «Ricrea il menù» e «Salva menù» stanno affiancati`)
   await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: nome === 'telefono' })
   await clicEsatto('Ricrea il menù')
   controlla(await js(`document.querySelector('.pasto ul').innerText`) === tenuto, `${nome}: il pasto bloccato non cambia`)
@@ -188,12 +189,12 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await vai('settimana'); controlla(await js(`document.querySelector('[aria-label=Mese]').value`) === meseMenu, `${nome}: sfogliare i mesi non cambia il menù`)
   // menù salvati: si salva, si cambia, si richiama; poi uno d'inverno usato a luglio
   await vai('menu'); controlla(await js(`document.querySelector('main').innerText.includes('Non ne hai ancora salvata nessuna')`), `${nome}: I miei menù, da vuoto, dice come fare`)
-  await vai('settimana'); await clicEsatto('Salva questo menù'); await foto(`${nome}-16-salva-menu`, false); await clicEsatto('Salva')
-  controlla(await js(`document.querySelector('p.salvata')?.innerText.includes('Settimana di') && JSON.parse(localStorage.getItem('mc:menu')).length === 1`), `${nome}: il menù si salva`)
+  await vai('settimana'); await clicEsatto('Salva menù'); await foto(`${nome}-16-salva-menu`, false); await clicEsatto('Salva')
+  controlla(await js(`document.querySelector('.riga-titolo').innerText.includes('Settimana di') && document.querySelector('.riga-titolo').innerText.includes('Salvata in') && JSON.parse(localStorage.getItem('mc:menu')).length === 1`), `${nome}: il menù si salva`)
   await js(`document.querySelector('.pasto li button').click()`); await pausa(); await clic('Cambia a caso')
-  controlla(await js(`document.querySelector('main').innerText.includes('Hai cambiato')`), `${nome}: se cambi un piatto lo dice`); await foto(`${nome}-17-cambiato`, false)
+  controlla(await js(`document.querySelector('.riga-titolo').innerText.includes('Modificata')`) && await affiancati('Ricrea il menù', 'Salva modifiche'), `${nome}: se cambi un piatto lo dice`); await foto(`${nome}-17-cambiato`, false)
   await vai('menu'); await js('window.confirm = () => false'); await clicEsatto('Usa questo menù'); controlla(await js(`location.hash === '#menu' && localStorage.getItem('mc:settimana') !== ${JSON.stringify(prima)}`), `${nome}: prima di perdere un menù non salvato, chiede`)
-  await js('window.confirm = () => true'); await clicEsatto('Usa questo menù'); controlla(await js(`location.hash === '#settimana' && !!document.querySelector('p.salvata') && localStorage.getItem('mc:settimana') === ${JSON.stringify(prima)}`), `${nome}: il menù salvato torna com'era`)
+  await js('window.confirm = () => true'); await clicEsatto('Usa questo menù'); controlla(await js(`location.hash === '#settimana' && document.querySelector('.riga-titolo').innerText.includes('Salvata in') && localStorage.getItem('mc:settimana') === ${JSON.stringify(prima)}`), `${nome}: il menù salvato torna com'era`)
   const inverno = { id: 'menu-prova', nome: 'Settimana con i nonni', quando: '2026-01-10', pasti: [{ giorno: 0, momento: 'cena', tempo: 'calma', piatti: ['quinoa-con-zucca-arrosto-ceci-e-cavolo-nero'] }, { giorno: 1, momento: 'cena', tempo: 'veloce', piatti: ['pasta-al-pomodoro', 'mia-tolta'] }] }
   await js(`localStorage.setItem('mc:menu', JSON.stringify([...JSON.parse(localStorage.getItem('mc:menu')), ${JSON.stringify(inverno)}]))`); await cdp('Page.reload'); await pausa(900)
   await js('window.confirm = () => true')
@@ -205,7 +206,7 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await js(`[...document.querySelectorAll('.salvati > li')].find(l => l.innerText.includes('nonni')).querySelector('.principale').click()`); await pausa()
   controlla(await js(`document.querySelector('.da-sostituire')?.innerText.includes('cavolo nero: fuori stagione') && document.querySelector('.da-sostituire').innerText.includes('una ricetta tua')`), `${nome}: un menù d'inverno a luglio: dice che cosa non va e che cosa manca`); await foto(`${nome}-19-da-sostituire`, false)
   await clicEsatto('Sostituisci solo questo'); controlla(await js(`!document.querySelector('.da-sostituire') && !document.querySelector('.giorni').innerText.includes('cavolo nero') && document.querySelector('.giorni').innerText.includes('Pasta al pomodoro')`), `${nome}: si cambia solo quel piatto`)
-  await clicEsatto('Aggiorna quello salvato'); controlla(await js(`!!document.querySelector('p.salvata') && !localStorage.getItem('mc:menu').includes('cavolo-nero')`), `${nome}: il menù salvato si aggiorna`)
+  await clicEsatto('Salva modifiche'); controlla(await js(`document.querySelector('.riga-titolo').innerText.includes('Salvata in') && !localStorage.getItem('mc:menu').includes('cavolo-nero')`), `${nome}: il menù salvato si aggiorna`)
   await vai('menu'); await clicEsatto('Rinomina'); await cdp('Input.insertText', { text: 'Con i nonni' }); await pausa(); await clicEsatto('Salva'); controlla(await js(`[...document.querySelectorAll('.salvati h2')].some(h => h.innerText.includes('Con i nonni'))`), `${nome}: il menù si rinomina`)
   await clicEsatto('Usa questo menù'); await vai('menu'); await js(`[...document.querySelectorAll('.salvati > li')].find(l => l.innerText.includes('Con i nonni')).querySelector('.testo').click()`); await pausa(); controlla(await js(`document.querySelectorAll('.salvati > li').length`) === 1, `${nome}: il menù si cancella`)
 

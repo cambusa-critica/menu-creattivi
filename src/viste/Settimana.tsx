@@ -5,6 +5,7 @@ import type { Momento, Pasto, Ritmo, Tempo } from '../lib/tipi'
 import { disegno } from '../lib/disegno'
 import { Icona, Quadratino } from './Icona'
 import { AvvisoGlutine, NonPerCeliaci } from './Glutine'
+import { TestataSettimana, type Salvataggio } from './MieiMenu'
 import { VotoSettimana } from './Voto'
 import type { ReactNode } from 'react'
 
@@ -25,7 +26,7 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
   togli: (p: Pasto) => void; tolti: Pasto[]; rimetti: (p: Pasto) => void
   struttura: (p: Pasto, s: Struttura) => void; contorno: (p: Pasto) => void
   /** per mettere da parte il menù */
-  salvataggio: ReactNode
+  salvataggio: Salvataggio
   /** che cosa non va bene in un menù appena richiamato */
   avviso?: ReactNode; apri: (id: string, p: Pasto) => void
 }) {
@@ -36,6 +37,8 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
   const fatta = settimana.length > 0
   const mancanti = fatta ? pastiMancanti(settimana, ritmo) : []
   const nessuno = ritmo.every((g) => g.pranzo === 'no' && g.cena === 'no')
+  const impedito = !persone ? <>Prima indica <a href="#famiglia">chi mangia</a>.</> : nessuno ? 'Scegli almeno un pasto in «Quando cucini, e con quanto tempo».' : undefined
+  const ricrea = () => { prepara(); setRitmoAperto(false) }
   const prima = settimana.flatMap((p) => p.piatti.map((id) => ({ p, r: ricetta(id) }))).filter((x) => x.r?.prima)
 
   return (
@@ -69,17 +72,10 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
         </div>
       </details>
 
-      <div className={fatta ? 'titolo-riga settimana-riga' : 'azioni'}>
-        {fatta && <h2>La settimana</h2>}
-        <button className={fatta ? 'secondario' : 'principale'} disabled={nessuno || !persone} onClick={() => { prepara(); setRitmoAperto(false) }}>
-          <Icona nome={fatta ? 'ricrea' : 'settimana'} />{fatta ? 'Ricrea il menù' : 'Crea il menù della settimana'}
-        </button>
-        {!persone && <span>Prima indica <a href="#famiglia">chi mangia</a>.</span>}
-        {nessuno && <span>Scegli almeno un pasto.</span>}
-        {fatta && <p className="nota">Se lo ricrei, cambiano tutti i pasti tranne quelli bloccati{mancanti.length > 0 && ', e si riempiono quelli vuoti'}.</p>}
-      </div>
+      {fatta
+        ? <TestataSettimana key={salvataggio.attuale?.id} {...salvataggio} settimana={settimana} mese={mese} vuoti={mancanti.length > 0} impedito={impedito} ricrea={ricrea} />
+        : <div className="azioni"><button className="principale" disabled={!!impedito} onClick={ricrea}><Icona nome="settimana" />Crea il menù della settimana</button>{impedito && <span>{impedito}</span>}</div>}
 
-      {fatta && salvataggio}
       {senzaGlutine && <NonPerCeliaci />}
       {avviso || (senzaGlutine && <AvvisoGlutine settimana={settimana} />)}
       {settimana.length > 0 && <VotoSettimana settimana={settimana} vegetariana={vegetariana} mese={mese} />}
