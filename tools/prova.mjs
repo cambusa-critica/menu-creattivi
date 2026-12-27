@@ -89,8 +89,14 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   controlla(await js(`JSON.stringify(JSON.parse(localStorage.getItem('mc:settimana'))) === ${JSON.stringify(JSON.stringify(JSON.parse(intera).filter((p) => p.giorno !== 1)))} && document.querySelector('.vuoto').innerText.includes('niente in programma')`), `${nome}: martedì si toglie e gli altri giorni restano uguali`)
   await js(`document.querySelector('.vuoto').scrollIntoView({ block: 'center' })`); await pausa(); await foto(`${nome}-2f-giorno-tolto`, false)
   await clicEsatto('Rimetti'); controlla(await js(`localStorage.getItem('mc:settimana')`) === intera, `${nome}: «Rimetti» lo riporta com'era`)
-  await js(`document.querySelector('[aria-label="Togli cena di Martedì dal menù"]').click()`); await pausa(); await cdp('Page.reload'); await pausa(900); await clicEsatto('Aggiungi')
-  controlla(await js(`document.querySelectorAll('.pasto').length === 8 && !document.querySelector('.vuoto')`), `${nome}: anche dopo aver chiuso l'app si rimette, con piatti nuovi`)
+  await js(`document.querySelector('[aria-label="Togli cena di Martedì dal menù"]').click()`); await pausa(); await cdp('Page.reload'); await pausa(900); await clicEsatto('Rimetti'); controlla(await js(`localStorage.getItem('mc:settimana')`) === intera, `${nome}: «Rimetti» funziona anche dopo aver chiuso l'app`)
+  await js(`document.querySelector('[aria-label="Togli cena di Martedì dal menù"]').click()`); await pausa(); await js(`localStorage.removeItem('mc:tolti')`); await cdp('Page.reload'); await pausa(900); await clicEsatto('Aggiungi')
+  controlla(await js(`document.querySelectorAll('.pasto').length === 8 && !document.querySelector('.vuoto')`), `${nome}: se non si sa più com'era, si aggiunge con piatti nuovi`)
+  const piena = await js(`localStorage.getItem('mc:settimana')`); await js(`localStorage.setItem('mc:settimana', JSON.stringify(JSON.parse(localStorage.getItem('mc:settimana')).slice(0, 2)))`); await cdp('Page.reload'); await pausa(900)
+  const togliPrimo = async () => { await js(`[...document.querySelectorAll('.piede button')].find(b => b.textContent === 'Togli pasto').click()`); await pausa() }
+  await js('window.chiesto = 0; window.confirm = () => { window.chiesto++; return false }'); await togliPrimo(); const chiesto = await js('window.chiesto'); await togliPrimo()
+  controlla(chiesto === 0 && await js(`window.chiesto === 1 && document.querySelectorAll('.pasto').length === 1`), `${nome}: conferma solo per l'ultimo pasto rimasto`)
+  await js(`localStorage.setItem('mc:settimana', ${JSON.stringify(piena)}); localStorage.removeItem('mc:tolti')`); await cdp('Page.reload'); await pausa(900)
   controlla(await js(`!!document.querySelector('.voto .numero')`), `${nome}: c'è il voto della settimana`)
   await js(`document.querySelector('.voto').open = true`); await pausa(); await foto(`${nome}-2c-voto`, false)
 

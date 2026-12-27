@@ -55,9 +55,10 @@ export default function App() {
     setSettimana((s) => s.map((p) => (stesso(p, pasto) ? { ...p, piatti: p.piatti.map((x) => (x === id ? nuovo : x)) } : p)))
     setAperto(null)
   }
-  /** i pasti tolti da poco: «Rimetti» li riporta com'erano */
-  const [tolti, setTolti] = useState<Pasto[]>([])
+  /** i pasti tolti: «Rimetti» li riporta com'erano, finché non si ricrea il menù o se ne usa un altro */
+  const [tolti, setTolti] = useMemoria<Pasto[]>('tolti', [])
   const togliPasto = (via: Pasto) => {
+    if (settimana.length === 1 && !confirm('È l’ultimo pasto rimasto: se lo togli il menù resta vuoto e non si può annullare. Continuare?')) return
     setTolti((t) => [...t.filter((x) => !stesso(x, via)), via])
     setSettimana((s) => s.filter((p) => !stesso(p, via)))
   }
