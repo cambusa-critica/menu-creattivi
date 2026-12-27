@@ -1,4 +1,5 @@
 import { VELOCE, problemiGlutine, ricetta, tutteLeRicette, vegetariana } from './dati'
+import { ritmoDi } from './menu'
 import { fuoriStagione } from './voto'
 import type { Categoria, Famiglia, Momento, Pasto, Ricetta, Ritmo, Tempo } from './tipi'
 
@@ -133,6 +134,25 @@ export function preparaSettimana(ritmo: Ritmo, x: Regole, prima: Pasto[] = [], c
   return risultato
 }
 
+const posto = (p: Pick<Pasto, 'giorno' | 'momento'>) => p.giorno * 2 + (p.momento === 'cena' ? 1 : 0)
+/** I pasti previsti in «Quando cucini» che nella settimana non ci sono: tolti a mano, o aggiunti al ritmo dopo. */
+export const pastiMancanti = (settimana: Pasto[], ritmo: Ritmo): Pasto[] =>
+  ritmo.flatMap((g, giorno) => (['pranzo', 'cena'] as Momento[]).flatMap((momento): Pasto[] => {
+    const tempo = g[momento]
+    return tempo === 'no' || settimana.some((p) => p.giorno === giorno && p.momento === momento) ? [] : [{ giorno, momento, tempo, piatti: [] }]
+  }))
+
+/** Mette un pasto nella settimana senza toccare gli altri; se è senza piatti li sceglie l'app. */
+export function aggiungiPasto(settimana: Pasto[], pasto: Pasto, x: Regole, caso: () => number = Math.random): Pasto[] {
+  let nuovo: Pasto | undefined = pasto
+  if (!pasto.piatti.length) {
+    const ritmo = ritmoDi(settimana)
+    ritmo[pasto.giorno] = { ...ritmo[pasto.giorno], [pasto.momento]: pasto.tempo }
+    nuovo = preparaSettimana(ritmo, x, settimana.map((p) => ({ ...p, fisso: true })), caso).find((p) => posto(p) === posto(pasto))
+  }
+  return nuovo?.piatti.length ? [...settimana.filter((p) => posto(p) !== posto(pasto)), nuovo].sort((a, b) => posto(a) - posto(b)) : settimana
+}
+
 /** Aggiunge al pasto i tipi di piatto che mancano, scelti dall'app, e lo blocca. null = per uno di questi non c'è niente di adatto. */
 function completa(settimana: Pasto[], pasto: Pasto, tieni: Ricetta[], tipi: Categoria[], x: Regole, caso: () => number): Pasto | null {
   const n = settimana.findIndex((p) => p.giorno === pasto.giorno && p.momento === pasto.momento)
@@ -203,8 +223,8 @@ export function alternative(settimana: Pasto[], pasto: Pasto, id: string, x: Reg
 
 const ORDINE_PIATTI: Categoria[] = ['piatto_unico', 'primo', 'secondo', 'contorno', 'pane']
 const inOrdine = (ids: string[]) => {
-  const posto = (p: string) => ORDINE_PIATTI.indexOf(ricetta(p)!.categoria)
-  return [...ids].sort((a, b) => posto(a) - posto(b))
+  const ordine = (p: string) => ORDINE_PIATTI.indexOf(ricetta(p)!.categoria)
+  return [...ids].sort((a, b) => ordine(a) - ordine(b))
 }
 /** Mette a mano un piatto in un pasto, al posto di quelli che sostituisce, e blocca il pasto. */
 export function mettiPiatto(pasto: Pasto, id: string): Pasto {

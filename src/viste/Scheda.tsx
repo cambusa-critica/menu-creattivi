@@ -9,9 +9,9 @@ import { Icona, Quadratino } from './Icona'
 import { scarica } from '../lib/scarica'
 import type { Famiglia, Pasto, Personale, Ricetta } from '../lib/tipi'
 
-export function SchedaRicetta({ inMenu, id, salvata, famiglia, altre, usate, pasti, personale, cambia, togli, metti, modifica, cancella, escludi, chiudi }: {
+export function SchedaRicetta({ inMenu, id, salvata, famiglia, altre, usate, pasti, personale, cambia, ultimo, togli, metti, modifica, cancella, escludi, chiudi }: {
   /** in quanti menù salvati si trova */
-  inMenu: number; id: string; salvata?: boolean; famiglia: Famiglia; altre: Ricetta[]; usate: string[]; pasti: Pasto[]; personale?: Personale; cambia: (id: string) => void; togli?: () => void; metti: (p: Pasto) => void
+  inMenu: number; id: string; salvata?: boolean; famiglia: Famiglia; altre: Ricetta[]; usate: string[]; pasti: Pasto[]; personale?: Personale; cambia: (id: string) => void; togli?: () => void; /** è l'unico piatto del pasto */ ultimo?: boolean; metti: (p: Pasto) => void
   modifica: () => void; cancella: () => void; escludi: () => void; chiudi: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -109,7 +109,7 @@ export function SchedaRicetta({ inMenu, id, salvata, famiglia, altre, usate, pas
           <><h3>Oppure</h3>
             <div className="azioni">
               {altre.length > 0 && <button className="principale" onClick={() => cambia(aCaso[Math.floor(Math.random() * aCaso.length)].id)}>Cambia a caso</button>}
-              {togli && <button className="secondario" onClick={togli}>Togli dal pasto</button>}
+              {togli && <button className="secondario" onClick={togli}>{ultimo ? 'Togli il pasto' : 'Togli dal pasto'}</button>}
             </div>
             {altre.length > 0 && <ul className="altre">{altre.map((a) => <li key={a.id}><button onClick={() => cambia(a.id)}><span>{a.nome}{a.mia && <mark className="tua">tua</mark>}</span><small>{tempoRicetta(a)}</small></button></li>)}</ul>}</>
         )}

@@ -4,7 +4,7 @@ import { FAMIGLIA_INIZIALE, quanti } from './lib/famiglia'
 import { leggiMenu, richiama, ritmoDi, uguali } from './lib/menu'
 import { scriviMemoria, useMemoria } from './lib/memoria'
 import { BOZZA_VUOTA, daBozza, inBozza, inRicetta, leggi, type Bozza } from './lib/personali'
-import { RITMO_INIZIALE, aggiungiContorno, alternative, cambiaStruttura, mettiPiatto, nonAdatti, preparaSettimana, sostituisciNonAdatti, togliPiatto } from './lib/settimana'
+import { RITMO_INIZIALE, aggiungiContorno, aggiungiPasto, alternative, cambiaStruttura, mettiPiatto, nonAdatti, preparaSettimana, sostituisciNonAdatti, togliPiatto } from './lib/settimana'
 import type { Famiglia, MenuSalvato, Pasto, Personale, Ritmo } from './lib/tipi'
 import { Avvertenze } from './viste/Glutine'
 import { VistaFamiglia } from './viste/Famiglia'
@@ -55,6 +55,18 @@ export default function App() {
     setSettimana((s) => s.map((p) => (stesso(p, pasto) ? { ...p, piatti: p.piatti.map((x) => (x === id ? nuovo : x)) } : p)))
     setAperto(null)
   }
+  /** i pasti tolti da poco: «Rimetti» li riporta com'erano */
+  const [tolti, setTolti] = useState<Pasto[]>([])
+  const togliPasto = (via: Pasto) => {
+    setTolti((t) => [...t.filter((x) => !stesso(x, via)), via])
+    setSettimana((s) => s.filter((p) => !stesso(p, via)))
+  }
+  const rimetti = (p: Pasto) => {
+    const nuova = aggiungiPasto(settimana, tolti.find((t) => stesso(t, p)) ?? p, regole)
+    if (nuova === settimana) return alert('Non c’è un piatto adatto a stagione e scelte della famiglia.')
+    setSettimana(nuova)
+    setTolti((t) => t.filter((x) => !stesso(x, p)))
+  }
   const aggiorna = (nuovo: Pasto | null) => {
     if (!nuovo) return alert('Non c’è un piatto adatto a stagione e scelte della famiglia: il pasto resta com’era.')
     setSettimana((s) => s.map((p) => (stesso(p, nuovo) ? nuovo : p)))
@@ -81,7 +93,7 @@ export default function App() {
     if (!salvata && !confirm(`Il menù di adesso non è salvato: se usi «${m.nome}» lo perdi. Continuare?`)) return
     const { pasti } = richiama(m)
     // se è già quello in uso si tengono lucchetti e spunte della spesa
-    if (origine !== m.id || !uguali(pasti, settimana)) { setSettimana(pasti); setRitmo(ritmoDi(pasti)); setPresi([]); setOrigine(m.id) }
+    if (origine !== m.id || !uguali(pasti, settimana)) { setSettimana(pasti); setRitmo(ritmoDi(pasti)); setPresi([]); setTolti([]); setOrigine(m.id) }
     setRichiamato(true)
     location.hash = 'settimana'
   }
@@ -115,6 +127,7 @@ export default function App() {
   const cancella = (id: string) => {
     setPersonali(personali.filter((p) => p.id !== id))
     setSettimana((s) => s.map((p) => ({ ...p, piatti: p.piatti.filter((x) => x !== id) })).filter((p) => p.piatti.length))
+    setTolti((s) => s.map((p) => ({ ...p, piatti: p.piatti.filter((x) => x !== id) })))
     if (bozza.id === id) setBozza(BOZZA_VUOTA)
     setAperto(null)
   }
@@ -145,7 +158,7 @@ export default function App() {
         {pagina === 'settimana' && (
           <VistaSettimana
             settimana={settimana} ritmo={ritmo} setRitmo={setRitmo} mese={mese} setMese={setMese} persone={n} vegetariana={famiglia.vegetariana} senzaGlutine={!!famiglia.senzaGlutine}
-            prepara={() => { setSettimana(preparaSettimana(ritmo, regole, settimana)); setOrigine(''); setRichiamato(false) }}
+            prepara={() => { setSettimana(preparaSettimana(ritmo, regole, settimana)); setTolti([]); setOrigine(''); setRichiamato(false) }}
             salvataggio={<SalvaMenu key={origine} settimana={settimana} menu={menu} attuale={attuale} mese={mese} salva={salvaMenu}
               aggiorna={() => { scriviMenu(menu.map((m) => (m.id === origine ? { ...m, quando: oggi(), pasti: settimana } : m))); setRichiamato(false) }} />}
             avviso={richiamato && attuale && (nonAdatti(settimana, regole).length > 0 || richiama(attuale).mancanti.length > 0) && (
@@ -153,6 +166,7 @@ export default function App() {
                 sostituisci={() => { const nuova = sostituisciNonAdatti(settimana, regole); setSettimana(nuova); setRichiamato(nonAdatti(nuova, regole).length > 0) }} />
             )}
             fissa={(p) => setSettimana((s) => s.map((x) => (stesso(x, p) ? { ...x, fisso: !x.fisso } : x)))}
+            togli={togliPasto} tolti={tolti} rimetti={rimetti}
             struttura={(p, s) => aggiorna(cambiaStruttura(settimana, p, s, regole))}
             contorno={(p) => aggiorna(aggiungiContorno(settimana, p, regole))}
             apri={(id, pasto) => setAperto({ id, pasto })}
@@ -183,7 +197,8 @@ export default function App() {
         <SchedaRicetta key={aperto.id} id={aperto.id} inMenu={menu.filter((m) => m.pasti.some((p) => p.piatti.includes(aperto.id))).length} salvata={aperto.salvata} famiglia={famiglia} chiudi={() => setAperto(null)}
           altre={aperto.pasto ? alternative(settimana, aperto.pasto, aperto.id, regole) : []}
           cambia={(nuovo) => sostituisci(aperto.pasto!, aperto.id, nuovo)}
-          togli={aperto.pasto && aperto.pasto.piatti.length > 1 ? () => { aggiorna(togliPiatto(aperto.pasto!, aperto.id)); setAperto(null) } : undefined}
+          ultimo={aperto.pasto?.piatti.length === 1}
+          togli={aperto.pasto && (() => { const p = aperto.pasto!; if (p.piatti.length > 1) aggiorna(togliPiatto(p, aperto.id)); else togliPasto(p); setAperto(null) })}
           usate={settimana.flatMap((p) => p.piatti)}
           pasti={aperto.pasto ? [] : settimana} personale={personali.find((p) => p.id === aperto.id)}
           metti={(p) => { setSettimana((s) => s.map((x) => (stesso(x, p) ? mettiPiatto(x, aperto.id) : x))); setAperto(null); location.hash = 'settimana' }}

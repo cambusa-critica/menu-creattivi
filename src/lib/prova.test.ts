@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { RICETTE, VELOCE, ingrediente, ingredientiPer, ricetta, vegetariana } from './dati'
 import { disegno } from './disegno'
 import { FAMIGLIA_INIZIALE, doseFamiglia, scriviDose } from './famiglia'
-import { RITMO_INIZIALE, STRUTTURE, aggiungiContorno, alternative, cambiaStruttura, possibili, preparaSettimana, strutturaDi, togliPiatto, type Struttura } from './settimana'
+import { RITMO_INIZIALE, STRUTTURE, aggiungiContorno, aggiungiPasto, alternative, cambiaStruttura, pastiMancanti, possibili, preparaSettimana, strutturaDi, togliPiatto, type Struttura } from './settimana'
 import { listaSpesa } from './spesa'
 import type { Famiglia, Ritmo } from './tipi'
 
@@ -95,6 +95,24 @@ describe('settimana', () => {
     expect(con.piatti.filter((id) => ricetta(id)!.categoria === 'contorno')).toHaveLength(1)
     const solo = { ...sett[0], piatti: [contorno] }
     expect(togliPiatto(solo, contorno)).toBe(solo)
+  })
+  it('un pasto tolto risulta mancante; rimesso torna al suo posto e gli altri non cambiano', () => {
+    const x = { famiglia: FAMIGLIA_INIZIALE, mese: 12, esclusi: [] as string[] }
+    for (let s = 1; s <= 20; s++) {
+      const sett = preparaSettimana(RITMO_INIZIALE, x, [], casuale(s * 19))
+      expect(pastiMancanti(sett, RITMO_INIZIALE)).toEqual([])
+      sett.forEach((tolto, i) => {
+        const senza = sett.toSpliced(i, 1)
+        const { giorno, momento, tempo } = tolto
+        expect(pastiMancanti(senza, RITMO_INIZIALE)).toEqual([{ giorno, momento, tempo, piatti: [] }])
+        expect(aggiungiPasto(senza, tolto, x)).toEqual(sett)
+        // se com'era non si sa più, i piatti li sceglie l'app
+        const nuova = aggiungiPasto(senza, { giorno, momento, tempo, piatti: [] }, x, casuale(s))
+        expect(nuova.toSpliced(i, 1)).toEqual(senza)
+        expect(strutturaDi(nuova[i])).not.toBeNull()
+        for (const id of nuova[i].piatti) if (!id.startsWith('pane-')) expect(senza.flatMap((p) => p.piatti)).not.toContain(id)
+      })
+    }
   })
   it('se non c’è niente di adatto lo dice, invece di lasciare un pasto a metà', () => {
     const x = { famiglia: FAMIGLIA_INIZIALE, mese: 12, esclusi: RICETTE.filter((r) => r.categoria === 'primo').map((r) => r.id) }
