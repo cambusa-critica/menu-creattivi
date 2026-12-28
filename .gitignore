@@ -12,3 +12,4 @@ keystore.properties
 *.tsbuildinfo
 dist-app/
 store/video/riprese/
+__pycache__/
