@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Si vede dietro le barre di sistema quando la pagina non arriva fin lì (WebView vecchie): giallo in alto come la testata,
+     bianco in basso come le voci. Senza, con il tema scuro le scritte scure della barra di stato sarebbero illeggibili. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><color android:color="#FFFFFF" /></item>
+    <item android:gravity="top|fill_horizontal" android:height="120dp"><color android:color="#F5B800" /></item>
+</layer-list>

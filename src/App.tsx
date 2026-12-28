@@ -171,7 +171,7 @@ export default function App() {
       <main className="largo">
         {vecchia && !vecchia.letto && (
           <div className="avviso da-sostituire" role="status">
-            <p><strong>Abbiamo ritrovato i menù che avevi salvato</strong> con la versione precedente dell’app: {vecchia.menu === 1 ? 'è' : 'sono'} in «I miei menù», con «(vecchia app)» nel nome. Colazioni, merende e frutta qui non ci sono più.{vecchia.persi > 0 && ` ${vecchia.persi === 1 ? 'Un piatto non c’è' : `${vecchia.persi} piatti non ci sono`} più: controlla i menù.`}</p>
+            <p><strong>Abbiamo ritrovato {vecchia.menu === 1 ? 'il menù' : 'i menù'} che avevi salvato</strong> con la versione precedente dell’app: {vecchia.menu === 1 ? 'è' : 'sono'} in «I miei menù», con «(vecchia app)» nel nome. Colazioni, merende e frutta qui non ci sono più.{vecchia.persi > 0 && ` ${vecchia.persi === 1 ? 'Un piatto non c’è' : `${vecchia.persi} piatti non ci sono`} più: controlla i menù.`}</p>
             <div className="azioni">
               <a className="principale" href="#menu" onClick={() => setVecchia({ ...vecchia, letto: true })}>Vai a «I miei menù»</a>
               <button className="secondario" onClick={() => setVecchia({ ...vecchia, letto: true })}>Va bene</button>
