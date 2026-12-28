@@ -48,7 +48,7 @@ solito si aggiorna da solo dal Play Store.
 
 ## Da fare / in sospeso
 
-- Provare in cucina le ricette con `daRivedere` in `data/ricette.json` (55). Prima di pubblicare conviene decidere almeno sulle dosi segnalate come dubbie:
-  semi di finocchio nel Pollo alla genovese, lievito nella Pizza ai carciofi, zucca negli Gnocchi di zucca.
+- Provare in cucina le ricette con `daRivedere` in `data/ricette.json` (53). Dosi ancora da confermare: aglio in Fave e erbette, Riso
+  basmati con lenticchie gialle.
 - Il sito ha ancora `noindex` (non compare su Google): toglierlo è una decisione del proprietario.
 - Uso del sito senza rete (l'app Android funziona già senza).

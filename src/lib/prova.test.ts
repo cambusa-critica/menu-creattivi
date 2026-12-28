@@ -174,6 +174,14 @@ describe('dosi e spesa', () => {
   it('somma età diverse', () => {
     expect(doseFamiglia(100, 'gr', 'pasta', FAMIGLIA_INIZIALE)).toBeCloseTo(355)
     expect(doseFamiglia(1, 'unità', 'uova', FAMIGLIA_INIZIALE)).toBeCloseTo(2.95)
+  })
+  it('aromi e lievito crescono meno delle persone; zucca e hummus con le dosi di casa', () => {
+    const adulti = (n: number): Famiglia => ({ persone: { adulto: n }, vegetariana: false })
+    const dosi = (id: string, n: number) => Object.fromEntries(ricetta(id)!.ingredienti.map((i) => [i.nome, scriviDose(doseFamiglia(i.dose, i.unita, i.nome, adulti(n), i.cresceMeno), i.unita)]))
+    expect([1, 2, 4, 8].map((n) => dosi('pizza-ai-carciofi', n)['lievito di birra'])).toEqual(['6 g', '9 g', '15 g', '20 g'])
+    expect([1, 2, 4, 8].map((n) => dosi('pollo-alla-genovese', n)['semi di finocchio'])).toEqual(['6 g', '9 g', '15 g', '20 g'])
+    expect(dosi('gnocchi-di-zucca', 4).zucca).toBe('1,5 kg')
+    expect(dosi('hummus-con-verdure-crude', 2)).toMatchObject({ 'ceci in scatola': '230 g', 'crema di sesamo (tahina)': '15 g', limone: '1', 'olio EVO': '50 ml' })
     expect(scriviDose(1010, 'gr')).toBe('1,05 kg')
     expect(scriviDose(0.8, 'spicchio')).toBe('1 spicchio')
     expect(scriviDose(995, 'gr')).toBe('1 kg')

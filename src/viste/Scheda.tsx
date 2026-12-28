@@ -62,10 +62,10 @@ export function SchedaRicetta({ inMenu, id, salvata, famiglia, altre, usate, pas
         {r.nota && <p className="avviso">{r.nota}</p>}
         {r.prima && <p className="avviso">{r.prima}</p>}
         <h3>Per {r.resa ?? `${n} ${n === 1 ? 'persona' : 'persone'}`}</h3>
-        <ul className="ingredienti">{voci.filter((i) => !i.fuoriLista).map((i) => <li key={`${i.nome}${i.unita}`}>{nomeVoce(i)}<b>{scriviDose(r.resa ? i.dose : doseFamiglia(i.dose, i.unita, i.nome, famiglia), i.unita)}</b></li>)}</ul>
+        <ul className="ingredienti">{voci.filter((i) => !i.fuoriLista).map((i) => <li key={`${i.nome}${i.unita}`}>{nomeVoce(i)}<b>{scriviDose(r.resa ? i.dose : doseFamiglia(i.dose, i.unita, i.nome, famiglia, i.cresceMeno), i.unita)}</b></li>)}</ul>
         {voci.some((i) => i.fuoriLista) && (
           <><h3>Aggiunte alla spesa</h3>
-            <ul className="ingredienti">{voci.filter((i) => i.fuoriLista).map((i) => <li key={i.nome}><span>{i.nome}</span><b>{scriviDose(r.resa ? i.dose : doseFamiglia(i.dose, i.unita, i.nome, famiglia), i.unita)}</b></li>)}</ul></>
+            <ul className="ingredienti">{voci.filter((i) => i.fuoriLista).map((i) => <li key={i.nome}><span>{i.nome}</span><b>{scriviDose(r.resa ? i.dose : doseFamiglia(i.dose, i.unita, i.nome, famiglia, i.cresceMeno), i.unita)}</b></li>)}</ul></>
         )}
         {r.mia && !r.mesi.length && <p className="avviso"><strong>Mai di stagione tutta insieme:</strong> {conStagione(r.ingredienti).join(', ')}. L’app non la propone da sola.</p>}
         {r.testo && <><h3>Come si fa</h3><p>{r.testo}</p></>}

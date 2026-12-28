@@ -18,7 +18,7 @@ Le ricette vivono in `data/` e si modificano lì. Una parte è stata copiata una
 [Cambusa Critica](https://github.com/cambusa-critica/cambusa-critica) con `tools/importa.py`: i due progetti sono indipendenti.
 
 Nei dati delle ricette: `gruppi` unisce i piatti quasi uguali (uno a settimana), `nonPer` le età per cui un piatto è
-sconsigliato, `facoltativo` un ingrediente che si può togliere, `daRivedere` una ricetta non ancora provata (il sito lo dice, l'app Android no).
+sconsigliato, `facoltativo` un ingrediente che si può togliere, `cresceMeno` uno (lievito, aromi) che con tante persone aumenta meno, `daRivedere` una ricetta non ancora provata (il sito lo dice, l'app Android no).
 Le dosi sono per una bambina di 10 anni, tranne dove c'è `resa` (salse, impasti e dolci: dosi totali); i coefficienti per età vengono dai LARN 2024 (SINU), con il calcolo in
 `src/lib/larn.test.ts`. I minuti sono preparazione e cottura; ammolli e lievitazioni sono indicati a parte (`prima`).
 

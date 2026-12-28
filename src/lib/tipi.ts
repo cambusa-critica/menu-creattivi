@@ -9,6 +9,8 @@ export interface Dose {
   unita: string
   /** si può togliere senza rovinare il piatto: per una famiglia vegetariana, se è carne o pesce, si toglie */
   facoltativo?: boolean
+  /** aromi e lieviti: con tante persone ne serve meno che in proporzione */
+  cresceMeno?: boolean
   /** ingrediente scritto dall'utente e assente dall'elenco: si sa solo questo (carnePesce null = non lo sa) */
   fuoriLista?: { reparto: string; carnePesce: boolean | null }
 }

@@ -9587,7 +9587,8 @@
    {
     "nome": "semi di finocchio",
     "dose": 5.0,
-    "unita": "gr"
+    "unita": "gr",
+    "cresceMeno": true
    },
    {
     "nome": "olive nere snocciolate",
@@ -9631,7 +9632,7 @@
    }
   ],
   "testo": "Rosolare la cipolla nell'olio, unire aglio e semi di finocchio. Aggiungere il pollo tagliato a pezzi e farlo rosolare. Aggiungere gli aromi, la buccia di limone grattugiata e le olive. Cuocere coperto a fuoco basso per 35-40 minuti. Prima di servire salare, pepare e aggiungere il succo di limone.",
-  "daRivedere": "5 g di semi di finocchio a testa sembrano troppi. Tempo stimato."
+  "daRivedere": "Tempo stimato."
  },
  {
   "nome": "Polpette di melanzane",
@@ -9793,7 +9794,8 @@
    {
     "nome": "lievito di birra",
     "dose": 5.0,
-    "unita": "gr"
+    "unita": "gr",
+    "cresceMeno": true
    },
    {
     "nome": "ricotta salata",
@@ -9832,7 +9834,7 @@
    }
   ],
   "testo": "Disporre a fontana la farina e il sale in una ciotola capiente. Stemperare il lievito in poca acqua tiepida e lasciare riposare 10 minuti. Unire alla farina il lievito e l’acqua e mescolare. Su un ripiano infarinato lavorare l’impasto, tirandolo e ripiegandolo più volte, finché non è più appiccicoso. Metterlo in una ciotola coperta con un canovaccio e lasciarlo lievitare due ore e mezza. Stenderlo nella teglia con le mani, senza mattarello, e lasciarlo riposare al tiepido ancora mezz’ora. Scaldare il forno a 220°C. Fare delle fossette con la punta delle dita e distribuire i carciofi a fettine sottili, le acciughe e la ricotta spezzettata. Salare, pepare e irrorare con poco olio. Infornare per 25-30 minuti e condire con l’olio rimasto.",
-  "daRivedere": "Tempo stimato, senza la lievitazione (il testo originale indicava 90 minuti). 5 g di lievito a testa sembrano troppi.",
+  "daRivedere": "Tempo stimato, senza la lievitazione (il testo originale indicava 90 minuti).",
   "prima": "Impasto: 3 ore di lievitazione",
   "soloConGlutine": true
  },
@@ -11489,7 +11491,7 @@
   "ingredienti": [
    {
     "nome": "zucca",
-    "dose": 250,
+    "dose": 288,
     "unita": "gr"
    },
    {
@@ -11528,8 +11530,7 @@
     "unita": "qb"
    }
   ],
-  "testo": "Sbucciare la zucca, meglio se di tipo Delica, tagliarla a pezzoni, condirla con l'olio e cuocerla in forno statico a 180°C, coperta, per circa 2 ore: più è asciutta, meno farina serve. Schiacciarla e lasciarla intiepidire, poi unire la farina, il sale e il pepe; l'impasto resta morbido. Con due cucchiaini farne cadere delle palline direttamente nell'acqua bollente salata e scolarle quando vengono a galla. Se invece si vogliono stendere e tagliare gli gnocchi, serve almeno il doppio della farina. Condire con il burro sciolto con la salvia e il parmigiano. La zucca si può cuocere il giorno prima.",
-  "daRivedere": "Procedimento già usato in casa: il peso della zucca è da confermare."
+  "testo": "Sbucciare la zucca, meglio se di tipo Delica, tagliarla a pezzoni, condirla con l'olio e cuocerla in forno statico a 180°C, coperta, per circa 2 ore: più è asciutta, meno farina serve. Schiacciarla e lasciarla intiepidire, poi unire la farina, il sale e il pepe; l'impasto resta morbido. Con due cucchiaini farne cadere delle palline direttamente nell'acqua bollente salata e scolarle quando vengono a galla. Se invece si vogliono stendere e tagliare gli gnocchi, serve almeno il doppio della farina. Condire con il burro sciolto con la salvia e il parmigiano. La zucca si può cuocere il giorno prima."
  },
  {
   "nome": "Gnocchi alla romana",
@@ -12549,17 +12550,17 @@
   "ingredienti": [
    {
     "nome": "ceci in scatola",
-    "dose": 100,
+    "dose": 88.4,
     "unita": "gr"
    },
    {
     "nome": "crema di sesamo (tahina)",
-    "dose": 10,
+    "dose": 5.75,
     "unita": "gr"
    },
    {
     "nome": "limone",
-    "dose": 0.3,
+    "dose": 0.25,
     "unita": "unità"
    },
    {
@@ -12574,7 +12575,7 @@
    },
    {
     "nome": "olio EVO",
-    "dose": 5,
+    "dose": 25,
     "unita": "ml"
    },
    {
@@ -12583,8 +12584,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Scolare i ceci. Frullarli con la crema di sesamo, il succo di limone, l'olio, il sale e un po' d'acqua fino alla consistenza che si preferisce; se i ceci sono già salati il sale non serve. Dosare limone, olio e acqua assaggiando. Servire con le carote e il sedano a bastoncini, e con altre verdure crude di stagione.",
-  "daRivedere": "Dosi a persona da confermare."
+  "testo": "Scolare i ceci. Frullarli con la crema di sesamo, il succo di limone, l'olio, il sale e un po' d'acqua fino alla consistenza che si preferisce; se i ceci sono già salati il sale non serve. Per una scatola di ceci (230 g sgocciolati) servono mezzo limone, un cucchiaio di crema di sesamo e 50 ml d'olio; poi si aggiusta assaggiando. Servire con le carote e il sedano a bastoncini, e con altre verdure crude di stagione."
  },
  {
   "nome": "Cavolfiore arrosto alla paprika",

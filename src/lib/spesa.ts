@@ -23,7 +23,7 @@ export function listaSpesa(settimana: Pasto[], f: Famiglia): Voce[] {
       if (info?.nonComprare) continue
       const k = `${i.nome.toLowerCase()}|${i.unita}`
       const v = somme.get(k) ?? { nome: info?.nome ?? i.nome, unita: i.unita, dose: 0, reparto: REPARTI[info?.reparto ?? 'Altro'] ?? 'Altro', per: new Set() }
-      v.dose += doseFamiglia(i.dose, i.unita, i.nome, f)
+      v.dose += doseFamiglia(i.dose, i.unita, i.nome, f, i.cresceMeno)
       v.per.add(r!.nome)
       somme.set(k, v)
     }

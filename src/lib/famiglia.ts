@@ -24,9 +24,11 @@ export const quanti = (f: Famiglia) => FASCE.reduce((n, x) => n + (f.persone[x.i
 const A_PEZZI = new Set(['unità', 'bustina', 'spicchio'])
 const nonCresce = (unita: string, nome: string) => A_PEZZI.has(unita) || nome.toLowerCase() === 'olio evo'
 
-export function doseFamiglia(dose: number, unita: string, nome: string, f: Famiglia): number {
+export function doseFamiglia(dose: number, unita: string, nome: string, f: Famiglia, cresceMeno = false): number {
   const intera = nonCresce(unita, nome)
-  return FASCE.reduce((t, x) => t + (f.persone[x.id] ?? 0) * dose * (intera ? Math.min(1, x.coeff) : x.coeff), 0)
+  const porzioni = FASCE.reduce((t, x) => t + (f.persone[x.id] ?? 0) * (intera ? Math.min(1, x.coeff) : x.coeff), 0)
+  // con la radice, per 4 volte le persone ne serve il doppio
+  return dose * (cresceMeno && porzioni > 1 ? Math.sqrt(porzioni) : porzioni)
 }
 
 /** Il contrario: da una dose scritta per `adulti` persone a quella di riferimento. */
