@@ -1,4 +1,4 @@
-import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core'
+import { Capacitor, SystemBars, SystemBarsStyle, type PluginListenerHandle } from '@capacitor/core'
 
 /** true nella versione compilata per l'app Android (`vite build --mode app`), false nel sito. */
 export const APP = import.meta.env.MODE === 'app'
@@ -33,13 +33,26 @@ export async function avviaApp() {
   if (!dentro) return
   SystemBars.setStyle({ style: SystemBarsStyle.Light }).catch(() => {})
   const { App } = await import('@capacitor/app')
-  void App.addListener('backButton', ({ canGoBack }) => {
+  const indietro = ({ canGoBack }: { canGoBack: boolean }) => {
     // una ricetta aperta si chiude prima di cambiare pagina
     const aperta = document.querySelector<HTMLDialogElement>('dialog[open]')
     if (aperta) aperta.close()
     else if (canGoBack) history.back()
     else void App.exitApp()
-  })
+  }
+  // Capacitor toglie tutti gli ascoltatori quando la pagina comincia a caricarsi, e su un telefono lento lo fa dopo che l'app è già
+  // partita: ci si registra di nuovo dopo qualche secondo e al primo tocco. Uno alla volta, per non rispondere due volte.
+  let ultimo: PluginListenerHandle | undefined
+  let coda = Promise.resolve()
+  const ascolta = () => {
+    coda = coda.then(async () => {
+      await ultimo?.remove()
+      ultimo = await App.addListener('backButton', indietro)
+    }).catch(() => {})
+  }
+  ascolta()
+  setTimeout(ascolta, 4000)
+  addEventListener('pointerdown', ascolta, { once: true, capture: true })
 }
 
 /**

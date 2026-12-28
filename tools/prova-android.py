@@ -4,6 +4,7 @@ Mette nella memoria dell'app un file di menù come lo lasciava la vecchia app 1.
 uso: python3 tools/prova-android.py app-debug.apk cartella-schermate
 """
 import re
+import struct
 import subprocess
 import sys
 import time
@@ -57,6 +58,15 @@ def foto(nome):
     (USCITA / f"{nome}.png").write_bytes(adb("exec-out", "screencap", "-p"))
 
 
+def barre_chiare(quando):
+    """Le scritte delle barre di sistema sono scure: lo sfondo in alto e in basso deve essere chiaro."""
+    d = adb("exec-out", "screencap")
+    w, h = struct.unpack("<II", d[:8])
+    inizio = len(d) - w * h * 4
+    punti = [d[inizio + (y * w + 5) * 4:][:3] for y in (20, h - 5)]
+    controlla(all(sum(p) > 380 for p in punti), f"barre di sistema chiare {quando} {[tuple(p) for p in punti]}")
+
+
 def controlla(ok, cosa):
     print("ok  " if ok else "NO  ", cosa, flush=True)
     if not ok:
@@ -106,6 +116,7 @@ if "vecchio" in sys.argv:
     sys.exit(bool(errori))
 controlla(bool(aspetta("Abbiamo ritrovato", 60)), "i menù della vecchia app si ritrovano")
 foto("1-ritrovati")
+barre_chiare("al primo avvio")
 tocca("Vai a «I miei menù»")
 controlla(bool(aspetta("Menù di casa (vecchia app)")), "il vecchio menù è in «I miei menù» con il suo nome")
 foto("2-miei-menu")
@@ -140,6 +151,7 @@ for _ in range(3):
     adb("shell", "input", "swipe", "500", "1600", "500", "400", "300")
 time.sleep(1)
 foto("6-fondo")
+barre_chiare("alla riapertura")
 tocca("Salva tutti in un file")
 condivisione("un file")
 # tema scuro del telefono: le scritte della barra di stato devono restare leggibili (si guarda nella schermata)
@@ -148,6 +160,7 @@ adb("shell", "am", "force-stop", APP)
 avvia()
 controlla(bool(aspetta("Cosa si mangia", 40)), "si apre anche con il tema scuro")
 foto("7-tema-scuro")
+barre_chiare("con il tema scuro")
 adb("shell", "cmd", "uimode", "night", "no")
 registro = adb("logcat", "-d").decode("utf8", "ignore")
 (USCITA / "registro.txt").write_text(registro)
