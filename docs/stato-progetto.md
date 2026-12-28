@@ -29,6 +29,9 @@ Store: non si installa sopra la vecchia app, che va prima disinstallata.
 
 **Prima di un rilascio**: Actions → «Prova Android su emulatore» (`tools/prova-android.py`): avvio, recupero dei vecchi menù, condivisione, tasto «indietro».
 
+I telefoni con il componente «Android System WebView» fermo a prima della versione 95 (2021) vedono `public/aggiorna.html`, che dice cosa aggiornare: di
+solito si aggiorna da solo dal Play Store.
+
 ## Google Play: piano
 
 - **Identificativo** `menu.creattivi`. Il versionCode si ricava dal `package.json` (2.0.0 → 20000): a ogni rilascio la versione deve aumentare.

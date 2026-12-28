@@ -6,7 +6,9 @@ const config: CapacitorConfig = {
   appId: 'menu.creattivi',
   appName: 'Menù CreAttivi',
   webDir: 'dist-app',
-  android: { backgroundColor: '#fcf3e3' },
+  // sotto questa versione l'app non parte: al posto della pagina bianca si dice cosa aggiornare. Insieme a build.target in vite.config.ts
+  android: { backgroundColor: '#fcf3e3', minWebViewVersion: 95 },
+  server: { errorPath: 'aggiorna.html' },
 }
 
 export default config

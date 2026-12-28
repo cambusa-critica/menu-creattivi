@@ -7,5 +7,5 @@ const { version } = JSON.parse(readFileSync(new URL('./package.json', import.met
 // `--mode app`: la versione per l'app Android, in una cartella a parte per non pubblicarla per sbaglio come sito
 export default defineConfig(({ mode }) => ({
   base: './', plugins: [react()], define: { __VERSIONE__: JSON.stringify(version) },
-  build: { chunkSizeWarningLimit: 800, outDir: mode === 'app' ? 'dist-app' : 'dist' },
+  build: { chunkSizeWarningLimit: 800, ...(mode === 'app' ? { outDir: 'dist-app', target: 'chrome95' } : { outDir: 'dist' }) },
 }))

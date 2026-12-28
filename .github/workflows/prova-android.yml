@@ -15,7 +15,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [30, 36]
+        # 36 = recente; 33 = componente web di qualche anno fa; 30 = troppo vecchio, deve comparire «Serve un aggiornamento»
+        api: [30, 33, 36]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -41,7 +42,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          script: python3 tools/prova-android.py android/app/build/outputs/apk/debug/app-debug.apk schermate-android
+          script: python3 tools/prova-android.py android/app/build/outputs/apk/debug/app-debug.apk schermate-android ${{ matrix.api == 30 && 'vecchio' || '' }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
