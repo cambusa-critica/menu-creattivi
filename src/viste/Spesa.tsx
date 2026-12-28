@@ -4,6 +4,7 @@ import { Icona, type Disegno } from './Icona'
 import { AvvisoGlutine, NonPerCeliaci } from './Glutine'
 import { diStagione } from '../lib/stagione'
 import { aMese } from './Stagione'
+import { APP, condividiTesto } from '../lib/nativa'
 import type { Famiglia, Pasto } from '../lib/tipi'
 
 const REPARTO: Record<string, Disegno> = {
@@ -24,14 +25,15 @@ export function VistaSpesa({ mese, settimana, famiglia, presi, setPresi }: {
     setPresi(attuali.includes(k) ? attuali.filter((p) => p !== k) : [...attuali, k])
   }
   const copia = async () => {
+    if (APP && await condividiTesto(testoSpesa(mancano, !!famiglia.senzaGlutine), 'La spesa')) return
     try { await navigator.clipboard.writeText(testoSpesa(mancano, !!famiglia.senzaGlutine)); setEsito('Copiata: puoi incollarla in un messaggio.') }
-    catch { setEsito('Il browser non permette di copiare.') }
+    catch { setEsito('Non è stato possibile copiare.') }
   }
   return (
     <>
       <div className="titolo"><h1>La spesa</h1><p>{mancano.length ? `Mancano ${mancano.length} cose su ${voci.length}.` : 'Hai preso tutto.'}</p></div>
       <div className="azioni">
-        <button className="principale" disabled={!mancano.length} onClick={copia}><Icona nome="copia" />Copia quello che manca</button>
+        <button className="principale" disabled={!mancano.length} onClick={copia}><Icona nome={APP ? 'condividi' : 'copia'} />{APP ? 'Condividi' : 'Copia'} quello che manca</button>
         <span role="status">{esito}</span>
       </div>
       {famiglia.senzaGlutine && <><NonPerCeliaci /><AvvisoGlutine settimana={settimana} collega /></>}

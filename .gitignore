@@ -10,3 +10,5 @@ keystore.properties
 *.aab
 .DS_Store
 *.tsbuildinfo
+dist-app/
+store/video/riprese/

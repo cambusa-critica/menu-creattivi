@@ -1,4 +1,11 @@
 import react from '@vitejs/plugin-react'
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 
-export default defineConfig({ base: './', plugins: [react()], build: { chunkSizeWarningLimit: 800 } })
+const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
+
+// `--mode app`: la versione per l'app Android, in una cartella a parte per non pubblicarla per sbaglio come sito
+export default defineConfig(({ mode }) => ({
+  base: './', plugins: [react()], define: { __VERSIONE__: JSON.stringify(version) },
+  build: { chunkSizeWarningLimit: 800, outDir: mode === 'app' ? 'dist-app' : 'dist' },
+}))

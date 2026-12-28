@@ -1,0 +1,77 @@
+import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core'
+
+/** true nella versione compilata per l'app Android (`vite build --mode app`), false nel sito. */
+export const APP = import.meta.env.MODE === 'app'
+/** true se si è davvero dentro l'app (la versione per l'app si può aprire anche in Chrome, per prove e schermate). */
+const dentro = Capacitor.isNativePlatform()
+
+/** Chi chiude il pannello di condivisione senza scegliere non ha fatto un errore. */
+const annullata = (e: unknown) => /cancel/i.test((e as Error)?.message ?? '')
+
+/** Apre il pannello di condivisione di Android; false se non si può. */
+export async function condividiTesto(testo: string, titolo: string): Promise<boolean> {
+  try {
+    const { Share } = await import('@capacitor/share')
+    await Share.share({ text: testo, title: titolo, dialogTitle: titolo })
+    return true
+  } catch (e) { return annullata(e) }
+}
+
+/** Scrive un file nella memoria temporanea dell'app e lo passa a chi sceglie l'utente (Drive, mail, file…); false se non si può. */
+export async function condividiFile(nome: string, contenuto: string): Promise<boolean> {
+  try {
+    const [{ Filesystem, Directory, Encoding }, { Share }] = await Promise.all([import('@capacitor/filesystem'), import('@capacitor/share')])
+    const { uri } = await Filesystem.writeFile({ path: nome, data: contenuto, directory: Directory.Cache, encoding: Encoding.UTF8 })
+    // senza titolo né testo: alcune app li manderebbero come messaggio al posto del file
+    await Share.share({ files: [uri], dialogTitle: nome })
+    return true
+  } catch (e) { return annullata(e) }
+}
+
+/** Avvio dentro l'app: scritte scure nelle barre di sistema (testata gialla, sfondo chiaro) e tasto «indietro». */
+export async function avviaApp() {
+  if (!dentro) return
+  SystemBars.setStyle({ style: SystemBarsStyle.Light }).catch(() => {})
+  const { App } = await import('@capacitor/app')
+  void App.addListener('backButton', ({ canGoBack }) => {
+    // una ricetta aperta si chiude prima di cambiare pagina
+    const aperta = document.querySelector<HTMLDialogElement>('dialog[open]')
+    if (aperta) aperta.close()
+    else if (canGoBack) history.back()
+    else void App.exitApp()
+  })
+}
+
+/**
+ * Il file delle impostazioni della vecchia app (Qt, versione 1.3), dove dopo l'aggiornamento restano i menù salvati.
+ * null se non c'è. Non modifica nulla.
+ */
+export async function impostazioniVecchiaApp(): Promise<string | null> {
+  if (!dentro) return null
+  const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem')
+  const leggi = async (path: string) => {
+    try {
+      const { data } = await Filesystem.readFile({ path, directory: Directory.Data, encoding: Encoding.UTF8 })
+      return typeof data === 'string' ? data : null
+    } catch { return null }
+  }
+  const noto = await leggi('.config/Unknown Organization/libMenuCreAttivi.so.conf')
+  if (noto) return noto
+  // altrimenti: un file .conf o .ini con dei menù ([cat_N]) nelle prime cartelle
+  const cerca = async (cartella: string, livello: number): Promise<string | null> => {
+    let files
+    try { ({ files } = await Filesystem.readdir({ path: cartella, directory: Directory.Data })) } catch { return null }
+    for (const f of files) {
+      const path = cartella ? `${cartella}/${f.name}` : f.name
+      if (f.type === 'directory') {
+        const trovato = livello < 3 && await cerca(path, livello + 1)
+        if (trovato) return trovato
+      } else if (/\.(conf|ini)$/i.test(f.name)) {
+        const testo = await leggi(path)
+        if (testo && /^\[cat_\d\]/m.test(testo)) return testo
+      }
+    }
+    return null
+  }
+  return cerca('', 0)
+}

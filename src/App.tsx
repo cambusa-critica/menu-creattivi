@@ -3,7 +3,9 @@ import { MESI, impostaPersonali } from './lib/dati'
 import { FAMIGLIA_INIZIALE, quanti } from './lib/famiglia'
 import { leggiMenu, richiama, ritmoDi, uguali } from './lib/menu'
 import { scriviMemoria, useMemoria } from './lib/memoria'
-import { BOZZA_VUOTA, daBozza, inBozza, inRicetta, leggi, type Bozza } from './lib/personali'
+import { APP, impostazioniVecchiaApp } from './lib/nativa'
+import { BOZZA_VUOTA, daBozza, inBozza, inRicetta, leggi, SITO, type Bozza } from './lib/personali'
+import { menuVecchiaApp } from './lib/vecchiaApp'
 import { RITMO_INIZIALE, aggiungiContorno, aggiungiPasto, alternative, cambiaStruttura, mettiPiatto, nonAdatti, preparaSettimana, sostituisciNonAdatti, togliPiatto } from './lib/settimana'
 import type { Famiglia, MenuSalvato, Pasto, Personale, Ritmo } from './lib/tipi'
 import { Avvertenze } from './viste/Glutine'
@@ -49,6 +51,17 @@ export default function App() {
     return () => removeEventListener('hashchange', cambia)
   }, [])
 
+  /** Nell'app Android, una volta sola: i menù salvati con la vecchia app, che era un'altra con lo stesso nome. */
+  const [vecchia, setVecchia] = useMemoria<{ menu: number; persi: number; letto: boolean } | null>('vecchia-app', null)
+  useEffect(() => {
+    if (!APP || vecchia) return
+    void impostazioniVecchiaApp().then((testo) => {
+      const { menu: trovati, persi } = testo ? menuVecchiaApp(testo) : { menu: [], persi: 0 }
+      if (trovati.length) setMenu((m) => [...(Array.isArray(m) ? m : []).filter((x) => !trovati.some((t) => t.id === x?.id)), ...trovati])
+      setVecchia({ menu: trovati.length, persi, letto: !trovati.length })
+    }).catch(() => { /* si riprova alla prossima apertura */ })
+  }, []) // solo all'avvio
+
   const regole = { famiglia, mese, esclusi }
   const stesso = (a: Pasto, b: Pasto) => a.giorno === b.giorno && a.momento === b.momento
   const sostituisci = (pasto: Pasto, id: string, nuovo: string) => {
@@ -81,7 +94,7 @@ export default function App() {
   const scriviMenu = (tutti: MenuSalvato[]) => {
     const ok = scriviMemoria('menu', tutti)
     if (ok) setMenu(tutti)
-    else alert('Menù non salvato: la memoria del browser è piena o bloccata.')
+    else alert('Menù non salvato: la memoria del dispositivo è piena o bloccata.')
     return ok
   }
   const oggi = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
@@ -156,6 +169,15 @@ export default function App() {
         </div>
       </header>
       <main className="largo">
+        {vecchia && !vecchia.letto && (
+          <div className="avviso da-sostituire" role="status">
+            <p><strong>Abbiamo ritrovato i menù che avevi salvato</strong> con la versione precedente dell’app: {vecchia.menu === 1 ? 'è' : 'sono'} in «I miei menù», con «(vecchia app)» nel nome. Colazioni, merende e frutta qui non ci sono più.{vecchia.persi > 0 && ` ${vecchia.persi === 1 ? 'Un piatto non c’è' : `${vecchia.persi} piatti non ci sono`} più: controlla i menù.`}</p>
+            <div className="azioni">
+              <a className="principale" href="#menu" onClick={() => setVecchia({ ...vecchia, letto: true })}>Vai a «I miei menù»</a>
+              <button className="secondario" onClick={() => setVecchia({ ...vecchia, letto: true })}>Va bene</button>
+            </div>
+          </div>
+        )}
         {pagina === 'settimana' && (
           <VistaSettimana
             settimana={settimana} ritmo={ritmo} setRitmo={setRitmo} mese={mese} setMese={setMese} persone={n} vegetariana={famiglia.vegetariana} senzaGlutine={!!famiglia.senzaGlutine}
@@ -191,7 +213,8 @@ export default function App() {
         <Avvertenze />
         Tutto resta su questo dispositivo: niente registrazione, niente pubblicità.{' '}
         <a href="mailto:cambusecritiche.ricette@gmail.com?subject=Men%C3%B9%20CreAttivi">Scrivici cosa ne pensi</a>{' '}
-        o guarda il <a href="https://github.com/cambusa-critica/menu-creattivi">codice</a>.
+        o guarda il <a href="https://github.com/cambusa-critica/menu-creattivi">codice</a>.{' '}
+        <a href={`${SITO}privacy.html`}>Informativa sulla privacy</a>. Versione {__VERSIONE__}.
       </footer>
       {aperto && (
         <SchedaRicetta key={aperto.id} id={aperto.id} inMenu={menu.filter((m) => m.pasti.some((p) => p.piatti.includes(aperto.id))).length} salvata={aperto.salvata} famiglia={famiglia} chiudi={() => setAperto(null)}

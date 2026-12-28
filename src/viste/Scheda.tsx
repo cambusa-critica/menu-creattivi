@@ -6,6 +6,7 @@ import { EMAIL, daCondividere, linkTelegram, linkWhatsApp, mailProposta } from '
 import { disegno } from '../lib/disegno'
 import { NonPerCeliaci } from './Glutine'
 import { Icona, Quadratino } from './Icona'
+import { APP, condividiTesto } from '../lib/nativa'
 import { scarica } from '../lib/scarica'
 import type { Famiglia, Pasto, Personale, Ricetta } from '../lib/tipi'
 
@@ -21,11 +22,12 @@ export function SchedaRicetta({ inMenu, id, salvata, famiglia, altre, usate, pas
   const [scelte, setScelte] = useState(false)
   /** Sul telefono si apre il menù del sistema; sul computer, o se non c'è, si sceglie qui. */
   const condividi = async (p: Personale) => {
+    if (APP) { const { title, text } = daCondividere(p); if (!(await condividiTesto(text, title))) setScelte(true); return }
     if (!navigator.share || !matchMedia('(pointer: coarse)').matches) return setScelte(!scelte)
     try { await navigator.share(daCondividere(p)) } catch (e) { if ((e as Error).name !== 'AbortError') setScelte(true) }
   }
   const copia = async (p: Personale) => {
-    try { await navigator.clipboard.writeText(daCondividere(p).text); setCopiata('Copiato.') } catch { setCopiata('Il browser non permette di copiare.') }
+    try { await navigator.clipboard.writeText(daCondividere(p).text); setCopiata('Copiato.') } catch { setCopiata('Non è stato possibile copiare.') }
   }
   const r = ricetta(id)
   if (!r) return null
@@ -51,7 +53,7 @@ export function SchedaRicetta({ inMenu, id, salvata, famiglia, altre, usate, pas
         </div>
         {salvata && <p className="salvata" role="status"><strong>Ricetta salvata.</strong> La trovi nella pagina Ricette insieme alle altre, alla voce «{CATEGORIE[r.categoria]}», segnata in viola.</p>}
         {salvata === false && personale && (
-          <div className="avviso" role="alert"><p><strong>Ricetta non salvata:</strong> la memoria del browser è piena o bloccata. Se chiudi l’app si perde. Mettila in un file, che poi potrai ricaricare dalla pagina Ricette.</p>
+          <div className="avviso" role="alert"><p><strong>Ricetta non salvata:</strong> la memoria del dispositivo è piena o bloccata. Se chiudi l’app si perde. Mettila in un file, che poi potrai ricaricare dalla pagina Ricette.</p>
             <button className="secondario" onClick={() => scarica([personale], id.replace(/^mia-/, 'ricetta-'))}>Salva in un file</button></div>
         )}
         {r.mia && <p className="tua">Ricetta tua, non controllata dal team</p>}
@@ -71,7 +73,7 @@ export function SchedaRicetta({ inMenu, id, salvata, famiglia, altre, usate, pas
         {ignoti.length > 0 && <p className="avviso"><strong>Allergeni non controllati:</strong> {ignoti.join(', ')}. L’app non conosce questi ingredienti: leggi l’etichetta.</p>}
         {r.notaStagione && <p className="nota">{r.notaStagione}</p>}
         <p className="nota">{all.length ? `Allergeni negli ingredienti: ${all.join(', ').replaceAll('_', ' ')}.` : ignoti.length ? 'Nessun allergene segnalato negli altri ingredienti.' : 'Nessun allergene segnalato negli ingredienti.'} Controlla sempre le etichette.</p>
-        {r.daRivedere && <p className="avviso"><strong>Ricetta da rivedere.</strong> {r.daRivedere}</p>}
+        {!APP && r.daRivedere && <p className="avviso"><strong>Ricetta da rivedere.</strong> {r.daRivedere}</p>}
         {pasti.length > 0 && !r.resa && r.categoria !== 'pane' && (
           <div className="metti">
             <h3>Mettila nella settimana</h3>

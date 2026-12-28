@@ -1,0 +1,74 @@
+name: Rilascio Android (AAB per Google Play)
+
+# Si avvia a mano (Actions → "Rilascio Android" → Run workflow) o con un tag v2.0.0, v2.0.1…
+# Produce il pacchetto AAB firmato con la CHIAVE DI CARICAMENTO (non con la chiave di firma
+# dell'app, che è custodita da Google Play). Il pacchetto si scarica dalla sezione "Artifacts"
+# e si carica a mano nella Play Console.
+#
+# Secrets richiesti (oggi sono dell'organizzazione: la chiave di caricamento è la stessa di Cambusa Critica):
+#   CC_UPLOAD_KEYSTORE_B64       archivio della chiave di caricamento (PKCS12) in base64
+#   CC_UPLOAD_KEYSTORE_PASSWORD  sua password (archivio e chiave hanno la stessa password)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm test
+      - name: Build web per Android e sincronizzazione Capacitor
+        run: npm run build:android
+      - name: Chiave di caricamento
+        env:
+          KEYSTORE_B64: ${{ secrets.CC_UPLOAD_KEYSTORE_B64 }}
+          STORE_PW: ${{ secrets.CC_UPLOAD_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::error::Manca il secret CC_UPLOAD_KEYSTORE_B64 (vedi docs/stato-progetto.md)"; exit 1
+          fi
+          # Il copia-incolla aggiunge spesso spazi, a capo (anche \r di Windows) o altri caratteri: si tengono
+          # solo quelli del base64. Se così l'archivio risultasse rovinato, il controllo con la password lo rileva.
+          if ! printf '%s' "$KEYSTORE_B64" | tr -cd 'A-Za-z0-9+/=' | base64 -d > "$RUNNER_TEMP/upload.keystore"; then
+            echo "::error::CC_UPLOAD_KEYSTORE_B64 non è un testo base64 valido (lunghezza ${#KEYSTORE_B64} caratteri, inizio '${KEYSTORE_B64:0:4}')"
+            # Diagnosi senza rivelare la chiave: solo i caratteri estranei all'alfabeto base64.
+            echo "Caratteri estranei:"; printf '%s' "$KEYSTORE_B64" | tr -d 'A-Za-z0-9+/=' | od -c | head -5
+            echo "Lunghezza senza spazi: $(printf '%s' "$KEYSTORE_B64" | tr -d ' \t\r\n' | wc -c)"
+            exit 1
+          fi
+          if ! keytool -list -keystore "$RUNNER_TEMP/upload.keystore" -storepass:env STORE_PW -alias upload > /dev/null; then
+            echo "::error::Archivio non leggibile: password (CC_UPLOAD_KEYSTORE_PASSWORD) sbagliata o alias diverso da 'upload'"; exit 1
+          fi
+          echo "MC_KEYSTORE_FILE=$RUNNER_TEMP/upload.keystore" >> "$GITHUB_ENV"
+      - name: AAB firmato
+        working-directory: android
+        env:
+          MC_KEYSTORE_PASSWORD: ${{ secrets.CC_UPLOAD_KEYSTORE_PASSWORD }}
+          MC_KEY_PASSWORD: ${{ secrets.CC_UPLOAD_KEYSTORE_PASSWORD }}
+          MC_KEY_ALIAS: upload
+        run: ./gradlew bundleRelease --no-daemon
+      - name: Controllo firma (impronta della chiave di caricamento)
+        run: |
+          keytool -printcert -jarfile android/app/build/outputs/bundle/release/app-release.aab | grep -E "Owner|SHA256"
+          rm -f "$RUNNER_TEMP/upload.keystore"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: menu-creattivi-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 90

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Menù CreAttivi</string>
+    <string name="title_activity_main">Menù CreAttivi</string>
+    <string name="package_name">menu.creattivi</string>
+    <string name="custom_url_scheme">menu.creattivi</string>
+</resources>

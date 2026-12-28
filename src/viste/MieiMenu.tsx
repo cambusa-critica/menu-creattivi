@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from 'react'
 import { GIORNI, MESI, ricetta } from '../lib/dati'
 import { nomeProposto, richiama, uguali } from '../lib/menu'
 import { leggiFile } from '../lib/personali'
+import { APP } from '../lib/nativa'
 import { scarica } from '../lib/scarica'
 import { nonAdatti, type Regole } from '../lib/settimana'
 import type { MenuSalvato, Pasto, Personale } from '../lib/tipi'
@@ -117,11 +118,11 @@ export function VistaMenu({ menu, attuale, settimana, regole, personali, usa, ri
       )}
       <section className="ricettario mie">
         <h2>Conserva o sposta i tuoi menù</h2>
-        <p>{menu.length ? 'I menù sono salvati solo su questo dispositivo. Per averli anche su un altro, o per non perderli se cancelli i dati del browser, salvali in un file e caricalo dove ti serve. Nel file ci sono anche le ricette tue che usano.' : 'Se hai salvato i tuoi menù in un file da un altro dispositivo, puoi caricarlo qui.'}</p>
+        <p>{menu.length ? `I menù sono salvati solo su questo dispositivo. Per averli anche su un altro, o per non perderli se ${APP ? 'cambi telefono o disinstalli l’app' : 'cancelli i dati del browser'}, salvali in un file e caricalo dove ti serve. Nel file ci sono anche le ricette tue che usano.` : 'Se hai salvato i tuoi menù in un file da un altro dispositivo, puoi caricarlo qui.'}</p>
         <div className="azioni">
           {menu.length > 0 && <button className="secondario" onClick={() => scarica(personali.filter((p) => usate.has(p.id)), 'menu-salvati-menu-creattivi', menu)}>Salva tutti in un file</button>}
           <button className="secondario" onClick={() => file.current?.click()}>Carica da un file</button>
-          <input ref={file} type="file" accept=".json,application/json" hidden onChange={(e) => { void leggi(e.target.files?.[0]); e.target.value = '' }} />
+          <input ref={file} type="file" accept=".json,application/json,application/octet-stream,text/plain" hidden onChange={(e) => { void leggi(e.target.files?.[0]); e.target.value = '' }} />
           <span role="status">{esito}</span>
         </div>
       </section>

@@ -5,6 +5,7 @@ import type { Categoria, Personale, Ricetta } from '../lib/tipi'
 import { disegno } from '../lib/disegno'
 import { NonPerCeliaci } from './Glutine'
 import { Icona, Quadratino } from './Icona'
+import { APP } from '../lib/nativa'
 import { scarica } from '../lib/scarica'
 
 const senzaAccenti = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -58,7 +59,7 @@ export function VistaRicette({ mese, nomeMese, vegetariana, senzaGlutine, esclus
         const qui = lista.filter((r) => r.categoria === c).sort((a, b) => a.nome.localeCompare(b.nome, 'it'))
         return qui.length > 0 && (
           <section className="ricettario" key={c}><h2>{CATEGORIE[c]}</h2>
-            <ul>{qui.map((r) => <li key={r.id} className={r.mia ? 'mia' : undefined}><button onClick={() => apri(r.id)}><Quadratino nome={disegno(r)} /><span className="nome">{r.nome}{r.mia && <mark className="tua">tua</mark>}{r.daRivedere && <mark>da rivedere</mark>}</span><small>{perche(r)}{tempoRicetta(r)}</small></button></li>)}</ul>
+            <ul>{qui.map((r) => <li key={r.id} className={r.mia ? 'mia' : undefined}><button onClick={() => apri(r.id)}><Quadratino nome={disegno(r)} /><span className="nome">{r.nome}{r.mia && <mark className="tua">tua</mark>}{!APP && r.daRivedere && <mark>da rivedere</mark>}</span><small>{perche(r)}{tempoRicetta(r)}</small></button></li>)}</ul>
           </section>
         )
       })}
@@ -69,11 +70,11 @@ export function VistaRicette({ mese, nomeMese, vegetariana, senzaGlutine, esclus
       )}
       <section className="ricettario mie">
         <h2>Conserva o sposta le tue ricette</h2>
-        <p>{mie > 0 ? 'Le tue ricette sono già salvate, ma solo su questo dispositivo. Per averle anche su un altro, o per non perderle se cancelli i dati del browser, salvale in un file e caricalo dove ti serve.' : 'Se hai salvato le tue ricette in un file da un altro dispositivo, puoi caricarlo qui.'}</p>
+        <p>{mie > 0 ? `Le tue ricette sono già salvate, ma solo su questo dispositivo. Per averle anche su un altro, o per non perderle se ${APP ? 'cambi telefono o disinstalli l’app' : 'cancelli i dati del browser'}, salvale in un file e caricalo dove ti serve.` : 'Se hai salvato le tue ricette in un file da un altro dispositivo, puoi caricarlo qui.'}</p>
         <div className="azioni">
           {mie > 0 && <button className="secondario" onClick={() => scarica(personali, 'ricette-menu-creattivi')}>Salva tutte in un file</button>}
           <button className="secondario" onClick={() => file.current?.click()}>Carica da un file</button>
-          <input ref={file} type="file" accept=".json,application/json" hidden onChange={(e) => { void leggi(e.target.files?.[0]); e.target.value = '' }} />
+          <input ref={file} type="file" accept=".json,application/json,application/octet-stream,text/plain" hidden onChange={(e) => { void leggi(e.target.files?.[0]); e.target.value = '' }} />
           <span role="status">{esito}</span>
         </div>
       </section>
