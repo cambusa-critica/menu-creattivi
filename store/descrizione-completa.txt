@@ -1,0 +1,40 @@
+Cosa si mangia questa settimana? Menù CreAttivi lo decide con te in pochi secondi, e scrive anche la lista della spesa.
+
+È un'app GRATUITA per chi cucina a casa: propone pranzi e cene sani, vari e di stagione, con le dosi giuste per chi si siede a tavola.
+
+UN MENÙ SU MISURA
+Dici quando cucini e quanto tempo hai: piatti pronti in 30 minuti per le sere di corsa, lasagne, arrosti e pizza fatta in casa per i giorni con calma. L'app prepara la settimana. Se un piatto non ti convince lo cambi, se un pasto ti piace lo blocchi, se un giorno sei fuori lo togli.
+
+DOSI PER OGNI ETÀ
+Due adulti e una bambina, o una casa con nonni e ragazzi: indichi quante persone mangiano e di che età, e ricette e spesa si adattano. I fabbisogni vengono dalle tabelle ufficiali (LARN, SINU). C'è anche la cucina vegetariana.
+
+LA SPESA È GIÀ SCRITTA
+Tutto quello che serve per la settimana, diviso per reparto, da spuntare mentre compri. Con un tocco mandi quello che manca a chi passa al supermercato.
+
+IL VOTO DELLA SETTIMANA
+Un voto da 0 a 100 dice se il menù è equilibrato, secondo le frequenze delle Linee guida per una sana alimentazione del CREA: abbastanza verdura, legumi e pesce, non troppa carne rossa, salumi e formaggi.
+
+OLTRE 200 RICETTE
+Dai classici di casa a piatti più fantasiosi: dahl di lenticchie, shakshuka, canederli, risotto alla barbabietola, tacos da comporre a tavola. Con ingredienti, preparazione, tempi e che cosa pensare prima, come ammolli e lievitazioni.
+
+LE TUE RICETTE E I TUOI MENÙ
+• Scrivi le ricette di famiglia e usale nel menù insieme alle altre
+• Metti da parte le settimane riuscite e richiamale quando vuoi: se qualche piatto è fuori stagione, l'app sostituisce solo quello
+• Salva tutto in un file per portarlo su un altro dispositivo
+
+FRUTTA E VERDURA DI STAGIONE
+Il calendario mese per mese, con le ricette da fare con quello che trovi.
+
+SEMPLICE E RISPETTOSA
+Senza pubblicità e senza registrazione. Funziona anche senza connessione. Non raccoglie dati: menù e ricette restano sul telefono.
+
+ALLERGIE E CELIACHIA
+L'app segnala gli allergeni degli ingredienti e ha un filtro per il glutine, ma ricette e menù NON sono pensati per celiaci né per chi ha allergie: controlla sempre le etichette e, nel dubbio, chiedi al medico. L'app non dà consigli medici.
+
+Hai già la vecchia versione? I menù che avevi salvato vengono recuperati al primo avvio.
+
+Menù CreAttivi è un progetto open source di volontari, senza fini commerciali, dal gruppo che ha creato Cambusa Critica. Il codice è su GitHub: github.com/cambusa-critica/menu-creattivi
+
+Si usa anche dal computer: cambusa-critica.github.io/menu-creattivi
+
+Suggerimenti o ricette da proporre? Scrivici a cambusecritiche.ricette@gmail.com

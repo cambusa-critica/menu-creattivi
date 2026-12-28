@@ -2,6 +2,7 @@
 
 - icona adattiva di Android: sfondo giallo pieno + solo il disegno (Android applica la sua forma);
 - icona di Google Play: quadrato giallo pieno + disegno (Play arrotonda gli angoli da sé);
+- immagine in primo piano di Google Play, da store/feature-graphic.html;
 - schermate di avvio: il logo con il disco, al centro dello sfondo giallo della testata.
 Serve Google Chrome (o CHROME=/percorso/del/browser). uso (dalla cartella del repo): python3 tools/icone.py
 """
@@ -59,6 +60,11 @@ def main():
     for f in sorted(res.glob("drawable*/splash.png")):
         misure = Image.open(f).size
         al_centro(piccolo(disco, round(min(misure) * .36)), misure, GIALLO).convert("RGB").save(f, optimize=True)
+    # immagine in primo piano di Google Play
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([os.environ.get("CHROME", "google-chrome"), "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars",
+                        "--allow-file-access-from-files", f"--user-data-dir={tmp}", "--window-size=1024,500", "--virtual-time-budget=2000",
+                        f"--screenshot={ROOT}/store/feature-graphic.png", (ROOT / "store/feature-graphic.html").as_uri()], check=True, stderr=subprocess.DEVNULL)
     print("icone rigenerate da public/logo.svg")
 
 

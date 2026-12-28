@@ -18,7 +18,7 @@ Le ricette vivono in `data/` e si modificano lì. Una parte è stata copiata una
 [Cambusa Critica](https://github.com/cambusa-critica/cambusa-critica) con `tools/importa.py`: i due progetti sono indipendenti.
 
 Nei dati delle ricette: `gruppi` unisce i piatti quasi uguali (uno a settimana), `nonPer` le età per cui un piatto è
-sconsigliato, `facoltativo` un ingrediente che si può togliere, `daRivedere` una ricetta non ancora provata.
+sconsigliato, `facoltativo` un ingrediente che si può togliere, `daRivedere` una ricetta non ancora provata (il sito lo dice, l'app Android no).
 Le dosi sono per una bambina di 10 anni, tranne dove c'è `resa` (salse, impasti e dolci: dosi totali); i coefficienti per età vengono dai LARN 2024 (SINU), con il calcolo in
 `src/lib/larn.test.ts`. I minuti sono preparazione e cottura; ammolli e lievitazioni sono indicati a parte (`prima`).
 
@@ -49,7 +49,7 @@ Il voto della settimana (`src/lib/voto.ts`) usa frequenze e pesi di Cambusa Crit
 
 Chi prova l'app ha già dati salvati (`mc:…` nel browser) e file esportati: ogni versione deve continuare a leggerli.
 
-Da fare: provare in cucina le ricette con `daRivedere` (55), uso senza rete.
+App Android, Google Play e cose da fare: [`docs/stato-progetto.md`](docs/stato-progetto.md). Materiale per lo Store in `store/`.
 
 ## Licenze
 
