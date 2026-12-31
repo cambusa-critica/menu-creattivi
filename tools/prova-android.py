@@ -171,10 +171,11 @@ tocca("Salva tutti in un file")
 condivisione("un file")
 # totali di giornata e settimana
 tocca("Settimana")
-for _ in range(4):
-    if aspetta("Valori nutrizionali del giorno", 2):
+for _ in range(6):
+    b = aspetta("Valori nutrizionali del giorno", 2)
+    if b and b[3] < 1700:  # più in basso può essere coperto dai bottoni delle pagine
         break
-    adb("shell", "input", "swipe", "500", "1500", "500", "900", "400")
+    adb("shell", "input", "swipe", "500", "1500", "500", "1000", "400")
     time.sleep(1)
 tocca("Valori nutrizionali del giorno")
 controlla(bool(aspetta("Tutta la settimana")), "si aprono i totali nutrizionali")
