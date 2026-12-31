@@ -45,12 +45,12 @@ def schermo():
 
 
 def aspetta(testo, sec=25, ultimo=False):
-    """Dov'è il primo elemento con questo testo, o l'ultimo: le voci in basso vengono dopo la pagina."""
+    """Dov'è il primo elemento con questo testo, o quello più in basso sullo schermo: lì stanno le voci delle pagine."""
     fine = time.time() + sec
     while time.time() < fine:
         trovati = [b for t, b, _ in schermo() if testo in t and b[2] > b[0] and b[3] > b[1]]
         if trovati:
-            return trovati[-1 if ultimo else 0]
+            return max(trovati, key=lambda b: b[1]) if ultimo else trovati[0]
         time.sleep(.5)
     return None
 
@@ -188,6 +188,7 @@ tocca("Altro sul menù")
 foto("5c-altro")
 indietro()
 tocca("I miei menù", ultimo=True)
+controlla(bool(aspetta("Le settimane che hai messo da parte")), "«I miei menù» si apre dalle voci in basso")
 controlla(sum("(vecchia app)" in t for t, _, _ in schermo()) in (1, 2), "il vecchio menù non si raddoppia")
 for _ in range(3):
     adb("shell", "input", "swipe", "500", "1600", "500", "400", "300")
