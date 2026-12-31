@@ -45,7 +45,7 @@ export function VistaSpesa({ mese, settimana, famiglia, presi, setPresi }: {
               <ul>{qui.map((v) => (
                 <li key={v.chiave}><label>
                   <input type="checkbox" checked={presi.includes(v.chiave)} onChange={() => segna(v.chiave)} />
-                  <span><b>{v.nome}</b>{v.scritta && <small className="scritta">Solo con la scritta «senza glutine»</small>}{v.per.length <= 4 && v.per[0] !== v.nome && <small>{v.per.join(', ')}</small>}</span><em>{v.quanto}</em>
+                  <span><b>{v.nome}</b>{v.scritta && <small className="scritta">Solo con la scritta «senza glutine»</small>}{v.baccello && <small>Peso senza baccello: con il baccello comprane {v.baccello}</small>}{v.per.length <= 4 && v.per[0] !== v.nome && <small>{v.per.join(', ')}</small>}</span><em>{v.quanto}</em>
                 </label></li>
               ))}</ul>
             </section>

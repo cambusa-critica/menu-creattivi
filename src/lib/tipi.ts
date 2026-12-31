@@ -66,6 +66,8 @@ export interface Ingrediente {
   secco?: boolean
   /** grammi di un pezzo */
   pesoUnita?: number
+  /** le dosi sono senza baccello: quanto comprarne se è con il baccello (fave: parte edibile 26%, CREA) */
+  baccello?: string
   /** mesi di stagione (assente = tutto l'anno) */
   mesi?: number[]
 }

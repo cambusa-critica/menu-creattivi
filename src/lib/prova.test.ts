@@ -3,7 +3,7 @@ import { RICETTE, VELOCE, ingrediente, ingredientiPer, ricetta, vegetariana } fr
 import { disegno } from './disegno'
 import { FAMIGLIA_INIZIALE, doseFamiglia, scriviDose } from './famiglia'
 import { RITMO_INIZIALE, STRUTTURE, aggiungiContorno, aggiungiPasto, alternative, cambiaStruttura, pastiMancanti, possibili, preparaSettimana, strutturaDi, togliPiatto, type Struttura } from './settimana'
-import { listaSpesa } from './spesa'
+import { listaSpesa, testoSpesa } from './spesa'
 import type { Famiglia, Ritmo } from './tipi'
 
 const casuale = (seme: number) => () => { seme = (seme * 16807) % 2147483647; return seme / 2147483647 }
@@ -35,6 +35,12 @@ describe('ricette', () => {
       const voce = ingrediente(i.nome)!
       if (voce.secco && /^(fagiol|ceci)/i.test(voce.nome)) expect(r.prima, `${r.nome}: ${i.nome}`).toMatch(/ammollo/)
     }
+  })
+  it('fave e piselli freschi: la spesa dice che il peso è senza baccello', () => {
+    const fave = RICETTE.find((r) => r.nome === 'Fave in umido')!
+    const voci = listaSpesa([{ giorno: 0, momento: 'cena', tempo: 'calma', piatti: [fave.id] }], FAMIGLIA_INIZIALE)
+    expect(voci.filter((v) => v.baccello).map((v) => v.nome)).toEqual(['Fave fresche'])
+    expect(testoSpesa(voci)).toContain('Fave fresche (peso senza baccello; con il baccello circa 4 volte tanto): ')
   })
   it('niente refusi già trovati: doppi spazi, «un pò», punto o virgola attaccati', () => {
     for (const r of RICETTE) expect([r.testo, r.prima, r.nota, r.notaStagione].filter(Boolean).join('\n'), r.nome).not.toMatch(/ {2}|un p[òó]|un po(?!['’a-zà])| [,.;]|[,;][a-z]|[a-zà]\.[A-Z]/)

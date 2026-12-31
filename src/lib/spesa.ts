@@ -4,7 +4,9 @@ import type { Famiglia, Pasto } from './tipi'
 
 export interface Voce { chiave: string; nome: string; quanto: string; reparto: string; per: string[]
   /** per chi cucina senza glutine: va comprato solo con la scritta sulla confezione */
-  scritta?: boolean }
+  scritta?: boolean
+  /** la quantità è senza baccello: quanto comprarne se è con il baccello */
+  baccello?: string }
 
 export const REPARTI: Record<string, string> = {
   Fresco: 'Frutta e verdura', 'Carne-Pesce': 'Carne e pesce', Frigo: 'Banco frigo', Pane: 'Pane',
@@ -41,12 +43,12 @@ export function listaSpesa(settimana: Pasto[], f: Famiglia): Voce[] {
     // la quantità è nella chiave: se cambia il menù e ne serve di più, la voce torna da comprare
     // attivando «senza glutine» quello che era già spuntato va ricontrollato: cambia la chiave
     const scritta = !!f.senzaGlutine && rischioGlutine(v.nome)
-    return { chiave: `${k}|${quanto}${scritta ? '|sg' : ''}`, nome: v.nome, quanto, reparto: v.reparto, per: [...v.per], ...(scritta && { scritta }) }
+    return { chiave: `${k}|${quanto}${scritta ? '|sg' : ''}`, nome: v.nome, quanto, reparto: v.reparto, per: [...v.per], ...(scritta && { scritta }), ...(ingrediente(v.nome)?.baccello && { baccello: ingrediente(v.nome)!.baccello }) }
   }).sort((a, b) => ORDINE.indexOf(a.reparto) - ORDINE.indexOf(b.reparto) || a.nome.localeCompare(b.nome, 'it'))
 }
 
 /** `filtro`: è attivo il filtro glutine, e chi riceve la lista deve sapere che non è pensata per un celiaco. */
 export const testoSpesa = (voci: Voce[], filtro = false) =>
   ORDINE.filter((r) => voci.some((v) => v.reparto === r))
-    .map((r) => `${r.toUpperCase()}\n${voci.filter((v) => v.reparto === r).map((v) => `- ${v.nome}${v.scritta ? ' (con la scritta «senza glutine»)' : ''}: ${v.quanto}`).join('\n')}`)
+    .map((r) => `${r.toUpperCase()}\n${voci.filter((v) => v.reparto === r).map((v) => `- ${v.nome}${v.scritta ? ' (con la scritta «senza glutine»)' : ''}${v.baccello ? ` (peso senza baccello; con il baccello ${v.baccello})` : ''}: ${v.quanto}`).join('\n')}`)
     .join('\n\n') + (filtro ? '\n\nAttenzione: lista non pensata per celiaci. L’app fa solo un filtro sugli ingredienti: controlla ogni etichetta.' : '')
