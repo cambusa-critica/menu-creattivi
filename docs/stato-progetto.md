@@ -48,6 +48,7 @@ solito si aggiorna da solo dal Play Store.
 
 ## Da fare / in sospeso
 
+- **La 2.0.0 (20001) è stata inviata in produzione su Google Play il 31 dicembre 2026.** Da aggiornare nella scheda dello Store: le schermate (`store/screenshots*`).
 - **Valori nutrizionali e tema scuro** sono nella 2.0.0 (dal 31 dicembre 2026; gli AAB creati prima non li hanno e non vanno caricati).
   Valori non trovati: carciofini sott'olio e seitan, che l'app indica come non contati.
 - Provare in cucina le ricette con `daRivedere` in `data/ricette.json` (53). Dosi ancora da confermare: aglio in Fave e erbette, Riso
