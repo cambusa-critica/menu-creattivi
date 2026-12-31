@@ -38,12 +38,13 @@ function ScegliPiatto({ pasto, regole, metti }: { pasto: Pasto; regole: Regole; 
 }
 
 /** Tutto quello che si può fare con un pasto, senza riempirne la settimana. */
-export function SchedaPasto({ pasto, regole, apri, metti, fissa, struttura, contorno, togli, chiudi }: {
-  pasto: Pasto; regole: Regole; apri: (id: string, p: Pasto) => void; metti: (id: string) => void; fissa: () => void
+export function SchedaPasto({ pasto, cerca, regole, apri, metti, fissa, struttura, contorno, togli, chiudi }: {
+  pasto: Pasto; /** si apre già sulla ricerca */ cerca?: boolean; regole: Regole; apri: (id: string, p: Pasto) => void; metti: (id: string) => void; fissa: () => void
   struttura: (s: Struttura) => void; contorno: () => void; /** toglie il pasto senza toccare gli altri */ togli: () => void; chiudi: () => void
 }) {
   const [cambia, setCambia] = useState(false)
-  const [sceglie, setSceglie] = useState(false)
+  const [sceglie, setSceglie] = useState(!!cerca)
+  const [allInizio] = useState(pasto.piatti.join())
   const ora = strutturaDi(pasto)
   const titolo = `${pasto.momento === 'cena' ? 'Cena' : 'Pranzo'} di ${GIORNI[pasto.giorno].toLowerCase()}`
   if (sceglie) return (
@@ -54,6 +55,7 @@ export function SchedaPasto({ pasto, regole, apri, metti, fissa, struttura, cont
   return (
     <Foglio key="pasto" titolo={titolo} sotto={durata(minutiPasto(pasto))} chiudi={chiudi}>
       <Piatti pasto={pasto} apri={apri} senzaGlutine={!!regole.famiglia.senzaGlutine} sopra={(r) => <small>{CATEGORIE[r.categoria]}{r.mia && ', ricetta tua'}</small>} dopo={() => <Icona nome="avanti" lato={18} tratto={2} />} />
+      {pasto.piatti.join() !== allInizio && <p className="stato salvato" role="status"><Icona nome="fatto" lato={16} tratto={2.6} />Pasto cambiato. La spesa è aggiornata.</p>}
       <ul className="comandi">
         <li><button className="voce" onClick={() => setSceglie(true)}><Icona nome="cerca" lato={22} /><span className="nome">Scegli un piatto<small>Da tutte le ricette, anche le più lunghe</small></span></button></li>
         <li><button className="voce blocca" aria-pressed={!!pasto.fisso} onClick={fissa}><Icona nome="blocca" lato={22} /><span className="nome">{pasto.fisso ? 'Bloccato' : 'Blocca'}<small>{pasto.fisso ? 'Tocca per sbloccarlo' : 'Resta com’è quando ricrei il menù'}</small></span></button></li>

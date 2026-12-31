@@ -58,12 +58,11 @@ footer { padding-block: 12px 32px; color: var(--grigio); font-size: .83rem; } fo
   body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top); background: var(--sfondo); z-index: 20; }
   .testata { background: none; padding: 0; } .testata .largo { padding: 0; } .marchio { display: none; }
   main { padding-block: calc(18px + env(safe-area-inset-top)) 24px; }
-  nav { position: fixed; inset: auto 0 0; z-index: 20; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--carta); border-top: 1px solid var(--riga); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-  nav a { flex-direction: column; gap: 2px; padding: 7px 0 8px; border-radius: 0; font-size: .78rem; line-height: 1.2; color: var(--grigio); } nav a .icona { box-sizing: content-box; padding: 3px 16px; border-radius: 99px; }
+  nav { position: fixed; inset: auto 0 0; z-index: 20; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; background: var(--carta); border-top: 1px solid var(--riga); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  nav a { flex-direction: column; gap: 2px; padding: 7px 0 8px; border-radius: 0; font-size: clamp(.68rem, 3.2vw, .78rem); line-height: 1.2; color: var(--grigio); } nav a .icona { box-sizing: content-box; padding: 3px 15px; border-radius: 99px; }
   nav a:hover { background: none; } nav a[aria-current] { background: none; color: var(--inchiostro); font-weight: 750; } nav a[aria-current] .icona { background: var(--giallo); color: var(--su-giallo); }
   #root { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
-@media (min-width: 861px) { .solo-telefono { display: none; } }
 @media print { nav { display: none; } }
 
 /* titolo della pagina, con la freccia per tornare e un solo comando a destra */
@@ -84,7 +83,7 @@ footer { padding-block: 12px 32px; color: var(--grigio); font-size: .83rem; } fo
 .principale { background: var(--pieno); color: var(--su-pieno); border: 0; border-radius: 14px; font-weight: 700; padding: 13px 20px; text-decoration: none; text-align: center; } .principale:hover { background: var(--pieno-passa); } .principale:disabled { background: var(--pieno-spento); cursor: not-allowed; }
 .secondario { background: var(--carta); color: var(--inchiostro); text-decoration: none; border: 1.5px solid var(--bordo); border-radius: 12px; font-weight: 600; padding: 10px 14px; } .secondario:hover { border-color: var(--inchiostro); } .secondario:disabled { color: var(--grigio); cursor: not-allowed; }
 .testo { background: none; border: 0; padding: 8px 0; color: var(--viola); font-weight: 600; text-decoration: underline; }
-.azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; } .due > * { flex: 1 1 0; white-space: nowrap; padding-inline: 8px; }
+.azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; } .azioni.due { align-items: stretch; gap: 8px; } .due > * { flex: 1 1 0; white-space: nowrap; padding-inline: 4px; }
 :is(.principale, .secondario):has(> .icona) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } :is(h2, h3):has(> .icona) { display: flex; align-items: center; gap: 8px; }
 
 /* prima apertura */
@@ -103,6 +102,7 @@ footer { padding-block: 12px 32px; color: var(--grigio); font-size: .83rem; } fo
 .piatto { color: var(--grigio); font-size: .83rem; } .solo-voce + .piatto { display: block; color: var(--inchiostro); font-size: .95rem; font-weight: 600; } .pasto > small { display: flex; align-items: center; gap: 4px; align-self: flex-start; margin-top: 2px; white-space: nowrap; } .pasto .piatto.mia { color: var(--viola); }
 .giorno.oggi { background: var(--oggi); } .giorno.oggi h2 { color: var(--inchiostro); } .giorno.oggi .pasto > .icona { color: inherit; }
 .vuoto { color: var(--grigio); align-items: center; } .vuoto .testo { padding: 2px 4px; }
+.stato { display: flex; align-items: center; gap: 6px; color: var(--grigio); font-size: .83rem; } .salvato { color: var(--verde); font-weight: 600; } .modificato { display: grid; gap: 10px; margin-top: 8px; color: var(--inchiostro); }
 .azioni-settimana { display: grid; gap: 8px; }
 .apri summary, .voto summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 13px; min-height: 50px; } summary::-webkit-details-marker { display: none; } .apri summary { padding: 8px 14px; font-weight: 600; } details[open] > summary > .icona:last-child { transform: rotate(90deg); } .apri > ul { padding: 0 16px 14px; display: grid; gap: 8px; }
 .voto { border-radius: 16px; } .voto summary { min-height: 44px; padding-right: 14px; line-height: 1.3; } .voto[open] { background: var(--carta); padding: 6px 0 16px 10px; } .voto[open] > :not(summary) { margin-right: 14px; margin-top: 10px; }
@@ -139,11 +139,11 @@ mark { background: var(--etichetta); color: inherit; font-size: .75rem; font-wei
 dialog { background: var(--carta); border: 0; border-radius: 20px; padding: 0; width: min(600px, calc(100vw - 24px)); inset-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); color: inherit; }
 /* nero scritto qui: fino a Chrome 121 dietro le finestre le variabili non arrivano, e il velo non si vedrebbe */
 dialog::backdrop { background: black; opacity: .6; }
-.foglio { width: min(460px, 100vw); } .dentro { padding: 16px 16px 20px; display: grid; gap: 12px; } .dentro h2 { font-size: 1.25rem; } .dentro > h3 { margin-top: 4px; } .foglio .piatti { background: var(--sfondo); border-radius: 15px; overflow: hidden; } .foglio .scelte { background: var(--sfondo); } .foglio .tondo { background: var(--sfondo); } .foglio .comandi { margin-inline: -4px; } .foglio .comandi .voce { padding-inline: 8px; border-radius: 10px; } .comandi .tipi { padding: 4px 8px 14px; }
+.foglio { width: min(460px, 100vw); } .dentro { padding: 16px 16px 20px; display: grid; gap: 12px; } .dentro h2 { font-size: 1.25rem; } .dentro > h3 { margin-top: 4px; } .foglio .piatti { background: var(--sfondo); border-radius: 15px; overflow: hidden; } .foglio .carta { background: var(--sfondo); } .foglio .tondo { background: var(--sfondo); } .foglio .comandi { margin-inline: -4px; } .foglio .comandi .voce { padding-inline: 8px; border-radius: 10px; } .comandi .tipi { padding: 4px 8px 14px; }
 .scegli { display: grid; gap: 14px; align-content: start; min-height: 60dvh; } .scegli .cerca { background: var(--sfondo); max-width: none; position: sticky; top: 8px; z-index: 1; box-shadow: 0 0 0 8px var(--carta); } .scegli section { display: grid; gap: 8px; } .scegli .piatti small { white-space: nowrap; }
 @media (max-width: 560px) { .foglio { width: 100%; max-width: 100%; margin: auto 0 0; inset-block: auto 0; border-radius: 22px 22px 0 0; max-height: calc(100dvh - 40px - env(safe-area-inset-top, 0px)); } .foglio .dentro { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); } }
-.scheda { padding: 20px 20px 24px; display: grid; gap: 14px; justify-items: start; } .scheda > ul { width: 100%; } .scheda h2 { font-size: 1.4rem; letter-spacing: -.01em; line-height: 1.15; padding-right: 88px; } .dati { margin-top: 4px; } .testa { display: flex; align-items: flex-start; gap: 13px; }
-.chiudi { justify-self: end; position: sticky; top: 10px; margin-bottom: -46px; background: var(--carta); border: 1.5px solid var(--bordo); border-radius: 99px; padding: 6px 14px; font-weight: 600; }
+.scheda { padding: 0 20px 24px; display: grid; gap: 14px; justify-items: start; } .scheda > ul { width: 100%; } .scheda h2 { font-size: 1.4rem; letter-spacing: -.01em; line-height: 1.15; } .dati { margin-top: 4px; } .testa { display: flex; align-items: flex-start; gap: 13px; position: sticky; top: 0; z-index: 1; background: var(--carta); width: calc(100% + 40px); margin-inline: -20px; padding: 18px 16px 10px 20px; } .testa > div { flex: 1; min-width: 0; } .testa .tondo { background: var(--sfondo); }
+.sostituisci { scroll-margin-top: 110px; width: 100%; background: var(--sfondo); border-radius: 16px; padding: 14px; display: grid; gap: 12px; } .sostituisci .altre { background: var(--carta); border-radius: 12px; overflow: hidden; } .sostituisci .altre button { padding-inline: 12px; }
 .ingredienti li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--riga); } .ingredienti b { white-space: nowrap; font-weight: 600; }
 .avviso { background: var(--avviso); border-radius: 12px; padding: 10px 14px; font-size: .88rem; }
 .quadratino { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; } .quadratino.grande { width: 48px; height: 48px; border-radius: 14px; }
@@ -151,7 +151,7 @@ dialog::backdrop { background: black; opacity: .6; }
 
 /* ricette scritte dall'utente: sempre in viola melanzana, per distinguerle da quelle del team */
 li.mia { background: var(--viola-ch); box-shadow: inset 4px 0 0 var(--viola); } li.mia button:hover { background: var(--viola-passa); } li.mia small { color: var(--viola); } .ricettario li.mia small { white-space: normal; text-align: right; }
-.scheda.mia { background: var(--carta); box-shadow: inset 0 7px 0 var(--viola); } p.tua, mark.tua { background: var(--viola-pieno); color: #fff; } p.tua { border-radius: 8px; padding: 5px 12px; font-weight: 600; font-size: .88rem; }
+.scheda.mia { background: var(--carta); } .scheda.mia .testa { box-shadow: inset 0 7px 0 var(--viola); } p.tua, mark.tua { background: var(--viola-pieno); color: #fff; } p.tua { border-radius: 8px; padding: 5px 12px; font-weight: 600; font-size: .88rem; }
 .mie { background: var(--viola-ch); border-radius: 16px; padding: 16px; gap: 10px; margin-top: 10px; } .mie .secondario { border-color: var(--viola); } .mie p { font-size: .88rem; }
 .tua-azioni { background: var(--viola-ch); border-radius: 14px; padding: 14px 16px; display: grid; gap: 10px; width: 100%; } .metti { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; width: 100%; } .metti h3, .metti .nota { flex-basis: 100%; }
 

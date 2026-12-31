@@ -1,12 +1,12 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { GIORNI, MESI, durata, problemiGlutine, ricetta } from '../lib/dati'
 import { minutiPasto, pastiMancanti } from '../lib/settimana'
 import { maiuscola } from '../lib/parole'
 import type { Pasto } from '../lib/tipi'
-import { Foglio, Scelte, Titolo, Voce, type DatiScelte } from './Comuni'
+import { Altro, Scelte, Titolo, type DatiScelte } from './Comuni'
 import { AvvisoGlutine, NonPerCeliaci } from './Glutine'
 import { Icona } from './Icona'
-import { AzioniSettimana, type Salvataggio } from './MieiMenu'
+import { AzioniSettimana, StatoMenu, type Salvataggio } from './MieiMenu'
 import { giornoDi } from './Oggi'
 import { SegnoGlutine } from './Pasto'
 import { VotoSettimana } from './Voto'
@@ -20,7 +20,6 @@ export function VistaSettimana({ settimana, scelte, persone, impedito, crea, tol
   /** che cosa non va bene in un menù appena richiamato */
   avviso?: ReactNode; apriPasto: (p: Pasto) => void
 }) {
-  const [altro, setAltro] = useState(false)
   const { famiglia, ritmo, mese } = scelte
   const senzaGlutine = !!famiglia.senzaGlutine
   if (!settimana.length) return (
@@ -30,7 +29,6 @@ export function VistaSettimana({ settimana, scelte, persone, impedito, crea, tol
       {senzaGlutine && <NonPerCeliaci />}
       <button className="principale" disabled={!!impedito} onClick={crea}>Crea il menù</button>
       {impedito && <p className="nota">{impedito}</p>}
-      <ul className="carta"><Voce a="menu" icona="menu" titolo="I miei menù" /></ul>
     </>
   )
   const mancanti = pastiMancanti(settimana, ritmo)
@@ -38,8 +36,9 @@ export function VistaSettimana({ settimana, scelte, persone, impedito, crea, tol
   const prima = settimana.flatMap((p) => p.piatti.map((id) => ({ p, r: ricetta(id) }))).filter((x) => x.r?.prima)
   return (
     <>
-      <Titolo titolo="Settimana" azione={<button className="tondo" aria-label="Altro sul menù" onClick={() => setAltro(true)}><Icona nome="altro" lato={24} tratto={3.6} /></button>}>
+      <Titolo titolo="Settimana" azione={<Altro {...scelte} />}>
         <p>{salvataggio.attuale?.nome ?? maiuscola(MESI[mese - 1])}, {persone} {persone === 1 ? 'persona' : 'persone'}</p>
+        <StatoMenu key={salvataggio.attuale?.id} {...salvataggio} settimana={settimana} mese={mese} />
       </Titolo>
 
       {senzaGlutine && <NonPerCeliaci />}
@@ -77,19 +76,8 @@ export function VistaSettimana({ settimana, scelte, persone, impedito, crea, tol
           <ul>{prima.map(({ p, r }) => <li key={`${p.giorno}${p.momento}${r!.id}`}><strong>{GIORNI[p.giorno]}, {p.momento}:</strong> {r!.prima} ({r!.nome})</li>)}</ul>
         </details>
       )}
-      <AzioniSettimana key={salvataggio.attuale?.id} {...salvataggio} settimana={settimana} mese={mese} vuoti={mancanti.length > 0} impedito={impedito} ricrea={crea} />
+      <AzioniSettimana key={salvataggio.attuale?.id} {...salvataggio} mese={mese} vuoti={mancanti.length > 0} impedito={impedito} ricrea={crea} />
 
-      {altro && (
-        <Foglio titolo="Il menù" chiudi={() => setAltro(false)}>
-          <ul className="comandi">
-            <Voce a="menu" icona="menu" titolo="I miei menù"><small>{salvataggio.menu.length || ''}</small></Voce>
-            <Voce a="valori" icona="piatto" titolo="Valori nutrizionali" />
-          </ul>
-          <h3>Come nasce</h3>
-          <Scelte {...scelte} />
-          <p className="nota">Se cambi qualcosa, ricrea il menù per avere piatti nuovi. Dosi e spesa si aggiornano da sole.</p>
-        </Foglio>
-      )}
     </>
   )
 }

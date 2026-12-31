@@ -3,7 +3,7 @@ import { CATEGORIE, GIORNI, MESI, durata, ricetta } from '../lib/dati'
 import { chiMangia } from '../lib/parole'
 import { minutiPasto } from '../lib/settimana'
 import type { Pasto } from '../lib/tipi'
-import { Scelte, Titolo, Voce, type DatiScelte } from './Comuni'
+import { Altro, Scelte, Titolo, Voce, type DatiScelte } from './Comuni'
 import { NonPerCeliaci } from './Glutine'
 import { Icona } from './Icona'
 import { Piatti } from './Pasto'
@@ -46,7 +46,7 @@ export function VistaOggi({ settimana, daPrendere, scelte, impedito, crea, apri,
   const prossimi = [1, 2, 3, 4, 5, 6].flatMap((n) => del((oggi + n) % 7)).slice(0, 2)
   return (
     <>
-      <Titolo titolo={GIORNI[oggi]} azione={<img className="solo-telefono" src="./logo.svg" alt="" width="44" height="44" />}><p>{data.getDate()} {MESI[data.getMonth()]}</p></Titolo>
+      <Titolo titolo={GIORNI[oggi]} azione={<Altro {...scelte} />}><p>{data.getDate()} {MESI[data.getMonth()]}</p></Titolo>
       {scelte.famiglia.senzaGlutine && <NonPerCeliaci />}
       {del(oggi).map((p) => (
         <section className="adesso" key={p.momento}>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { MESI } from '../lib/dati'
 import { chiMangia, maiuscola, quandoCucini } from '../lib/parole'
 import type { Famiglia, Ritmo } from '../lib/tipi'
@@ -49,5 +49,22 @@ export function Foglio({ titolo, sotto, chiudi, children }: { titolo: string; so
         {children}
       </div>
     </dialog>
+  )
+}
+
+/** «⋯» in alto a destra: impostazioni del menù e valori nutrizionali. */
+export function Altro(scelte: DatiScelte) {
+  const [aperto, setAperto] = useState(false)
+  return (
+    <>
+      <button className="tondo" aria-label="Altro sul menù" onClick={() => setAperto(true)}><Icona nome="altro" lato={24} tratto={3.6} /></button>
+      {aperto && (
+        <Foglio titolo="Impostazioni del menù" chiudi={() => setAperto(false)}>
+          <Scelte {...scelte} />
+          <p className="nota">Dosi e spesa si aggiornano da sole. Per avere piatti nuovi, ricrea il menù.</p>
+          <ul className="carta"><Voce a="valori" icona="piatto" titolo="Valori nutrizionali della settimana" /></ul>
+        </Foglio>
+      )}
+    </>
   )
 }

@@ -27,22 +27,37 @@ function Nome({ iniziale, conferma, annulla }: { iniziale: string; conferma: (no
 
 export interface Salvataggio { menu: MenuSalvato[]; attuale?: MenuSalvato; salva: (nome: string) => void; aggiorna: () => void }
 
-/** Sotto la settimana: se è salvata, e che cosa si può fare con l'intero menù. */
-export function AzioniSettimana({ settimana, mese, vuoti, impedito, ricrea, menu, attuale, salva, aggiorna }: Salvataggio & {
-  settimana: Pasto[]; mese: number; vuoti: boolean; /** perché adesso non si può ricreare */ impedito?: ReactNode; ricrea: () => void
+/** Sotto il titolo della settimana: se è tra i menù salvati e, se è cambiata, come aggiornare quello salvato. */
+export function StatoMenu({ settimana, mese, menu, attuale, salva, aggiorna }: Salvataggio & { settimana: Pasto[]; mese: number }) {
+  const [scrive, setScrive] = useState(false)
+  if (!attuale) return <p className="stato" role="status">Non ancora salvato in «I miei menù».</p>
+  if (uguali(settimana, richiama(attuale).pasti)) return <p className="stato salvato" role="status"><Icona nome="fatto" lato={16} tratto={2.6} />Salvato in «I miei menù»</p>
+  return (
+    <div className="avviso modificato">
+      <p role="status"><strong>Modifiche non salvate.</strong> La settimana e la spesa sono già aggiornate, ma in «I miei menù» c’è ancora la versione di prima.</p>
+      {scrive ? <Nome iniziale={nomeProposto(mese, menu)} annulla={() => setScrive(false)} conferma={(n) => { salva(n); setScrive(false) }} /> : (
+        <div className="azioni due">
+          <button className="principale" onClick={aggiorna}>Salva modifiche</button>
+          <button className="secondario" onClick={() => setScrive(true)}>Salva come nuovo</button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** Sotto la settimana: che cosa si può fare con l'intero menù. */
+export function AzioniSettimana({ mese, vuoti, impedito, ricrea, menu, attuale, salva }: Salvataggio & {
+  mese: number; vuoti: boolean; /** perché adesso non si può ricreare */ impedito?: ReactNode; ricrea: () => void
 }) {
   const [scrive, setScrive] = useState(false)
-  const cambiato = attuale && !uguali(settimana, richiama(attuale).pasti)
   return (
     <div className="azioni-settimana">
       <div className="azioni due">
         <button className="secondario" disabled={!!impedito} onClick={ricrea}><Icona nome="ricrea" />Ricrea il menù</button>
         {!attuale && <button className="secondario" aria-expanded={scrive} onClick={() => setScrive(!scrive)}><Icona nome="menu" />Salva menù</button>}
-        {cambiato && <button className="secondario" onClick={aggiorna}><Icona nome="menu" />Salva modifiche</button>}
       </div>
       {scrive && <Nome iniziale={nomeProposto(mese, menu)} annulla={() => setScrive(false)} conferma={(n) => { salva(n); setScrive(false) }} />}
-      <p className="nota" role="status">{!attuale ? 'Menù non ancora salvato.' : cambiato ? <>Menù modificato, modifiche non salvate. <button className="testo" aria-expanded={scrive} onClick={() => setScrive(!scrive)}>Salva come nuovo</button></> : <>Salvato in <a href="#menu">I miei menù</a>.</>}</p>
-      <p className="nota">{impedito ?? <>«Ricrea il menù» cambia tutti i pasti tranne quelli bloccati{vuoti && ', e riempie quelli vuoti'}.</>}</p>
+      <p className="nota">{impedito ?? <>«Ricrea il menù» cambia tutti i pasti tranne quelli bloccati{vuoti && ', e riempie quelli vuoti'}.</>}{!attuale && ' «Salva menù» lo mette in «I miei menù», per rifarlo in futuro.'}</p>
     </div>
   )
 }
@@ -83,7 +98,7 @@ export function VistaMenu({ menu, attuale, settimana, regole, personali, usa, ri
   const usate = new Set(menu.flatMap((m) => m.pasti.flatMap((p) => p.piatti)))
   return (
     <>
-      <Titolo da="settimana" titolo="I miei menù"><p>{menu.length ? 'Le settimane che hai messo da parte. Quando ne usi una, dosi e spesa si adattano a chi mangia adesso.' : 'Qui trovi le settimane che metti da parte per rifarle in futuro.'}</p></Titolo>
+      <Titolo titolo="I miei menù"><p>{menu.length ? 'Le settimane che hai messo da parte. Quando ne usi una, dosi e spesa si adattano a chi mangia adesso.' : 'Qui trovi le settimane che metti da parte per rifarle in futuro.'}</p></Titolo>
       {regole.famiglia.senzaGlutine && <NonPerCeliaci />}
       {!menu.length && <p>Non ne hai ancora salvata nessuna. {settimana.length ? <>Vai alla <a href="#settimana">settimana</a> e premi «Salva menù».</> : <>Prima <a href="#oggi">crea il menù della settimana</a>.</>}</p>}
       {menu.length > 0 && (

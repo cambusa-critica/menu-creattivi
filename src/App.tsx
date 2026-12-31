@@ -25,9 +25,9 @@ import { VistaStagione } from './viste/Stagione'
 import { VistaValori } from './viste/Valori'
 
 /** le voci sempre in vista */
-const PAGINE = [['oggi', 'Oggi'], ['settimana', 'Settimana'], ['spesa', 'Spesa'], ['ricette', 'Ricette']] as const
+const PAGINE = [['oggi', 'Oggi'], ['settimana', 'Settimana'], ['menu', 'I miei menù'], ['spesa', 'Spesa'], ['ricette', 'Ricette']] as const
 /** le altre pagine, e la voce da cui si aprono */
-const DENTRO = { famiglia: 'oggi', ritmo: 'oggi', menu: 'settimana', valori: 'settimana', stagione: 'ricette', scrivi: 'ricette' } as const
+const DENTRO = { famiglia: 'oggi', ritmo: 'oggi', valori: 'settimana', stagione: 'ricette', scrivi: 'ricette' } as const
 type Pagina = (typeof PAGINE)[number][0] | keyof typeof DENTRO
 const daIndirizzo = (): Pagina => ([...PAGINE.map(([id]) => id), ...(Object.keys(DENTRO) as (keyof typeof DENTRO)[])]).find((p) => location.hash === `#${p}`) ?? 'oggi'
 
@@ -54,6 +54,8 @@ export default function App() {
   const [aperto, setAperto] = useState<{ id: string; pasto?: Pasto; salvata?: boolean } | null>(null)
   /** pasto aperto, con quello che si può farne; la ricetta di un suo piatto si apre sopra */
   const [pastoAperto, setPastoAperto] = useState<Pasto | null>(null)
+  /** il pasto si apre già sulla ricerca di un piatto */
+  const [cercaPiatto, setCercaPiatto] = useState(false)
 
   useEffect(() => {
     const cambia = () => { setPagina(daIndirizzo()); setPastoAperto(null); scrollTo(0, 0) }
@@ -231,7 +233,7 @@ export default function App() {
         <a href={`${SITO}privacy.html`}>Informativa sulla privacy</a>. Versione {__VERSIONE__}.
       </footer>}
       {pasto && (
-        <SchedaPasto key={`${pasto.giorno}${pasto.momento}`} pasto={pasto} regole={regole} metti={(id) => setSettimana((s) => s.map((x) => (stesso(x, pasto) ? mettiPiatto(x, id) : x)))} apri={(id, p) => setAperto({ id, pasto: p })} chiudi={() => setPastoAperto(null)}
+        <SchedaPasto key={`${pasto.giorno}${pasto.momento}${cercaPiatto}`} cerca={cercaPiatto} pasto={pasto} regole={regole} metti={(id) => setSettimana((s) => s.map((x) => (stesso(x, pasto) ? mettiPiatto(x, id) : x)))} apri={(id, p) => setAperto({ id, pasto: p })} chiudi={() => { setPastoAperto(null); setCercaPiatto(false) }}
           fissa={() => setSettimana((s) => s.map((x) => (stesso(x, pasto) ? { ...x, fisso: !x.fisso } : x)))}
           struttura={(s) => aggiorna(cambiaStruttura(settimana, pasto, s, regole))}
           contorno={() => aggiorna(aggiungiContorno(settimana, pasto, regole))}
@@ -240,6 +242,7 @@ export default function App() {
       {aperto && (
         <SchedaRicetta key={aperto.id} id={aperto.id} inMenu={menu.filter((m) => m.pasti.some((p) => p.piatti.includes(aperto.id))).length} salvata={aperto.salvata} famiglia={famiglia} chiudi={() => setAperto(null)}
           altre={aperto.pasto ? alternative(settimana, aperto.pasto, aperto.id, regole) : []}
+          cercaAltro={aperto.pasto && (() => { setPastoAperto(aperto.pasto!); setCercaPiatto(true); setAperto(null) })}
           cambia={(nuovo) => sostituisci(aperto.pasto!, aperto.id, nuovo)}
           ultimo={aperto.pasto?.piatti.length === 1}
           togli={aperto.pasto && (() => { const p = aperto.pasto!; if (p.piatti.length > 1) aggiorna(togliPiatto(p, aperto.id)); else togliPasto(p); setAperto(null) })}

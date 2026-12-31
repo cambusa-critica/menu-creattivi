@@ -11,9 +11,9 @@ import { APP, condividiTesto } from '../lib/nativa'
 import { scarica } from '../lib/scarica'
 import type { Famiglia, Pasto, Personale, Ricetta } from '../lib/tipi'
 
-export function SchedaRicetta({ inMenu, id, salvata, famiglia, altre, usate, pasti, personale, cambia, ultimo, togli, metti, modifica, cancella, escludi, chiudi }: {
+export function SchedaRicetta({ inMenu, id, salvata, famiglia, altre, usate, pasti, personale, cambia, cercaAltro, ultimo, togli, metti, modifica, cancella, escludi, chiudi }: {
   /** in quanti menù salvati si trova */
-  inMenu: number; id: string; salvata?: boolean; famiglia: Famiglia; altre: Ricetta[]; usate: string[]; pasti: Pasto[]; personale?: Personale; cambia: (id: string) => void; togli?: () => void; /** è l'unico piatto del pasto */ ultimo?: boolean; metti: (p: Pasto) => void
+  inMenu: number; id: string; salvata?: boolean; famiglia: Famiglia; altre: Ricetta[]; usate: string[]; pasti: Pasto[]; personale?: Personale; cambia: (id: string) => void; /** sceglie il sostituto fra tutte le ricette */ cercaAltro?: () => void; togli?: () => void; /** è l'unico piatto del pasto */ ultimo?: boolean; metti: (p: Pasto) => void
   modifica: () => void; cancella: () => void; escludi: () => void; chiudi: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -44,13 +44,13 @@ export function SchedaRicetta({ inMenu, id, salvata, famiglia, altre, usate, pas
   return (
     <dialog ref={ref} aria-labelledby="nome-piatto" onClose={chiudi} onClick={(e) => { if (e.target === ref.current) chiudi() }}>
       <div className={r.mia ? 'scheda mia' : 'scheda'}>
-        <button className="chiudi" onClick={chiudi}>Chiudi</button>
         <div className="testa">
           <Quadratino nome={disegno(r)} grande />
           <div>
             <h2 id="nome-piatto">{r.nome}</h2>
             <p className="dati">{CATEGORIE[r.categoria]}{r.minuti > 0 && `, ${tempoRicetta(r)}`}{r.forno && ', serve il forno'}</p>
           </div>
+          <button className="tondo" onClick={chiudi}><Icona nome="togli" tratto={2.2} /><span className="solo-voce">Chiudi</span></button>
         </div>
         {salvata && <p className="salvata" role="status"><strong>Ricetta salvata.</strong> La trovi nella pagina Ricette insieme alle altre, alla voce «{CATEGORIE[r.categoria]}», segnata in viola.</p>}
         {salvata === false && personale && (
@@ -110,12 +110,15 @@ export function SchedaRicetta({ inMenu, id, salvata, famiglia, altre, usate, pas
           </>
         )}
         {(altre.length > 0 || togli) && (
-          <><h3>Oppure</h3>
-            <div className="azioni">
+          <section className="sostituisci"><h3>Cambia questo piatto</h3>
+            <div className="azioni due">
               {altre.length > 0 && <button className="principale" onClick={() => cambia(aCaso[Math.floor(Math.random() * aCaso.length)].id)}>Cambia a caso</button>}
               {togli && <button className="secondario" onClick={togli}>{ultimo ? 'Togli il pasto' : 'Togli dal pasto'}</button>}
             </div>
-            {altre.length > 0 && <ul className="altre">{altre.map((a) => <li key={a.id}><button onClick={() => cambia(a.id)}><span>{a.nome}{a.mia && <mark className="tua">tua</mark>}</span><small>{tempoRicetta(a)}</small></button></li>)}</ul>}</>
+            {altre.length > 0 && <p>Oppure tocca un piatto da mettere al posto di «{r.nome}»:</p>}
+            {altre.length > 0 && <ul className="altre">{altre.map((a) => <li key={a.id}><button onClick={() => cambia(a.id)}><span>{a.nome}{a.mia && <mark className="tua">tua</mark>}</span><small>{tempoRicetta(a)}</small></button></li>)}</ul>}
+            {cercaAltro && <button className="secondario" onClick={cercaAltro}><Icona nome="cerca" />Cerca fra tutte le ricette</button>}
+          </section>
         )}
         {r.categoria !== 'pane' && !r.resa && !r.mia && <button className="testo" onClick={escludi}>Non ci piace: non proporlo più</button>}
       </div>
