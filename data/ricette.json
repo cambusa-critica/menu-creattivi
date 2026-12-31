@@ -387,7 +387,7 @@
   "etichette": [
    "PASTA"
   ],
-  "minuti": 45,
+  "minuti": 20,
   "mesi": [
    1,
    2,
@@ -1481,7 +1481,7 @@
   "etichette": [
    "RISO"
   ],
-  "minuti": 45,
+  "minuti": 25,
   "mesi": [
    1,
    2,
@@ -2635,7 +2635,7 @@
   "etichette": [
    "UOVA"
   ],
-  "minuti": 45,
+  "minuti": 20,
   "mesi": [
    1,
    2,
@@ -5013,12 +5013,7 @@
    },
    {
     "nome": "acciughe",
-    "dose": 20,
-    "unita": "gr"
-   },
-   {
-    "nome": "sale marino",
-    "dose": 0.75,
+    "dose": 8,
     "unita": "gr"
    },
    {
@@ -5037,7 +5032,7 @@
     "unita": "qb"
    }
   ],
-  "testo": "Pulire la verza togliendo le foglie più dure e le nervature più grosse. Dividere la verza in due parti e tagliarla a listarelle sottili. Lavarla bene sotto l’acqua e sgocciolarla. Porre in una zuppiera. Tagliare le acciughe a pezzettini e metterle in una scodella. Aggiungere l’olio d’oliva. Cospargere la verza con sale e pepe. Versare il succo di limone, aggiungere le acciughe con l’olio e servire."
+  "testo": "Pulire la verza togliendo le foglie più dure e le nervature più grosse. Dividere la verza in due parti e tagliarla a listarelle sottili. Lavarla bene sotto l’acqua e sgocciolarla. Porre in una zuppiera. Tagliare le acciughe a pezzettini e metterle in una scodella. Aggiungere l’olio d’oliva. Cospargere la verza con il pepe; il sale non serve, bastano le acciughe. Versare il succo di limone, aggiungere le acciughe con l’olio e servire."
  },
  {
   "nome": "Insalata e olive",
@@ -5569,12 +5564,7 @@
    },
    {
     "nome": "acciughe",
-    "dose": 20,
-    "unita": "gr"
-   },
-   {
-    "nome": "sale marino",
-    "dose": 0.75,
+    "dose": 8,
     "unita": "gr"
    },
    {
@@ -5603,7 +5593,7 @@
     "unita": "spicchio"
    }
   ],
-  "testo": "Lavare bene l’insalata e togliere le foglie più esterne. Fare cuocere le foglie per 7 minuti in una pentola con poca acqua bollente salata. Scolare e lasciare raffreddare. Tagliare ogni cespo in 4 parti. Tritare i filetti di acciuga. In un tegame soffriggere l’aglio nell’olio, aggiungere i filetti di acciuga e mescolare finché non saranno sciolti. Disporre nel tegame l’insalata, cospargere di sale e pepe e lasciare insaporire sul fuoco per 5 minuti. Servire aggiungendo la mentuccia tritata.",
+  "testo": "Lavare bene l’insalata e togliere le foglie più esterne. Fare cuocere le foglie per 7 minuti in una pentola con poca acqua bollente. Scolare e lasciare raffreddare. Tagliare ogni cespo in 4 parti. Tritare i filetti di acciuga. In un tegame soffriggere l’aglio nell’olio, aggiungere i filetti di acciuga e mescolare finché non saranno sciolti. Disporre nel tegame l’insalata, cospargere di pepe (il sale non serve, bastano le acciughe) e lasciare insaporire sul fuoco per 5 minuti. Servire aggiungendo la mentuccia tritata.",
   "gruppi": [
    "radicchio"
   ]
