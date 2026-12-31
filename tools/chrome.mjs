@@ -50,4 +50,4 @@ export const scegli = (sel, valore) => `(() => { const s = document.querySelecto
 /** Fissa il caso (mulberry32), da dare a js() subito prima di «Crea il menù»: a ogni giro esce lo stesso menù. */
 export const casoFisso = (seme) => `{ let s = ${seme}; Math.random = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }`
 /** Il menù d'esempio dello Store: equilibrato, con piatti diversi tra loro. */
-export const SEME = Number(process.env.SEME ?? 185)
+export const SEME = Number(process.env.SEME ?? 467)
