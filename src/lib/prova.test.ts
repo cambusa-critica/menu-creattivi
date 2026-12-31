@@ -26,6 +26,21 @@ describe('dati', () => {
   })
 })
 
+describe('ricette', () => {
+  it('sale in scala: al massimo 2 g a testa', () => {
+    for (const r of RICETTE) if (!r.resa) for (const i of r.ingredienti) if (/^sale/i.test(i.nome)) expect(i.dose, r.nome).toBeLessThanOrEqual(2)
+  })
+  it('i fagioli e i ceci secchi hanno l’ammollo in «Da pensare prima»', () => {
+    for (const r of RICETTE) for (const i of r.ingredienti) {
+      const voce = ingrediente(i.nome)!
+      if (voce.secco && /^(fagiol|ceci)/i.test(voce.nome)) expect(r.prima, `${r.nome}: ${i.nome}`).toMatch(/ammollo/)
+    }
+  })
+  it('niente refusi già trovati: doppi spazi, «un pò», punto o virgola attaccati', () => {
+    for (const r of RICETTE) expect([r.testo, r.prima, r.nota, r.notaStagione].filter(Boolean).join('\n'), r.nome).not.toMatch(/ {2}|un p[òó]|un po(?!['’a-zà])| [,.;]|[,;][a-z]|[a-zà]\.[A-Z]/)
+  })
+})
+
 describe('settimana', () => {
   it('in ogni mese: di stagione, veloce quando serve, senza ripetizioni nella settimana iniziale', () => {
     for (let mese = 1; mese <= 12; mese++) for (let s = 1; s <= 30; s++) {

@@ -1,6 +1,7 @@
-import { MESI, ricetta } from '../lib/dati'
+import { ricetta } from '../lib/dati'
 import type { Pasto } from '../lib/tipi'
 import { MINIMO_PASTI, valuta } from '../lib/voto'
+import { aMese } from './Stagione'
 
 const volte = (n: number) => (n === 0 ? 'mai' : n === 1 ? '1 volta' : `${n} volte`)
 
@@ -25,7 +26,7 @@ export function VotoSettimana({ settimana, vegetariana, mese }: { settimana: Pas
           </li>
         ))}
       </ul>
-      {v.fuoriStagione.length > 0 && <p>Fuori stagione a {MESI[mese - 1]}, un punto in meno ciascuno: {v.fuoriStagione.join(', ')}.</p>}
+      {v.fuoriStagione.length > 0 && <p>Fuori stagione {aMese(mese)}, un punto in meno ciascuno: {v.fuoriStagione.join(', ')}.</p>}
       {v.fuoriElenco.length > 0 && <p className="avviso">Il voto non tiene conto delle aggiunte fuori elenco: {v.fuoriElenco.join(', ')}.</p>}
       <p className="nota">
         Vale per i pasti che pianifichi qui: colazioni, frutta, dolci e cereali integrali non si contano.{mie > 0 && ` Comprende ${mie === 1 ? 'una ricetta tua' : `${mie} ricette tue`}.`}{' '}

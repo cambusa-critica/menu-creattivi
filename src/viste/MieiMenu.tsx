@@ -8,6 +8,7 @@ import { nonAdatti, type Regole } from '../lib/settimana'
 import type { MenuSalvato, Pasto, Personale } from '../lib/tipi'
 import { NonPerCeliaci } from './Glutine'
 import { Icona } from './Icona'
+import { aMese } from './Stagione'
 
 const nPasti = (n: number) => `${n} ${n === 1 ? 'pasto' : 'pasti'}`
 const data = (g: string) => { const [a, m, d] = g.split('-').map(Number); return `${d} ${MESI[m - 1]} ${a}` }
@@ -102,7 +103,7 @@ export function VistaMenu({ menu, attuale, settimana, regole, personali, usa, ri
                   ? <Nome iniziale={m.nome} annulla={() => setScrive('')} conferma={(n) => { rinomina(m, n); setScrive('') }} />
                   : <h2>{m.nome}{inUso && <mark>in uso</mark>}</h2>}
                 <p className="dati">{nPasti(pasti.length)}{m.quando && `, salvato il ${data(m.quando)}`}</p>
-                {(no > 0 || mancanti.length > 0) && <p className="nota">{no > 0 && `A ${MESI[regole.mese - 1]}, per la tua famiglia, ${no === 1 ? 'un piatto non va bene: dalla settimana puoi sostituire solo quello.' : `${no} piatti non vanno bene: dalla settimana puoi sostituire solo quelli.`}`}{mancanti.length > 0 && ` Non ci sono più: ${mancanti.join(', ')}.`}</p>}
+                {(no > 0 || mancanti.length > 0) && <p className="nota">{no > 0 && `${aMese(regole.mese).replace(/^a/, 'A')}, per la tua famiglia, ${no === 1 ? 'un piatto non va bene: dalla settimana puoi sostituire solo quello.' : `${no} piatti non vanno bene: dalla settimana puoi sostituire solo quelli.`}`}{mancanti.length > 0 && ` Non ci sono più: ${mancanti.join(', ')}.`}</p>}
                 <details><summary>Vedi i piatti</summary>
                   <ul>{pasti.map((p) => <li key={`${p.giorno}${p.momento}`}><strong>{GIORNI[p.giorno]}, {p.momento}:</strong> {p.piatti.map((id) => ricetta(id)!.nome).join(', ')}</li>)}</ul>
                 </details>

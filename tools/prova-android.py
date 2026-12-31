@@ -181,7 +181,7 @@ tocca("Valori nutrizionali del giorno")
 controlla(bool(aspetta("Tutta la settimana")), "si aprono i totali nutrizionali")
 foto("6b-totali")
 indietro()
-controlla(davanti() and bool(aspetta("Cosa si mangia")), "«indietro» torna dai totali al menù")
+controlla(davanti() and bool(aspetta("Valori nutrizionali del giorno")), "«indietro» torna dai totali al menù, nello stesso punto")
 # telefono in tema scuro: l'app lo segue e le barre restano leggibili
 adb("shell", "cmd", "uimode", "night", "yes")
 adb("shell", "am", "force-stop", APP)

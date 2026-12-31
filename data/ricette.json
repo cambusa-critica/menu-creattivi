@@ -103,7 +103,7 @@
     "unita": "gr"
    },
    {
-    "nome": "Peperone",
+    "nome": "peperone",
     "dose": 150,
     "unita": "gr"
    },
@@ -113,7 +113,7 @@
     "unita": "gr"
    },
    {
-    "nome": "Pane bianco",
+    "nome": "pane bianco",
     "dose": 13,
     "unita": "gr"
    },
@@ -221,7 +221,7 @@
    "MINESTRA",
    "CEREALI"
   ],
-  "minuti": 60,
+  "minuti": 75,
   "mesi": [
    1,
    2,
@@ -721,7 +721,7 @@
     "unita": "ml"
    },
    {
-    "nome": "ricotta",
+    "nome": "ricotta salata",
     "dose": 5,
     "unita": "gr"
    },
@@ -746,7 +746,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Cuoci la pasta in abbondante acqua salata. Lavare le melanzane e tagliale a rondelle. Scottarle su una griglia oppure in padella con poco olio. Metterle da parte. Ora cuoci i pelati per un normale sugo al pomodoro. Scolare la pasta e condirla col sugo, aggiungiendo le melanzane, l'olio, le foglie di basilico e grattandoci sopra la ricotta salata."
+  "testo": "Cuoci la pasta in abbondante acqua salata. Lavare le melanzane e tagliarle a rondelle. Scottarle su una griglia oppure in padella con poco olio. Metterle da parte. Ora cuoci i pelati per un normale sugo al pomodoro. Scolare la pasta e condirla col sugo, aggiungendo le melanzane, l'olio, le foglie di basilico e grattandoci sopra la ricotta salata."
  },
  {
   "nome": "Pasta alla vesuviana",
@@ -1029,7 +1029,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Pulire e lavare le verdure. Tagliare cipolla,  carote,  zucchine e sedano a cubetti. Soffriggere le verdure in padella e aggiungere il pomodoro. Cuocere per almeno 30 minuti. Cuocere la pasta in abbondante acqua salata. Scolare e condire con il ragù e il basilico fresco e il parmigiano."
+  "testo": "Pulire e lavare le verdure. Tagliare cipolla, carote, zucchine e sedano a cubetti. Soffriggere le verdure in padella e aggiungere il pomodoro. Cuocere per almeno 30 minuti. Cuocere la pasta in abbondante acqua salata. Scolare e condire con il ragù e il basilico fresco e il parmigiano."
  },
  {
   "nome": "Pasta con zucchine",
@@ -1399,11 +1399,6 @@
    {
     "nome": "farina di mais",
     "dose": 80,
-    "unita": "gr"
-   },
-   {
-    "nome": "carote",
-    "dose": 50,
     "unita": "gr"
    },
    {
@@ -1873,7 +1868,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Mondare e tritale la cipolla finemente, quindi soffriggetela in poco olio. Tostare bene il riso (i chicchi devono diventare trasparenti!), poi portarlo a cottura aggiungendo man mano il brodo. A circa metà aggiungere lo zafferano in polvere, se si usano i pistilli (circa 10 a testa) è necessario stemperarli in un po’ di acqua tiepida prima di incorporarli al riso. Mantecare fuori dal fuoco con il parmigiano e il restante olio."
+  "testo": "Mondare e tritare la cipolla finemente, quindi soffriggetela in poco olio. Tostare bene il riso (i chicchi devono diventare trasparenti!), poi portarlo a cottura aggiungendo man mano il brodo. A circa metà aggiungere lo zafferano in polvere, se si usano i pistilli (circa 10 a testa) è necessario stemperarli in un po’ di acqua tiepida prima di incorporarli al riso. Mantecare fuori dal fuoco con il parmigiano e il restante olio."
  },
  {
   "nome": "Risotto verde",
@@ -2013,7 +2008,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Pulire i carciofi togliendo le foglie più dure e le spine. Tenerli a bagno in acqua acidulata con limone per evitare che diventino scuri. Soffriggere con l'olio e l'aglio, i carciofi tagliati a spicchi e il prezzemolo lavato e tritato. Salare e pepare. Quando i carciofi sono appassiti aggiungere il riso: farlo insaporire e aggiungere il brodo vegetale. Mescolare fino a cottura completa. Servire con un po di parmigiano."
+  "testo": "Pulire i carciofi togliendo le foglie più dure e le spine. Tenerli a bagno in acqua acidulata con limone per evitare che diventino scuri. Soffriggere con l'olio e l'aglio, i carciofi tagliati a spicchi e il prezzemolo lavato e tritato. Salare e pepare. Quando i carciofi sono appassiti aggiungere il riso: farlo insaporire e aggiungere il brodo vegetale. Mescolare fino a cottura completa. Servire con un po' di parmigiano."
  },
  {
   "nome": "Risotto con la verza",
@@ -2157,7 +2152,7 @@
     "unita": "spicchio"
    }
   ],
-  "testo": "Arrotolare la fetta di tacchino con all'interno uno spicchio d'aglio e alcune foglie di salvia e rosmarino. Rosolare con un pò d'olio l'arrosto girandolo finché non si colorisce un pò dappertutto. Coprire col coperchio e cuocere a fuoco basso per 30-40 minuti. Se si asciuga troppo aggiungere un po d'acqua."
+  "testo": "Arrotolare la fetta di tacchino con all'interno uno spicchio d'aglio e alcune foglie di salvia e rosmarino. Rosolare con un po' d'olio l'arrosto girandolo finché non si colorisce un po' dappertutto. Coprire col coperchio e cuocere a fuoco basso per 30-40 minuti. Se si asciuga troppo aggiungere un po' d'acqua."
  },
  {
   "nome": "Baccalà con ceci",
@@ -2229,7 +2224,7 @@
     "unita": "ml"
    }
   ],
-  "testo": "Lasciare ammolare i ceci per almeno 12 ore e dopo averli ben lavati farli cuocere in acqua abbondante con uno spicchio d'aglio ed una foglia d'alloro. Salate a cottura quasi terminata. (Naturalmente potete usare anche i ceci secchi, ma dimezzate la dose e metteteli ammolo il giorno prima). Lessare il baccalà in modo blando in acqua per circa 20 minuti. Sminuzzare il baccalà. Soffriggere la cipolla e aggiungere mezzo bicchiere di sugo di pomodoro ottenuto dai pomodori pelati. Aggiungere i ceci e il baccalà, guarnite con il prezzemolo tritato. Irrorare con olio extra vergine di oliva. Buoni anche il giorno dopo se riuscite a conservarli in frigorifero."
+  "testo": "Scolare e sciacquare i ceci, poi scaldarli in poca acqua con uno spicchio d'aglio e una foglia d'alloro. (Si possono usare anche i ceci secchi: dimezzare la dose, metterli in ammollo il giorno prima e lessarli in acqua abbondante finché sono teneri, salando a fine cottura). Lessare il baccalà in modo blando in acqua per circa 20 minuti. Sminuzzare il baccalà. Soffriggere la cipolla e aggiungere mezzo bicchiere di sugo di pomodoro ottenuto dai pomodori pelati. Aggiungere i ceci e il baccalà, guarnite con il prezzemolo tritato. Irrorare con olio extra vergine di oliva. Buoni anche il giorno dopo se riuscite a conservarli in frigorifero."
  },
  {
   "nome": "Caprese",
@@ -2270,7 +2265,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Lava bene i pomodori tagliali a pezzetti. Tagliare a fette la mozzarella. Mescolare pomodori e mozzarella e condire con olio e limone."
+  "testo": "Lava bene i pomodori, tagliali a pezzetti. Tagliare a fette la mozzarella. Mescolare pomodori e mozzarella e condire con olio e sale."
  },
  {
   "nome": "Cotoletta di sogliola",
@@ -2627,11 +2622,12 @@
     "unita": "gr"
    }
   ],
-  "testo": "Mettere a marinare per qualche ora il pesce nel succo di arancia, olio d’oliva e menta ridotta pezzettini. Impanarlo con il pan grattato e disporlo su una teglia antiaderente. Condirlo un po’ del sughero usato per la marinatura e infornarlo a 180° per mezz’ora.",
+  "testo": "Mettere a marinare per qualche ora il pesce nel succo di arancia, olio d’oliva e menta ridotta a pezzettini. Impanarlo con il pan grattato e disporlo su una teglia antiaderente. Condirlo un po’ del sughetto usato per la marinatura e infornarlo a 180° per mezz’ora.",
   "notaStagione": "Quando le arance non sono di stagione, marina il pesce con il succo di limone.",
   "gruppi": [
    "pesce-impanato"
-  ]
+  ],
+  "prima": "Marinare il pesce in frigo per qualche ora."
  },
  {
   "nome": "Frittata",
@@ -2692,7 +2688,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Sbattere le uova con il latte, il parmigiano e un pizzico di sale. Versare il composto in una padella con un filo d'olio e cuocere con coperchio finché non rapprende. Poi girare la frittata e cuocere dall’altro lato."
+  "testo": "Sbattere le uova con il latte, il parmigiano, il prezzemolo tritato e un pizzico di sale. Versare il composto in una padella con un filo d'olio e cuocere con coperchio finché non rapprende. Poi girare la frittata e cuocere dall’altro lato."
  },
  {
   "nome": "Frittata di asparagi",
@@ -3028,7 +3024,7 @@
   "forno": false,
   "ingredienti": [
    {
-    "nome": "fagioli rossi",
+    "nome": "fagioli rossi in scatola",
     "dose": 20,
     "unita": "gr"
    },
@@ -3038,12 +3034,12 @@
     "unita": "gr"
    },
    {
-    "nome": "fagioli borlotti",
+    "nome": "fagioli borlotti in scatola",
     "dose": 20,
     "unita": "gr"
    },
    {
-    "nome": "fave fresche",
+    "nome": "fave surgelate",
     "dose": 50,
     "unita": "gr"
    },
@@ -3401,14 +3397,15 @@
     "unita": "gr"
    }
   ],
-  "testo": "Scongelare il pesce nel frigo il giorno prima. Soffriggere l'aglio nell'olio,  aggiungere il pesce ei pomodorini lavati e tagliati. Cuocere a fuoco vivace per 20 minuti. Salare e aggiungere il prezzemolo.",
+  "testo": "Scongelare il pesce nel frigo il giorno prima. Soffriggere l'aglio nell'olio, aggiungere il pesce e i pomodorini lavati e tagliati. Cuocere a fuoco vivace per 20 minuti. Salare e aggiungere il prezzemolo.",
   "gruppi": [
    "grandi-predatori"
   ],
   "nonPer": [
    "1-3"
   ],
-  "nota": "Il palombo è un piccolo squalo e può contenere molto mercurio: per i bambini e in gravidanza al massimo una porzione da 100 g a settimana."
+  "nota": "Il palombo è un piccolo squalo e può contenere molto mercurio: per i bambini e in gravidanza al massimo una porzione da 100 g a settimana.",
+  "prima": "Scongelare il pesce in frigo dal giorno prima."
  },
  {
   "nome": "Piselli alla salvia",
@@ -3425,7 +3422,7 @@
   "forno": false,
   "ingredienti": [
    {
-    "nome": "piselli in scatola",
+    "nome": "piselli",
     "dose": 150,
     "unita": "gr"
    },
@@ -3750,7 +3747,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Salta le fettine di carne in padella, aggiungi i pelati e l'origano. Lascia addensare un pò il sugo e servi."
+  "testo": "Salta le fettine di carne in padella, aggiungi i pelati e l'origano. Lascia addensare un po' il sugo e servi."
  },
  {
   "nome": "Scaloppine al prezzemolo",
@@ -3796,7 +3793,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Infarina le fettine di carne e cuocile in padella con un po di olio. A cottura completata aggiungi il prezzemolo tritato e aggiusta di sale."
+  "testo": "Infarina le fettine di carne e cuocile in padella con un po' di olio. A cottura completata aggiungi il prezzemolo tritato e aggiusta di sale."
  },
  {
   "nome": "Sformato di ceci",
@@ -4037,7 +4034,7 @@
    },
    {
     "nome": "farina",
-    "dose": 30,
+    "dose": 3,
     "unita": "gr"
    },
    {
@@ -4233,7 +4230,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Mondare i cavolini di Bruxelles e tagliarli in quattro; poi saltarli in padella con un filo d’olio. Mettere in ammollo l’uvetta in acqua tiepida per 10 minuti circa quindi strizzarla e aggiungerla ai cavolini di Bruxelles. Insaporire gli ingredienti con timo fresco, pepe e sale."
+  "testo": "Mondare i cavolini di Bruxelles e tagliarli in quattro; poi saltarli in padella con un filo d’olio e l’aglio. Mettere in ammollo l’uvetta in acqua tiepida per 10 minuti circa quindi strizzarla e aggiungerla ai cavolini di Bruxelles. Insaporire gli ingredienti con timo fresco, pepe e sale."
  },
  {
   "nome": "Caponata",
@@ -4316,7 +4313,7 @@
     "unita": "ml"
    }
   ],
-  "testo": "Pulire tutte le verdure e lavarle. Tagliarle a cubetti. Prima saltare le cipolle, i peperoni e il sedano in padella per 15-20 minuti con 4 cucchiai d'acqua. Tagliare i pomodori freschi e lasciarli scolare a parte. Aggiungere nella padella i capperi, le olive e i pinoli per pochi minuti, poi trasferire tutto in una insalatiera. Ora mettere nella padella le melanzane e rosolare con un po d'olio per qualche minuto Trasferirle nella insalatiera. Aggiungere i pomodori e un goccio di aceto. Lasciare riposare tutto."
+  "testo": "Pulire tutte le verdure e lavarle. Tagliarle a cubetti. Prima saltare le cipolle, i peperoni e il sedano in padella per 15-20 minuti con 4 cucchiai d'acqua. Tagliare i pomodori freschi e lasciarli scolare a parte. Aggiungere nella padella i capperi, le olive e i pinoli per pochi minuti, poi trasferire tutto in una insalatiera. Ora mettere nella padella le melanzane e rosolare con un po' d'olio per qualche minuto. Trasferirle nella insalatiera. Aggiungere i pomodori, il basilico e un goccio di aceto. Lasciare riposare tutto."
  },
  {
   "nome": "Caponata semplice con carote",
@@ -4369,7 +4366,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Lavare bene e mondare tutte le verdure, quindi tagliarle a dadini. Iniziare la cottura facendo soffriggere le carote e le cipolle (non troppo sottili, altrimenti bruciano!); poi proseguire con ordine: peperoni, melanzane e infine le zucchine. Aggiungere un po' di acqua per evitare che le verdure brucino fino a quando sono ormai cotte."
+  "testo": "Lavare bene e mondare tutte le verdure, quindi tagliarle a dadini. Iniziare la cottura facendo soffriggere le carote e le cipolle (non troppo sottili, altrimenti bruciano!); poi proseguire con ordine: prima i peperoni e poi le melanzane. Aggiungere un po' di acqua per evitare che le verdure brucino fino a quando sono ormai cotte."
  },
  {
   "nome": "Carciofi in padella",
@@ -4679,7 +4676,7 @@
     "unita": "qb"
    }
   ],
-  "testo": "Pulire le coste togliendo le foglie esterne, tagliare la parte finale del gambo e separare tutte le foglie tagliandole in due o tre parti. Lavare bene le coste. Mettere a bollire in una capiente pentola dell’acqua salata e quando ha raggiunto il bollore mettere le coste a cuocere per 10 minuti. Strizzare bene le coste e metterle in un piatto. Prendere una padella e fare soffriggere l'olio con l'aglio e il peperoncino ed aggiungere le coste. Regolare di sale e pepe per insaporirle bene. Prima di portare in tavola grattuggiarci sopra un po' di parmigiano. Servire caldo."
+  "testo": "Pulire le coste togliendo le foglie esterne, tagliare la parte finale del gambo e separare tutte le foglie tagliandole in due o tre parti. Lavare bene le coste. Mettere a bollire in una capiente pentola dell’acqua salata e quando ha raggiunto il bollore mettere le coste a cuocere per 10 minuti. Strizzare bene le coste e metterle in un piatto. Prendere una padella e fare soffriggere l'olio con l'aglio e il peperoncino ed aggiungere le coste. Regolare di sale e pepe per insaporirle bene. Prima di portare in tavola grattugiarci sopra un po' di parmigiano. Servire caldo."
  },
  {
   "nome": "Fagiolini alla menta",
@@ -4883,7 +4880,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Lavare bene i finocchi rimuovendo le foglie esterne e le foglie, quindi tagliarli per il lungo finemente. A parte pelare a vivo l'arancia, ovvero eliminare anche la pellicina bianca che riveste gli spicchi, poi farla a pezzettini. Unire arancia e finocchio e condirli con olio, sale e abbondante pepe."
+  "testo": "Lavare bene i finocchi rimuovendo le foglie esterne e i gambi, quindi tagliarli per il lungo finemente. A parte pelare a vivo l'arancia, ovvero eliminare anche la pellicina bianca che riveste gli spicchi, poi farla a pezzettini. Unire arancia e finocchio e condirli con olio, sale e abbondante pepe."
  },
  {
   "nome": "Finocchi al pomodoro",
@@ -4945,7 +4942,7 @@
     "unita": "qb"
    }
   ],
-  "testo": "Pulire e lavare i finocchi, tagliarli a spicchi. Sistemarli in un tegame, salare e bagnare con un bicchiere d’acqua e cuocerli a fuoco moderato per 10 minuti. In un altro tegame mettere i pomodori già pelati con l’olio e cuocere per 10 minuti a fuoco molto basso. Unire i finocchi al pomodoro, aggiungengo sale e pepe. Fare insaporire tutto insieme per altri 5 minuti, versare il latte e cuocere per altri 5 minuti. Unire metà del prezzemolo tritato e mescolare. Aggiungere il resto del prezzemolo prima di servire."
+  "testo": "Pulire e lavare i finocchi, tagliarli a spicchi. Sistemarli in un tegame, salare e bagnare con un bicchiere d’acqua e cuocerli a fuoco moderato per 10 minuti. In un altro tegame mettere i pomodori già pelati con l’olio e cuocere per 10 minuti a fuoco molto basso. Unire i finocchi al pomodoro, aggiungendo sale e pepe. Fare insaporire tutto insieme per altri 5 minuti, versare il latte e cuocere per altri 5 minuti. Unire metà del prezzemolo tritato e mescolare. Aggiungere il resto del prezzemolo prima di servire."
  },
  {
   "nome": "Indivia al forno",
@@ -4953,7 +4950,7 @@
   "etichette": [
    "VERDURA"
   ],
-  "minuti": 30,
+  "minuti": 45,
   "mesi": [
    1,
    2,
@@ -4984,7 +4981,7 @@
     "unita": "ml"
    }
   ],
-  "testo": "Lavare bene i cespi di indivia Belga, eliminare le foglie più esterne e tagliarla in quarti per il lungo. Disporre gli spicchi su una teglia in modo che non siano ben aperti e distanziati tra loro; salare, pepare in abbondanza e fare un giro d'olio. Infornare a 180 gradi per almeno mezz'ora, quando è le foglie di indivia sono ben dorate il vostro contorno è pronto per essere servito.",
+  "testo": "Lavare bene i cespi di indivia belga, eliminare le foglie più esterne e tagliarla in quarti per il lungo. Disporre gli spicchi su una teglia in modo che siano ben aperti e distanziati tra loro; salare, pepare in abbondanza e fare un giro d'olio. Infornare a 180 gradi per almeno mezz'ora, quando le foglie di indivia sono ben dorate il vostro contorno è pronto per essere servito.",
   "gruppi": [
    "radicchio"
   ]
@@ -5501,7 +5498,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Lavare bene i finocchi rimuovendo le foglie esterne e le foglie, quindi tagliarli per il lungo. Pelare carote e cetrioli e farli a striscioline. Preparare il pinzimonio con olio, sale, succo di limone e origano. Gustare le verdure crude nell'intingolo.",
+  "testo": "Lavare bene i finocchi rimuovendo le foglie esterne e i gambi, quindi tagliarli per il lungo. Pelare carote e cetrioli e farli a striscioline. Preparare il pinzimonio con olio, sale, succo di limone e origano. Gustare le verdure crude nell'intingolo.",
   "notaStagione": "Usa le verdure crude di stagione: carote e finocchi d'inverno, carote e cetrioli d'estate."
  },
  {
@@ -5606,7 +5603,7 @@
     "unita": "spicchio"
    }
   ],
-  "testo": "Lavare bene l’insalata e togliere le foglie più esterne. Fare cuocere le foglie per 7 minuti in una pentola con poca acqua bollente salata. Scolare e lasciare raffreddare. Tagliare ogni cespo in 4 parti. Tritare i filetti di acciuga. In un tegame soffriggere l’aglio nell’olio, aggiungere i filetti di acciuga e mescolare finchè non saranno sciolti. Disporre nel tegame l’insalata, cospargere di sale e pepe e lasciare insaporire sul fuoco per 5 minuti. Servire aggiungendo la mentuccia tritata.",
+  "testo": "Lavare bene l’insalata e togliere le foglie più esterne. Fare cuocere le foglie per 7 minuti in una pentola con poca acqua bollente salata. Scolare e lasciare raffreddare. Tagliare ogni cespo in 4 parti. Tritare i filetti di acciuga. In un tegame soffriggere l’aglio nell’olio, aggiungere i filetti di acciuga e mescolare finché non saranno sciolti. Disporre nel tegame l’insalata, cospargere di sale e pepe e lasciare insaporire sul fuoco per 5 minuti. Servire aggiungendo la mentuccia tritata.",
   "gruppi": [
    "radicchio"
   ]
@@ -5779,7 +5776,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Far insaporire l'olio con un spicchio d'aglio, quindi eliminarlo. Quando è ben caldo aggiungere gli spinaci freschi (se usate quelli surgelati, prima di saltarli in padella dovete scongelarli in un po' di acqua) e saltarli. A parte tostare i pinoli e ammollare l'uvetta in acqua tiepida. Quando gli spinaci sono ormai appassiti aggiungervi l'uvetta ben strizzata e i pinoli. Servire ben caldi con una spolverata di parmigiano."
+  "testo": "Far insaporire l'olio con uno spicchio d'aglio, quindi eliminarlo. Quando è ben caldo aggiungere gli spinaci freschi (se usate quelli surgelati, prima di saltarli in padella dovete scongelarli in un po' di acqua) e saltarli. A parte tostare i pinoli e ammollare l'uvetta in acqua tiepida. Quando gli spinaci sono ormai appassiti aggiungervi l'uvetta ben strizzata e i pinoli. Servire ben caldi con una spolverata di parmigiano."
  },
  {
   "nome": "Tortino di porri e patate",
@@ -5788,7 +5785,7 @@
    "VERDURA",
    "PATATE"
   ],
-  "minuti": 60,
+  "minuti": 80,
   "mesi": [
    1,
    2,
@@ -5927,7 +5924,7 @@
    },
    {
     "nome": "sale marino",
-    "dose": 75,
+    "dose": 0.75,
     "unita": "gr"
    }
   ],
@@ -6009,7 +6006,7 @@
     "unita": "gr"
    },
    {
-    "nome": "piselli",
+    "nome": "piselli surgelati",
     "dose": 50,
     "unita": "gr"
    },
@@ -6039,7 +6036,7 @@
     "unita": "gr"
    },
    {
-    "nome": "fave fresche",
+    "nome": "fave surgelate",
     "dose": 20,
     "unita": "gr"
    },
@@ -6059,7 +6056,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Cuoci il cous cous come descritto sulla confezione. Pulisci la verdura e cuoci al vapore o lesse o in padella quelle fresche o surgelate. Al termine aggiungi i ceci e piselli (se erano in scatola). Condisci con l'olio e il sale.  Aggiungi le verdure delicatamente al cous cosa e servi caldo.",
+  "testo": "Cuoci il cous cous come descritto sulla confezione. Pulisci la verdura e cuoci al vapore o lesse o in padella quelle fresche o surgelate. Al termine aggiungi i ceci e piselli (se erano in scatola). Condisci con l'olio e il sale. Aggiungi le verdure delicatamente al cous cous e servi caldo.",
   "notaStagione": "Le verdure possono essere fresche di stagione o surgelate."
  },
  {
@@ -6116,7 +6113,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Cuoci la pasta in abbondante acqua salata. Cuoci i pelati come per un normale sugo. Aggiungi un pò di acqua di cottura alla ricotta in una ciotola, per stemperarla. Scola la pasta e condiscila col sugo e la ricotta e l'olio a crudo."
+  "testo": "Cuoci la pasta in abbondante acqua salata. Cuoci i pelati come per un normale sugo. Aggiungi un po' di acqua di cottura alla ricotta in una ciotola, per stemperarla. Scola la pasta e condiscila col sugo e la ricotta e l'olio a crudo."
  },
  {
   "nome": "Insalata di farro",
@@ -6707,7 +6704,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Preparare il ragù per prima cosa: pulire e lavare le verdure; tagliarle a cubetti. Metterle in padella con un pò d'olio e soffriggere. Aggiungere la carne trita e soffriggere. Unire i pomodori e cuocere per 30-40 minuti a fuoco basso. Cuocere la pasta in abbondante acqua salata. Scolare e condire con il ragù."
+  "testo": "Preparare il ragù per prima cosa: pulire e lavare le verdure; tagliarle a cubetti. Metterle in padella con un po' d'olio e soffriggere. Aggiungere la carne trita e soffriggere. Unire i pomodori e cuocere per 30-40 minuti a fuoco basso. Cuocere la pasta in abbondante acqua salata. Scolare e condire con il ragù."
  },
  {
   "nome": "Pasta al ragù bianco",
@@ -6774,7 +6771,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Soffrigere in un filo d'olio la cipolla tagliata fine, il sedano e le carote. Mettere in padella il macinato di carne, aggiungere il sale e se si vuole un po' di peperoncino. Cuocere la pasta separatamente e una volta scolata ripassarla in pentola insieme al macinato."
+  "testo": "Soffriggere in un filo d'olio la cipolla tagliata fine, il sedano e le carote. Mettere in padella il macinato di carne, aggiungere il sale e se si vuole un po' di peperoncino. Cuocere la pasta separatamente e una volta scolata ripassarla in pentola insieme al macinato."
  },
  {
   "nome": "Pasta ceci e broccoletti",
@@ -6858,7 +6855,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Scolare e sciacquare i ceci in scatola. Fare stufare in una pentola antiaderente con l’aglio, l’alloro e i pomodori per circa 30 minuti. A parte, sbollentare i broccoletti in abbondante acqua salata, scolarli e unirli ai ceci in padella. Nella stessa acqua dove si sono cotti i broccoletti, lessare la pasta e infine condirla con il sugo di ceci e broccoletti, parmigiano e un filo d’olio extravergine d’oliva."
+  "testo": "Scolare e sciacquare i ceci in scatola. Fare stufare in una pentola antiaderente con l’aglio e i pomodori per circa 30 minuti. A parte, sbollentare i broccoletti in abbondante acqua salata, scolarli e unirli ai ceci in padella. Nella stessa acqua dove si sono cotti i broccoletti, lessare la pasta e infine condirla con il sugo di ceci e broccoletti, prezzemolo, basilico, parmigiano e un filo d’olio extravergine d’oliva."
  },
  {
   "nome": "Pasta con cime di rapa e acciughe",
@@ -6934,7 +6931,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Pulire le cime di rapa, togliendo le foglie più grosse e i gambi più duri. Lavare e lessare le cime e saltarle in padella con le acciughe e i pomodorini spezzettati, un pó di olio e aglio. A parte tostare in padella il pane grattugiato finché non prende un po di colore bruno. Cuocere la pasta al dente e unire il soffritto.  Servire con una spruzzata di ricotta grattugiata e pepe."
+  "testo": "Pulire le cime di rapa, togliendo le foglie più grosse e i gambi più duri. Lavare e lessare le cime e saltarle in padella con le acciughe e i pomodorini spezzettati, un po' di olio e aglio. A parte tostare in padella il pane grattugiato finché non prende un po' di colore bruno. Cuocere la pasta al dente e unire il soffritto. Servire con una spruzzata di ricotta grattugiata e pepe."
  },
  {
   "nome": "Pasta e ceci",
@@ -7006,7 +7003,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Tritare finemente la cipolla e farla appassire in poco olio, unire i ceci e un rametto di rosmarino. Aggiungere il brodo vegetale e portare a ebollizione. Unire la pasta, farla cuocere e a fine cottura condire con il restante olio e il parmigiano. Se si ha il tempo di usare ceci secchi (calcolare 30g a persona) è necessario metterli in ammollo i ceci 12/24 ore prima e prima di buttare la pasta bisogna assicurarsi che siano ben cotti. VARIANTE: la pasta si può sostituire con crostini di pane."
+  "testo": "Tritare finemente la cipolla e farla appassire in poco olio, unire i ceci e un rametto di rosmarino. Aggiungere il brodo vegetale e portare a ebollizione. Unire la pasta, farla cuocere e a fine cottura condire con il restante olio e il parmigiano. Se si ha il tempo di usare ceci secchi (calcolare 30g a persona) è necessario mettere in ammollo i ceci 12/24 ore prima e prima di buttare la pasta bisogna assicurarsi che siano ben cotti. VARIANTE: la pasta si può sostituire con crostini di pane."
  },
  {
   "nome": "Pasta e fagioli",
@@ -7160,7 +7157,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Preparare un soffritto di carote, sedano e cipolla a cui unire le lenticchie ben scolate. Quando sono bene insaporite aggiungere la quantità d’acqua sufficiente per cuocere la pasta. Quando è pronta condirla con un filo d’olio, del prezzemolo e il parmigiano. VARIANTE: la pasta si può sostituire con crostini di pane."
+  "testo": "Preparare un soffritto di carote, sedano e cipolla a cui unire i pelati e le lenticchie ben scolate. Quando sono bene insaporite aggiungere la quantità d’acqua sufficiente per cuocere la pasta. Quando è pronta condirla con un filo d’olio, del prezzemolo e il parmigiano. VARIANTE: la pasta si può sostituire con crostini di pane."
  },
  {
   "nome": "Pasta e piselli",
@@ -7441,7 +7438,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Stendere l’impasto per la pizza in una teglia oliata, coprirlo con il pomodoro condito con sale e pepe, quindi infornare. A metà cottura aggiungere la mozzarella tagliata a fettine sottili, insaporire con origano o basilico prima di servire."
+  "testo": "Affettare sottili melanzana, zucchine e peperone e cuocerli in padella o sulla griglia finché sono morbidi. Stendere l’impasto per la pizza in una teglia oliata, coprirlo con il pomodoro condito con sale e pepe, quindi infornare. A metà cottura aggiungere la mozzarella tagliata a fettine sottili e le verdure, insaporire con origano o basilico prima di servire."
  },
  {
   "nome": "Pizzoccheri classici",
@@ -7510,7 +7507,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Portare a ebollizione abbondante acqua salata, quindi versarci verze e patate mondate e tagliate grossolanamente; ripreso il bollore, calare i pizzoccheri. Raggiunta la cottura, scolare il tutto e condire con l’olio aromatizzato con salvia e aglio. Unire il parmigiano grattugiato e il casera fatto a dadini. Si può sostituire la verza con le coste che sono di stagione tutto l’anno. VARIANTE: i pizzoccheri si possono condire con un sugo di pomodoro e parmigiano."
+  "testo": "Portare a ebollizione abbondante acqua salata, quindi versarci verze e patate mondate e tagliate grossolanamente; ripreso il bollore, calare i pizzoccheri. Raggiunta la cottura, scolare il tutto e condire con l’olio aromatizzato con salvia e aglio. Unire il casera fatto a dadini. Si può sostituire la verza con le coste. VARIANTE: i pizzoccheri si possono condire con un sugo di pomodoro e parmigiano."
  },
  {
   "nome": "Pizzoccheri con broccoli e acciughe",
@@ -7648,7 +7645,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Cuocere la polenta secondo le indicazioni sulla confezione. (L’acqua, in genere, è 4 volte il peso della farina). Cuocere la carne in una pentola capiente e rosolare con un po d'olio. Pulire le verdure e tagliarle a pezzi. Aggiungerle alla carne nella pentola. Cuocere a fuoco basso per 40-50 minuti. Togliere la carne dal fuoco, lasciar raffreddare un pò e tagliare a fette. Rimettere le fette nella pentola e insaporire ancora per 10 minuti. Servire con la polenta."
+  "testo": "Cuocere la polenta secondo le indicazioni sulla confezione. (L’acqua, in genere, è 4 volte il peso della farina). Cuocere la carne in una pentola capiente e rosolare con un po' d'olio. Pulire le verdure e tagliarle a pezzi. Aggiungerle alla carne nella pentola. Cuocere a fuoco basso per 40-50 minuti. Togliere la carne dal fuoco, lasciar raffreddare un po' e tagliare a fette. Rimettere le fette nella pentola e insaporire ancora per 10 minuti. Servire con la polenta."
  },
  {
   "nome": "Polenta e spezzatino",
@@ -7715,7 +7712,7 @@
    },
    {
     "nome": "acqua",
-    "dose": 40,
+    "dose": 400,
     "unita": "ml"
    },
    {
@@ -7785,7 +7782,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Cuocere la polenta come descritto sulla confezione, tenendo presente di non farla troppo morbida. (L’acqua, in genere, è 4 volte il peso della farina). Bollire i fagioli con un pò di rosmarino. A parte fare un sugo di pomodoro. A fine cottura incorporare i fagioli nella polenta. Rovesciare la polenta su un tagliere. Tagliare a fette e servire con il sugo di pomodoro."
+  "testo": "Cuocere la polenta come descritto sulla confezione, tenendo presente di non farla troppo morbida. (L’acqua, in genere, è 4 volte il peso della farina). Bollire i fagioli con un po' di rosmarino. A parte fare un sugo di pomodoro. A fine cottura incorporare i fagioli nella polenta. Rovesciare la polenta su un tagliere. Tagliare a fette e servire con il sugo di pomodoro."
  },
  {
   "nome": "Risi e Bisi",
@@ -7808,7 +7805,7 @@
     "unita": "gr"
    },
    {
-    "nome": "piselli in scatola",
+    "nome": "piselli",
     "dose": 150,
     "unita": "gr"
    },
@@ -7848,7 +7845,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Tritare la cipolla e farla appassire in poco olio, aggiungere i piselli e poco brodo vegetale; unire il riso e portarlo a cottura. A fine cottura aggiungere il prezzemolo tritato, l’olio e il parmigiano e lasciare mantecare qualche minuto prima di servire. Variante: RISOTTO CON LEGUMI sostituire ai piselli con altri legumi come fagioli, lenticchie o con un misti di essi."
+  "testo": "Tritare la cipolla e farla appassire in poco olio, aggiungere i piselli (freschi o surgelati) e poco brodo vegetale; unire il riso e portarlo a cottura. A fine cottura aggiungere il prezzemolo tritato, l’olio e il parmigiano e lasciare mantecare qualche minuto prima di servire. Variante: RISOTTO CON LEGUMI sostituire i piselli con altri legumi già cotti, come fagioli, lenticchie o un misto di essi."
  },
  {
   "nome": "Riso e lenticchie",
@@ -9686,7 +9683,7 @@
     "unita": "gr"
    }
   ],
-  "testo": "Sbucciare le melanzane, tagliarle a quadrettoni e cuocerle nella pentola a pressione con un bicchiere d'acqua per 10 minuti da quando fuma, al massimo 15. Far uscire tutto il vapore, aprire e lasciarle scolare e raffreddare per un quarto d'ora. Spostare le melanzane in una ciotola e schiacciarle con una forchetta. Aggiungere le uova, il grana, il pan grattato, il sale e qualche foglia di menta tritata fine al coltello. Con due cucchiai formare delle quenelle e farle scivolare in una padella con qualche millimetro di olio di oliva ben caldo. Cuocerle sui tre lati finché sono dorate e spostarle su un piatto con carta da cucina, ad asciugare. In alternativa, sistemarle su una teglia con carta da forno, aggiungere un filo d'olio e cuocerle a 200°C per 20-25 minuti.",
+  "testo": "Sbucciare le melanzane, tagliarle a quadrettoni e cuocerle nella pentola a pressione con un bicchiere d'acqua per 10 minuti da quando fuma, al massimo 15. Far uscire tutto il vapore, aprire e lasciarle scolare e raffreddare per un quarto d'ora. Spostare le melanzane in una ciotola e schiacciarle con una forchetta. Aggiungere le uova, il parmigiano, il pan grattato, il sale e qualche foglia di menta tritata fine al coltello. Con due cucchiai formare delle quenelle e farle scivolare in una padella con qualche millimetro di olio di oliva ben caldo. Cuocerle sui tre lati finché sono dorate e spostarle su un piatto con carta da cucina, ad asciugare. In alternativa, sistemarle su una teglia con carta da forno, aggiungere un filo d'olio e cuocerle a 200°C per 20-25 minuti.",
   "gruppi": [
    "polpette-verdura"
   ]
@@ -12772,7 +12769,7 @@
     "unita": "qb"
    }
   ],
-  "testo": "Scaldare il forno a 190°C. Tagliare le zucchine a metà per il lungo e scavarle con un cucchiaino, tenendo da parte la polpa. Sbollentare le zucchine scavate per 3-4 minuti in acqua salata, scolarle e asciugarle capovolte. Tritare la polpa e farla asciugare in padella con metà dell'olio per 5 minuti. Mescolarla con le olive, i capperi sciacquati e le noci tritati, il pan grattato e il grana; se si usano le acciughe, tritarle e unirle ora. Assaggiare prima di salare. Riempire le zucchine, irrorare con l'olio rimasto e cuocere 25 minuti, finché sono dorate.",
+  "testo": "Scaldare il forno a 190°C. Tagliare le zucchine a metà per il lungo e scavarle con un cucchiaino, tenendo da parte la polpa. Sbollentare le zucchine scavate per 3-4 minuti in acqua salata, scolarle e asciugarle capovolte. Tritare la polpa e farla asciugare in padella con metà dell'olio per 5 minuti. Mescolarla con le olive, i capperi sciacquati e le noci tritati, il pan grattato e il parmigiano; se si usano le acciughe, tritarle e unirle ora. Assaggiare prima di salare. Riempire le zucchine, irrorare con l'olio rimasto e cuocere 25 minuti, finché sono dorate.",
   "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina."
  },
  {
@@ -12842,7 +12839,7 @@
     "unita": "qb"
    }
   ],
-  "testo": "Tagliare le melanzane a metà per il lungo e svuotarle, lasciando un centimetro di polpa attorno alla buccia. Scottarle in padella con un po' d'olio, un paio di minuti per lato, e metterle da parte. Nella stessa padella cuocere la polpa a dadini per 8-10 minuti, poi lasciarla intiepidire. Mescolarla con la carne trita, il pan grattato, il grana, sale e pepe e riempire le melanzane. In una pentola larga scaldare l'olio rimasto con l'aglio, unire i pelati schiacciati e il basilico e cuocere 10 minuti. Sistemare le melanzane nel sugo con il ripieno verso l'alto, coprire e cuocere a fuoco basso per 35-40 minuti, bagnandole ogni tanto con il sugo.",
+  "testo": "Tagliare le melanzane a metà per il lungo e svuotarle, lasciando un centimetro di polpa attorno alla buccia. Scottarle in padella con un po' d'olio, un paio di minuti per lato, e metterle da parte. Nella stessa padella cuocere la polpa a dadini per 8-10 minuti, poi lasciarla intiepidire. Mescolarla con la carne trita, il pan grattato, il parmigiano, sale e pepe e riempire le melanzane. In una pentola larga scaldare l'olio rimasto con l'aglio, unire i pelati schiacciati e il basilico e cuocere 10 minuti. Sistemare le melanzane nel sugo con il ripieno verso l'alto, coprire e cuocere a fuoco basso per 35-40 minuti, bagnandole ogni tanto con il sugo.",
   "daRivedere": "Ricetta nuova: dosi e tempi ancora da provare in cucina."
  },
  {
@@ -12973,7 +12970,7 @@
     "unita": "qb"
    }
   ],
-  "testo": "Lavare le zucchine e tritarle grossolanamente con il frullatore; se buttano molta acqua, scolarle. Aggiungere la ricotta, il grana, le uova, il pan grattato, sale e pepe e mescolare: l'impasto deve restare morbido ma stare sul cucchiaio, altrimenti aggiungere un po' di pan grattato. Con due cucchiai formare delle quenelle e farle scivolare in una padella con qualche millimetro di olio di oliva ben caldo. Cuocerle sui tre lati finché sono dorate e spostarle su un piatto con carta da cucina, ad asciugare. In alternativa, sistemarle su una teglia con carta da forno, aggiungere un filo d'olio e cuocerle a 200°C per 20-25 minuti.",
+  "testo": "Lavare le zucchine e tritarle grossolanamente con il frullatore; se buttano molta acqua, scolarle. Aggiungere la ricotta, il parmigiano, le uova, il pan grattato, sale e pepe e mescolare: l'impasto deve restare morbido ma stare sul cucchiaio, altrimenti aggiungere un po' di pan grattato. Con due cucchiai formare delle quenelle e farle scivolare in una padella con qualche millimetro di olio di oliva ben caldo. Cuocerle sui tre lati finché sono dorate e spostarle su un piatto con carta da cucina, ad asciugare. In alternativa, sistemarle su una teglia con carta da forno, aggiungere un filo d'olio e cuocerle a 200°C per 20-25 minuti.",
   "gruppi": [
    "polpette-verdura"
   ]

@@ -43,6 +43,9 @@ Console li mette in ordine sparso.
 > IL VOTO DELLA SETTIMANA
 > Un voto da 0 a 100 dice se il menù è equilibrato, secondo le frequenze delle Linee guida per una sana alimentazione del CREA: abbastanza verdura, legumi e pesce, non troppa carne rossa, salumi e formaggi.
 >
+> VALORI NUTRIZIONALI
+> Energia, carboidrati, grassi e proteine di ogni piatto, di ogni giornata e di tutta la settimana. Sono stime dalle tabelle del CREA e dell'USDA: un'informazione, non un consiglio dietetico.
+>
 > OLTRE 200 RICETTE
 > Dai classici di casa a piatti più fantasiosi: dahl di lenticchie, shakshuka, canederli, risotto alla barbabietola, tacos da comporre a tavola. Con ingredienti, preparazione, tempi e che cosa pensare prima, come ammolli e lievitazioni.
 >
@@ -55,7 +58,7 @@ Console li mette in ordine sparso.
 > Il calendario mese per mese, con le ricette da fare con quello che trovi.
 >
 > SEMPLICE E RISPETTOSA
-> Senza pubblicità e senza registrazione. Funziona anche senza connessione. Non raccoglie dati: menù e ricette restano sul telefono.
+> Senza pubblicità e senza registrazione. Funziona anche senza connessione. Ha anche il tema scuro. Non raccoglie dati: menù e ricette restano sul telefono.
 >
 > ALLERGIE E CELIACHIA
 > L'app segnala gli allergeni degli ingredienti e ha un filtro per il glutine, ma ricette e menù NON sono pensati per celiaci né per chi ha allergie: controlla sempre le etichette e, nel dubbio, chiedi al medico. L'app non dà consigli medici.
