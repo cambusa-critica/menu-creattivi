@@ -106,8 +106,7 @@ I pranzi e le cene dei menù salvati con la vecchia versione vengono recuperati 
 - **Sicurezza dei dati**: l'app raccoglie o condivide dati utente? **No**. Con questa risposta le altre domande non compaiono.
 - **App per la salute**: se compare la dichiarazione, l'app dà informazioni su alimentazione e nutrizione, senza funzioni mediche e
   senza raccolta di dati sanitari.
-  Dalla versione dopo la 2.0.0 la scheda della ricetta mostra anche una stima di kcal, carboidrati, grassi e proteine: prima di
-  pubblicarla, ricontrollare questa dichiarazione (voce su nutrizione e gestione del peso). L'app non segue diete né peso.
+  Dichiarata a dicembre 2026 la voce su peso e abitudini alimentari: copre anche i valori nutrizionali della 2.1.0.
 - **App di notizie, governative, finanziarie**: No.
 - **ID pubblicità**: l'app non usa l'ID pubblicità.
 
