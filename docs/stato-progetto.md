@@ -34,7 +34,7 @@ solito si aggiorna da solo dal Play Store.
 
 ## Google Play: piano
 
-- **Identificativo** `menu.creattivi`. Il versionCode si ricava dal `package.json` (2.0.0 → 20000): a ogni rilascio la versione deve aumentare.
+- **Identificativo** `menu.creattivi`. Il versionCode si ricava dal `package.json` (2.0.0 → 20001; il 20000 era di un AAB precedente): a ogni rilascio la versione deve aumentare.
 - **Firma**: da attivare la Firma dell'app di Play, caricando la chiave originale (la stessa di Cambusa Critica). Noi firmiamo solo con la **chiave di
   caricamento**, la stessa di Cambusa Critica. Nessuna chiave va **mai** nel repository. Impronte SHA-256:
   - firma dell'app: `A2:CD:B6:43:40:94:95:9A:CB:1E:C6:38:E6:7B:D8:88:57:0E:3B:54:AB:7F:9D:F6:9F:90:47:C4:C9:73:61:21`;
