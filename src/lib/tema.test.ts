@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest'
 import css from '../stile.css?raw'
-import { scuro } from './tema'
+import { leggiTema, scuro } from './tema'
+
+it('finché non si sceglie, l’app è chiara', () => { expect(leggiTema()).toBe('chiaro') })
 
 it('automatico segue il telefono, le altre scelte no', () => {
   expect([scuro('auto', true), scuro('auto', false)]).toEqual([true, false])

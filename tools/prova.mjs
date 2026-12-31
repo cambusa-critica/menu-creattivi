@@ -204,13 +204,15 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await vai('ricette'); await foto(`${nome}-5-ricette`, false)
   await vai('famiglia'); await js(`document.querySelector('[aria-label="Aggiungi: 1-3 anni"]').click()`); await pausa(); await foto(`${nome}-6-famiglia`)
   await contrasti(`${nome}-6-famiglia`)
-  // aspetto: la scelta vale subito e resta alla riapertura; «Automatico» segue il sistema
+  // aspetto: di partenza chiaro anche se il sistema è scuro; la scelta vale subito e resta alla riapertura; «Automatico» segue il sistema
   const tema = () => js('document.documentElement.dataset.tema')
+  const sistema = async (value) => { await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value }] }); await pausa() }
+  await sistema('dark'); await cdp('Page.reload'); await pausa(900); controlla(await tema() === 'chiaro', `${nome}: di partenza è chiara anche con il sistema scuro`); await sistema('light')
   await clicEsatto('Scuro'); controlla(await tema() === 'scuro' && await js(`getComputedStyle(document.body).backgroundColor`) === 'rgb(23, 17, 11)', `${nome}: si sceglie il tema scuro`)
   await cdp('Page.reload'); await pausa(900); controlla(await tema() === 'scuro' && await js(`[...document.querySelectorAll('.aspetto button')].find(b => b.textContent === 'Scuro').getAttribute('aria-pressed')`) === 'true', `${nome}: il tema scelto resta`)
   await clicEsatto('Automatico'); controlla(await tema() === 'chiaro', `${nome}: «Automatico» torna come il sistema`)
-  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] }); await pausa(); controlla(await tema() === 'scuro', `${nome}: se il sistema diventa scuro, anche l'app`)
-  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] }); await pausa()
+  await sistema('dark'); controlla(await tema() === 'scuro', `${nome}: se il sistema diventa scuro, anche l'app`)
+  await cdp('Page.reload'); await pausa(900); controlla(await tema() === 'scuro', `${nome}: «Automatico» resta alla riapertura`); await sistema('light')
   // senza glutine: il menù già fatto si segnala, poi si ricrea
   const prima = await js(`localStorage.getItem('mc:settimana')`)
   const finto = JSON.parse(prima); finto[0] = { ...finto[0], piatti: ['cous-cous-con-verdure', 'pane-integrale'], fisso: false }; finto[1] = { ...finto[1], piatti: ['ceci-al-curry', 'pasta-al-pomodoro'], fisso: true }

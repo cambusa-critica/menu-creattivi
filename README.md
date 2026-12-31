@@ -36,7 +36,7 @@ o, se lì mancano, il numero (FDC ID) di [FoodData Central, SR Legacy](https://f
 `netto` è la parte che si mangia quando la dose ha buccia, osso o guscio, `pezzo` i grammi di un pezzo. La scheda mostra la porzione di un adulto (o tutta la
 ricetta, se c'è `resa`), arrotondata: è una stima a crudo, senza i «q.b.». La pagina `#valori` (link sotto il voto della settimana) somma pranzi e cene di ogni giorno e della settimana. Un ingrediente nuovo va aggiunto anche lì (`src/lib/nutrienti.test.ts`).
 
-Tema chiaro e scuro (`src/lib/tema.ts`): si sceglie in fondo a «Chi mangia», di partenza segue il telefono. I colori stanno solo nelle variabili in testa a
+Tema chiaro e scuro (`src/lib/tema.ts`): si sceglie in fondo a «Chi mangia», di partenza è chiaro e «Automatico» segue il telefono. I colori stanno solo nelle variabili in testa a
 `src/stile.css`, le stesse nei due blocchi; nell'app Android la finestra dietro la pagina ha i suoi in `values/colors.xml` e `values-night/colors.xml`.
 
 Filtro glutine: le ricette **non sono pensate per celiaci** e l'app lo dice ovunque il filtro è attivo (`src/viste/Glutine.tsx`); di una

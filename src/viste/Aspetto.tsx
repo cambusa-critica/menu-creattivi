@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { leggiTema, scegliTema, type Tema } from '../lib/tema'
 
-const SCELTE: [Tema, string][] = [['auto', 'Automatico'], ['chiaro', 'Chiaro'], ['scuro', 'Scuro']]
+const SCELTE: [Tema, string][] = [['chiaro', 'Chiaro'], ['scuro', 'Scuro'], ['auto', 'Automatico']]
 
 /** Scelta dell'aspetto chiaro o scuro. */
 export function Aspetto() {
