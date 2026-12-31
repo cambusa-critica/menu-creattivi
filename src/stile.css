@@ -2,7 +2,7 @@
   --giallo: #f5b800; --inchiostro: #1c1a17; --grigio: #655a4b; --riga: #efe4d2; --bordo: #dac8ab;
   --verde: #4a6618; --verde-ch: #eaf0d3; --rosso: #ad3418; --rosso-ch: #fde2d4; --viola: #6d2f5b; --viola-ch: #f6e9f1; --sfondo: #fcf3e3;
   /* sfondi e riempimenti: nel tema scuro cambiano in modo diverso dai testi */
-  --carta: #fff; --campo: #fff; --passa: #fff6d6; --avviso: #fff0bd; --velo: rgb(28 26 23 / .55);
+  --carta: #fff; --campo: #fff; --passa: #fff6d6; --avviso: #fff0bd;
   --testata: #f5b800; --testata-passa: #ffd34a; --tenue: #a8987f; --oggi: #fff0bd; --marchio: #1c1a17; --attiva: #1c1a17; --su-attiva: #fff; --su-giallo: #1c1a17;
   --fascia: #f5b800; --su-fascia: #1c1a17; --tasto: #f5b800; --etichetta: #f5b800; --spunta: #1c1a17;
   --pieno: #1c1a17; --su-pieno: #fff; --pieno-passa: #45413a; --pieno-spento: #8b877f; --viola-pieno: #6d2f5b; --rosso-pieno: #ad3418;
@@ -17,7 +17,7 @@
     color-scheme: dark;
     --giallo: #f5b800; --inchiostro: #f3e8d3; --grigio: #bdae97; --riga: #3b3023; --bordo: #5c4a34;
     --verde: #b9d47e; --verde-ch: #303a1a; --rosso: #f7a78c; --rosso-ch: #4a281b; --viola: #e0aacd; --viola-ch: #3b2535; --sfondo: #17110b;
-    --carta: #241b12; --campo: #1a130c; --passa: #33271a; --avviso: #43340f; --velo: rgb(0 0 0 / .65);
+    --carta: #241b12; --campo: #1a130c; --passa: #33271a; --avviso: #43340f;
     --testata: #241a10; --testata-passa: #3a2c1c; --tenue: #8b7b64; --oggi: #3a2d12; --marchio: #f5b800; --attiva: #f5b800; --su-attiva: #1c1a17; --su-giallo: #1c1a17;
     --fascia: #3f2f14; --su-fascia: #f8d67a; --tasto: #6a4f12; --etichetta: #5e4711; --spunta: #f5b800;
     --pieno: #f3e8d3; --su-pieno: #1c1a17; --pieno-passa: #fff8ea; --pieno-spento: #8b8171; --viola-pieno: #8b4576; --rosso-pieno: #b23c20;
@@ -136,7 +136,9 @@ footer { padding-block: 12px 32px; color: var(--grigio); font-size: .83rem; } fo
 mark { background: var(--etichetta); color: inherit; font-size: .75rem; font-weight: 600; padding: 1px 7px; border-radius: 6px; margin-left: 8px; white-space: nowrap; } mark.no { background: var(--rosso-pieno); color: #fff; }
 
 /* finestre: la ricetta al centro; il pasto e il menù salgono dal basso sul telefono */
-dialog { background: var(--carta); border: 0; border-radius: 20px; padding: 0; width: min(600px, calc(100vw - 24px)); inset-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); color: inherit; } dialog::backdrop { background: var(--velo); }
+dialog { background: var(--carta); border: 0; border-radius: 20px; padding: 0; width: min(600px, calc(100vw - 24px)); inset-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); max-height: calc(100dvh - 32px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); color: inherit; }
+/* nero scritto qui: fino a Chrome 121 dietro le finestre le variabili non arrivano, e il velo non si vedrebbe */
+dialog::backdrop { background: black; opacity: .6; }
 .foglio { width: min(460px, 100vw); } .dentro { padding: 16px 16px 20px; display: grid; gap: 12px; } .dentro h2 { font-size: 1.25rem; } .dentro > h3 { margin-top: 4px; } .foglio .piatti { background: var(--sfondo); border-radius: 15px; overflow: hidden; } .foglio .scelte { background: var(--sfondo); } .foglio .tondo { background: var(--sfondo); } .foglio .comandi { margin-inline: -4px; } .foglio .comandi .voce { padding-inline: 8px; border-radius: 10px; } .comandi .tipi { padding: 4px 8px 14px; }
 @media (max-width: 560px) { .foglio { width: 100%; max-width: 100%; margin: auto 0 0; inset-block: auto 0; border-radius: 22px 22px 0 0; max-height: calc(100dvh - 40px - env(safe-area-inset-top, 0px)); } .foglio .dentro { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); } }
 .scheda { padding: 20px 20px 24px; display: grid; gap: 14px; justify-items: start; } .scheda > ul { width: 100%; } .scheda h2 { font-size: 1.4rem; letter-spacing: -.01em; line-height: 1.15; padding-right: 88px; } .dati { margin-top: 4px; } .testa { display: flex; align-items: flex-start; gap: 13px; }
