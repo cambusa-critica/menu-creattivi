@@ -7,6 +7,7 @@ import { scarica } from '../lib/scarica'
 import { nonAdatti, type Regole } from '../lib/settimana'
 import type { MenuSalvato, Pasto, Personale } from '../lib/tipi'
 import { NonPerCeliaci } from './Glutine'
+import { Titolo } from './Comuni'
 import { Icona } from './Icona'
 import { aMese } from './Stagione'
 
@@ -26,27 +27,21 @@ function Nome({ iniziale, conferma, annulla }: { iniziale: string; conferma: (no
 
 export interface Salvataggio { menu: MenuSalvato[]; attuale?: MenuSalvato; salva: (nome: string) => void; aggiorna: () => void }
 
-/** In cima alla settimana: come si chiama il menù, se è salvato, e tutto quello che si può fare con l'intero menù. */
-export function TestataSettimana({ settimana, mese, vuoti, impedito, ricrea, menu, attuale, salva, aggiorna }: Salvataggio & {
+/** Sotto la settimana: se è salvata, e che cosa si può fare con l'intero menù. */
+export function AzioniSettimana({ settimana, mese, vuoti, impedito, ricrea, menu, attuale, salva, aggiorna }: Salvataggio & {
   settimana: Pasto[]; mese: number; vuoti: boolean; /** perché adesso non si può ricreare */ impedito?: ReactNode; ricrea: () => void
 }) {
   const [scrive, setScrive] = useState(false)
   const cambiato = attuale && !uguali(settimana, richiama(attuale).pasti)
   return (
-    <div className="testata-settimana">
-      <div className="riga-titolo">
-        <div>
-          <h2>{attuale?.nome ?? 'La settimana'}</h2>
-          <p className="nota" role="status">{!attuale ? 'Non ancora salvata.' : cambiato ? 'Modificata, modifiche non salvate.' : <>Salvata in <a href="#menu">I miei menù</a>.</>}</p>
-        </div>
-        <div className="azioni">
-          <button className="secondario" disabled={!!impedito} onClick={ricrea}><Icona nome="ricrea" />Ricrea il menù</button>
-          {!attuale && <button className="secondario" aria-expanded={scrive} onClick={() => setScrive(!scrive)}><Icona nome="menu" />Salva menù</button>}
-          {cambiato && <button className="secondario" onClick={aggiorna}><Icona nome="menu" />Salva modifiche</button>}
-          {cambiato && <button className="secondario" aria-expanded={scrive} onClick={() => setScrive(!scrive)}>Salva come nuovo</button>}
-        </div>
+    <div className="azioni-settimana">
+      <div className="azioni due">
+        <button className="secondario" disabled={!!impedito} onClick={ricrea}><Icona nome="ricrea" />Ricrea il menù</button>
+        {!attuale && <button className="secondario" aria-expanded={scrive} onClick={() => setScrive(!scrive)}><Icona nome="menu" />Salva menù</button>}
+        {cambiato && <button className="secondario" onClick={aggiorna}><Icona nome="menu" />Salva modifiche</button>}
       </div>
       {scrive && <Nome iniziale={nomeProposto(mese, menu)} annulla={() => setScrive(false)} conferma={(n) => { salva(n); setScrive(false) }} />}
+      <p className="nota" role="status">{!attuale ? 'Menù non ancora salvato.' : cambiato ? <>Menù modificato, modifiche non salvate. <button className="testo" aria-expanded={scrive} onClick={() => setScrive(!scrive)}>Salva come nuovo</button></> : <>Salvato in <a href="#menu">I miei menù</a>.</>}</p>
       <p className="nota">{impedito ?? <>«Ricrea il menù» cambia tutti i pasti tranne quelli bloccati{vuoti && ', e riempie quelli vuoti'}.</>}</p>
     </div>
   )
@@ -88,9 +83,9 @@ export function VistaMenu({ menu, attuale, settimana, regole, personali, usa, ri
   const usate = new Set(menu.flatMap((m) => m.pasti.flatMap((p) => p.piatti)))
   return (
     <>
-      <div className="titolo"><h1>I miei menù</h1><p>{menu.length ? 'Le settimane che hai messo da parte. Quando ne usi una, dosi e spesa si adattano a chi mangia adesso.' : 'Qui trovi le settimane che metti da parte per rifarle in futuro.'}</p></div>
+      <Titolo da="settimana" titolo="I miei menù"><p>{menu.length ? 'Le settimane che hai messo da parte. Quando ne usi una, dosi e spesa si adattano a chi mangia adesso.' : 'Qui trovi le settimane che metti da parte per rifarle in futuro.'}</p></Titolo>
       {regole.famiglia.senzaGlutine && <NonPerCeliaci />}
-      {!menu.length && <p>Non ne hai ancora salvata nessuna. {settimana.length ? <>Vai alla <a href="#settimana">settimana</a> e premi «Salva menù».</> : <>Prima <a href="#settimana">crea il menù della settimana</a>.</>}</p>}
+      {!menu.length && <p>Non ne hai ancora salvata nessuna. {settimana.length ? <>Vai alla <a href="#settimana">settimana</a> e premi «Salva menù».</> : <>Prima <a href="#oggi">crea il menù della settimana</a>.</>}</p>}
       {menu.length > 0 && (
         <ul className="salvati">
           {menu.map((m) => {

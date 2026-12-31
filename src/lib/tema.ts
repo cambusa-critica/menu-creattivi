@@ -19,7 +19,7 @@ export const scuro = (tema: Tema, sistemaScuro: boolean) => tema === 'scuro' || 
 function applica(tema = leggiTema()) {
   const s = scuro(tema, sistema().matches)
   document.documentElement.dataset.tema = s ? 'scuro' : 'chiaro'
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', s ? '#241a10' : '#f5b800')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', s ? '#17110b' : '#fcf3e3')
   dispatchEvent(new Event(TEMA_CAMBIATO))
 }
 

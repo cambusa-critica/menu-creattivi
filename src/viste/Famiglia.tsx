@@ -1,6 +1,7 @@
 import { FASCE, quanti } from '../lib/famiglia'
 import { Aspetto } from './Aspetto'
 import { NonPerCeliaci } from './Glutine'
+import { Titolo } from './Comuni'
 import { Icona } from './Icona'
 import type { Famiglia, Fascia } from '../lib/tipi'
 
@@ -9,7 +10,7 @@ export function VistaFamiglia({ famiglia, setFamiglia }: { famiglia: Famiglia; s
     setFamiglia({ ...famiglia, persone: { ...famiglia.persone, [id]: Math.min(12, Math.max(0, (famiglia.persone[id] ?? 0) + d)) } })
   return (
     <>
-      <div className="titolo"><h1>Chi mangia?</h1><p>Le dosi si adattano all’età di ciascuno. In tutto: {quanti(famiglia)}.</p></div>
+      <Titolo da="oggi" titolo="Chi mangia"><p>Le dosi si adattano all’età di ciascuno. In tutto: {quanti(famiglia)}.</p></Titolo>
       <ul className="persone">
         {FASCE.map((x) => {
           const n = famiglia.persone[x.id] ?? 0
@@ -23,6 +24,7 @@ export function VistaFamiglia({ famiglia, setFamiglia }: { famiglia: Famiglia; s
           )
         })}
       </ul>
+      <div className="carta scelte-cucina">
       <label className="scelta">
         <input type="checkbox" checked={famiglia.vegetariana} onChange={(e) => setFamiglia({ ...famiglia, vegetariana: e.target.checked })} />
         <Icona nome="verdura" lato={22} />
@@ -33,6 +35,7 @@ export function VistaFamiglia({ famiglia, setFamiglia }: { famiglia: Famiglia; s
         <Icona nome="pane" lato={22} />
         Filtro glutine: solo piatti con ingredienti che non dovrebbero contenerne
       </label>
+      </div>
       {famiglia.senzaGlutine && <NonPerCeliaci />}
       {famiglia.senzaGlutine && (
         <div className="avviso glutine">

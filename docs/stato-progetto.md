@@ -51,8 +51,12 @@ solito si aggiorna da solo dal Play Store.
 - **La 2.0.0 (20001) è stata inviata in produzione su Google Play il 31 dicembre 2026.** Da aggiornare nella scheda dello Store: le schermate (`store/screenshots*`).
 - **Già sul sito, nell'app dalla prossima versione (almeno 2.0.1)**: avviso sulle uova della carbonara, peso senza baccello di fave e piselli nella spesa.
 - **Valori nutrizionali e tema scuro** sono nella 2.0.0 (dal 31 dicembre 2026; gli AAB creati prima non li hanno e non vanno caricati).
-- **Tema chiaro di partenza** (31/12/2026, dopo la 2.0.0): sul sito c'è già, nell'app Android dalla prossima versione. La 2.0.0 segue il telefono finché non si sceglie.
   Valori non trovati: carciofini sott'olio e seitan, che l'app indica come non contati.
+- **Tema chiaro di partenza** (31/12/2026, dopo la 2.0.0): sul sito c'è già, nell'app Android dalla prossima versione. La 2.0.0 segue il telefono finché non si sceglie.
+- **Grafica nuova** (31/12/2026, dopo la 2.0.0; bozze approvate dal proprietario): anche questa è solo sul sito fino alla prossima versione. Regole da
+  mantenere: un solo comando pieno per pagina; quello che si fa con un pasto sta nel pasto (`viste/Pasto.tsx`), quello che si fa con il menù sotto la settimana o
+  in «⋯»; quattro misure di testo in `stile.css`; quattro voci in basso, le altre pagine hanno la freccia per tornare (`DENTRO` in `App.tsx`). «Oggi» guarda il
+  giorno della settimana: il menù non ha date. **Le schermate e il video dello Store sono ancora quelli vecchi**: si rifanno con `tools/` al prossimo rilascio.
 - Provare in cucina le ricette con `daRivedere` in `data/ricette.json` (53). Dosi ancora da confermare: aglio in Fave e erbette, Riso
   basmati con lenticchie gialle.
 - Il sito ha ancora `noindex` (non compare su Google): toglierlo è una decisione del proprietario.

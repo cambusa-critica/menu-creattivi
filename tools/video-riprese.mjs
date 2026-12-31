@@ -39,8 +39,8 @@ const ease = (k) => (k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2)
 
 let fx = +vw * .8, fy = +vh * .75, shown = 0
 const finger = (x, y, scale = 1, opacity = 1) => js(`(() => { let d = document.getElementById('dito');
-  if (!d) { d = document.createElement('div'); d.id = 'dito'; (document.querySelector('dialog[open]') ?? document.body).append(d) }
-  const casa = document.querySelector('dialog[open]') ?? document.body; if (d.parentNode !== casa) casa.append(d)
+  if (!d) { d = document.createElement('div'); d.id = 'dito'; ([...document.querySelectorAll('dialog[open]')].at(-1) ?? document.body).append(d) }
+  const casa = [...document.querySelectorAll('dialog[open]')].at(-1) ?? document.body; if (d.parentNode !== casa) casa.append(d)
   d.style.cssText = 'position:fixed;z-index:9999;pointer-events:none;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;' +
     'background:rgba(173,52,24,.32);border:3px solid rgba(173,52,24,.9);box-shadow:0 3px 10px rgba(0,0,0,.25);box-sizing:border-box;' +
     'left:${x}px;top:${y}px;transform:scale(${scale});opacity:${opacity}' })()`)
@@ -89,30 +89,29 @@ try {
   await js(`localStorage.clear()`)
   await cdp('Page.reload'); await pausa(900)
   await js(scegli('select[aria-label="Mese"]', 5)); await pausa()
-  // i giorni con i loro tempi sono già aperti al primo avvio
   const nav = (nome) => tapEl(`[...document.querySelectorAll('nav a')].find((a) => a.textContent === ${JSON.stringify(nome)})`, nome)
 
   scene('casa'); cam(1); await finger(fx, fy, 1, 0); await hold(1.8)
-  scene('chi'); await nav('Chi mangia'); await hold(.3); cam(1.35, .4); await hold(.4)
+  scene('chi'); await tapEl(`document.querySelector('.scelte a[href="#famiglia"]')`, 'chi mangia'); await hold(.3); cam(1.35, .4); await hold(.4)
   await tapEl(`document.querySelector('[aria-label="Aggiungi: 4-6 anni"]')`, 'un bambino'); await hold(.5)
   await tapEl(`document.querySelector('[aria-label="Aggiungi: Dai 60 anni"]')`, 'un nonno'); await hold(1)
-  scene('quando'); await nav('Settimana'); cam(1.3, .5); await hold(1.3); await scrollBy(200, 1); await hold(.8)
-  await js(casoFisso(SEME)); await tap('Crea il menù')
+  scene('quando'); await nav('Oggi'); await tapEl(`document.querySelector('.scelte a[href="#ritmo"]')`, 'quando cucini'); cam(1.3, .4); await hold(1.8)
+  await nav('Oggi'); cam(1); await js(casoFisso(SEME)); await tap('Crea il menù')
   scene('menu'); cam(1.2, .4); await scrollToY(0, .3); await hold(.8); cam(1.3, .5)
-  await scrollToY(await js(`document.querySelector('.giorni').getBoundingClientRect().top + scrollY - 20`), 1.2); await hold(1); await scrollBy(420, 1.6); await hold(.8)
-  scene('cambia'); await tapEl(`document.querySelectorAll('.pasto')[1].querySelector('li button')`, 'un piatto'); cam(1.2, .4); await hold(1.2)
+  await hold(1.5); await scrollBy(300, 1.6); await hold(.8)
+  scene('cambia'); await tapEl(`document.querySelectorAll('.pasto')[1]`, 'un pasto'); await hold(.8); await tapEl(`document.querySelector('.foglio .piatti button')`, 'un piatto'); cam(1.2, .4); await hold(1.2)
   const giu = async (testo) => { // dentro la ricetta si scorre la finestra, non la pagina
-    const [da, a] = await js(`(() => { const d = document.querySelector('dialog'), b = ${byText('@', 'dialog button')}; return [d.scrollTop, Math.min(d.scrollHeight - d.clientHeight, d.scrollTop + b.getBoundingClientRect().top - ${vh} * .55)] })()`.replace('"@"', JSON.stringify(testo)))
-    for (let k = 1; k <= 36; k++) { await js(`document.querySelector('dialog').scrollTop = ${da + (a - da) * ease(k / 36)}`); await snap(); n++ }
+    const [da, a] = await js(`(() => { const d = [...document.querySelectorAll('dialog')].at(-1), b = ${byText('@', 'dialog button')}; return [d.scrollTop, Math.min(d.scrollHeight - d.clientHeight, d.scrollTop + b.getBoundingClientRect().top - ${vh} * .55)] })()`.replace('"@"', JSON.stringify(testo)))
+    for (let k = 1; k <= 36; k++) { await js(`[...document.querySelectorAll('dialog')].at(-1).scrollTop = ${da + (a - da) * ease(k / 36)}`); await snap(); n++ }
   }
-  await giu('Cambia a caso'); await hold(.5); await tap('Cambia a caso'); await hold(1.4)
+  await giu('Cambia a caso'); await hold(.5); await tap('Cambia a caso'); await hold(1.4); await tapEl(`document.querySelector('.foglio .tondo')`, 'chiudi'); await hold(.3)
   scene('spesa'); await nav('Spesa'); cam(1.35, .45); await hold(1)
   await scrollToY(await js(`document.querySelector('.reparti').getBoundingClientRect().top + scrollY - 90`), 1); await hold(.3)
   for (const k of [0, 1, 2]) { await tapEl(`document.querySelectorAll('.reparti input')[${k}]`, `voce ${k}`, k < 2); await hold(.1) }
   await hold(.5); await scrollBy(420, 1.6); await hold(.9)
   scene('voto'); await nav('Settimana'); await hold(.3); cam(1.3, .5)
   await tapEl(`document.querySelector('.voto summary')`, 'voto'); await scrollToY(await js(`document.querySelector('.voto').getBoundingClientRect().top + scrollY - 60`), .9); await hold(2.2)
-  scene('stagione'); await nav('Ricette'); await hold(.5); await tapEl(`document.querySelector('main a[href="#stagione"]')`, 'di stagione'); cam(1.3, .5); await hold(.8); await scrollBy(330, 1.3); await hold(1.2)
+  scene('stagione'); await nav('Ricette'); await hold(.5); await nav('Oggi'); await tapEl(`document.querySelector('main a[href="#stagione"]')`, 'di stagione'); cam(1.3, .5); await hold(.8); await scrollBy(330, 1.3); await hold(1.2)
 
   await writeFile(join(out, 'timeline.json'), JSON.stringify({ size: [vw * scale, vh * scale], frames, scenes, cams, taps, end: now() }, null, 1))
   console.log(`${frames.length} fotogrammi, ${scenes.length} scene, ${now().toFixed(1)} s → ${out}`)

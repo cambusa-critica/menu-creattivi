@@ -7,6 +7,7 @@ import { APP, impostazioniVecchiaApp } from './lib/nativa'
 import { BOZZA_VUOTA, daBozza, inBozza, inRicetta, leggi, SITO, type Bozza } from './lib/personali'
 import { menuVecchiaApp } from './lib/vecchiaApp'
 import { RITMO_INIZIALE, aggiungiContorno, aggiungiPasto, alternative, cambiaStruttura, mettiPiatto, nonAdatti, preparaSettimana, sostituisciNonAdatti, togliPiatto } from './lib/settimana'
+import { listaSpesa } from './lib/spesa'
 import type { Famiglia, MenuSalvato, Pasto, Personale, Ritmo } from './lib/tipi'
 import { Avvertenze } from './viste/Glutine'
 import { VistaFamiglia } from './viste/Famiglia'
@@ -15,14 +16,20 @@ import { VistaRicette } from './viste/Ricette'
 import { Icona, type Disegno } from './viste/Icona'
 import { SchedaRicetta } from './viste/Scheda'
 import { VistaScrivi } from './viste/Scrivi'
+import { VistaOggi } from './viste/Oggi'
+import { SchedaPasto } from './viste/Pasto'
+import { VistaRitmo } from './viste/Ritmo'
 import { VistaSettimana } from './viste/Settimana'
 import { VistaSpesa } from './viste/Spesa'
 import { VistaStagione } from './viste/Stagione'
 import { VistaValori } from './viste/Valori'
 
-const PAGINE = [['settimana', 'Settimana'], ['menu', 'I miei menù'], ['spesa', 'Spesa'], ['ricette', 'Ricette'], ['famiglia', 'Chi mangia']] as const
-type Pagina = (typeof PAGINE)[number][0] | 'scrivi' | 'stagione' | 'valori'
-const daIndirizzo = (): Pagina => (['scrivi', 'stagione', 'valori'] as const).find((p) => location.hash === `#${p}`) ?? PAGINE.find(([id]) => `#${id}` === location.hash)?.[0] ?? 'settimana'
+/** le voci sempre in vista */
+const PAGINE = [['oggi', 'Oggi'], ['settimana', 'Settimana'], ['spesa', 'Spesa'], ['ricette', 'Ricette']] as const
+/** le altre pagine, e la voce da cui si aprono */
+const DENTRO = { famiglia: 'oggi', ritmo: 'oggi', menu: 'settimana', valori: 'settimana', stagione: 'ricette', scrivi: 'ricette' } as const
+type Pagina = (typeof PAGINE)[number][0] | keyof typeof DENTRO
+const daIndirizzo = (): Pagina => ([...PAGINE.map(([id]) => id), ...(Object.keys(DENTRO) as (keyof typeof DENTRO)[])]).find((p) => location.hash === `#${p}`) ?? 'oggi'
 
 export default function App() {
   const [pagina, setPagina] = useState(daIndirizzo)
@@ -45,9 +52,11 @@ export default function App() {
   const attuale = menu.find((m) => m.id === origine)
   /** piatto aperto; con il pasto, se si arriva dalla settimana; con l'esito, se è appena stato salvato */
   const [aperto, setAperto] = useState<{ id: string; pasto?: Pasto; salvata?: boolean } | null>(null)
+  /** pasto aperto, con quello che si può farne; la ricetta di un suo piatto si apre sopra */
+  const [pastoAperto, setPastoAperto] = useState<Pasto | null>(null)
 
   useEffect(() => {
-    const cambia = () => { setPagina(daIndirizzo()); scrollTo(0, 0) }
+    const cambia = () => { setPagina(daIndirizzo()); setPastoAperto(null); scrollTo(0, 0) }
     addEventListener('hashchange', cambia)
     return () => removeEventListener('hashchange', cambia)
   }, [])
@@ -75,6 +84,7 @@ export default function App() {
     if (settimana.length === 1 && !confirm('È l’ultimo pasto rimasto: se lo togli il menù resta vuoto e non si può annullare. Continuare?')) return
     setTolti((t) => [...t.filter((x) => !stesso(x, via)), via])
     setSettimana((s) => s.filter((p) => !stesso(p, via)))
+    setPastoAperto(null)
   }
   const rimetti = (p: Pasto) => {
     const nuova = aggiungiPasto(settimana, tolti.find((t) => stesso(t, p)) ?? p, regole)
@@ -158,18 +168,23 @@ export default function App() {
     return `Aggiunte: ${aggiunte.length}. Aggiornate: ${cambiate.length}. Già presenti: ${file.length - aggiunte.length - cambiate.length}.`
   }
   const n = quanti(famiglia)
+  const impedito = !n ? <>Prima indica <a href="#famiglia">chi mangia</a>.</> : ritmo.every((g) => g.pranzo === 'no' && g.cena === 'no') ? <>Prima scegli <a href="#ritmo">quando cucini</a>.</> : undefined
+  const crea = () => { setSettimana(preparaSettimana(ritmo, regole, settimana)); setTolti([]); setOrigine(''); setRichiamato(false); location.hash = 'settimana'; scrollTo(0, 0) }
+  const scelte = { famiglia, ritmo, mese, setMese }
+  const pasto = pastoAperto && settimana.find((p) => stesso(p, pastoAperto))
+  const daPrendere = useMemo(() => listaSpesa(settimana, famiglia).filter((v) => !presi.includes(v.chiave)).length, [settimana, famiglia, presi, mieRicette])
 
   return (
     <>
       <header className="testata">
         <div className="largo">
-          <a className="marchio" href="#settimana"><img src="./logo.svg" alt="" width="52" height="52" /><span>Menù CreAttivi</span></a>
+          <a className="marchio" href="#oggi"><img src="./logo.svg" alt="" width="52" height="52" /><span>Menù CreAttivi</span></a>
           <nav aria-label="Pagine">
-            {PAGINE.map(([id, nome]) => <a key={id} href={`#${id}`} aria-current={pagina === id || ((pagina === 'scrivi' || pagina === 'stagione') && id === 'ricette') || (pagina === 'valori' && id === 'settimana') ? 'page' : undefined}><Icona nome={id as Disegno} lato={22} />{nome}</a>)}
+            {PAGINE.map(([id, nome]) => <a key={id} href={`#${id}`} aria-current={pagina === id || (pagina in DENTRO && DENTRO[pagina as keyof typeof DENTRO] === id) ? 'page' : undefined}><Icona nome={id as Disegno} lato={22} />{nome}</a>)}
           </nav>
         </div>
       </header>
-      <main className="largo">
+      <main className={`largo ${pagina}`}>
         {vecchia && !vecchia.letto && (
           <div className="avviso da-sostituire" role="status">
             <p><strong>Abbiamo ritrovato {vecchia.menu === 1 ? 'il menù' : 'i menù'} che avevi salvato</strong> con la versione precedente dell’app: {vecchia.menu === 1 ? 'è' : 'sono'} in «I miei menù», con «(vecchia app)» nel nome. Colazioni, merende e frutta qui non ci sono più.{vecchia.persi > 0 && ` ${vecchia.persi === 1 ? 'Un piatto non c’è' : `${vecchia.persi} piatti non ci sono`} più: controlla i menù.`}</p>
@@ -179,20 +194,17 @@ export default function App() {
             </div>
           </div>
         )}
+        {pagina === 'oggi' && <VistaOggi settimana={settimana} daPrendere={daPrendere} scelte={scelte} impedito={impedito} crea={crea} apri={(id, p) => setAperto({ id, pasto: p })} apriPasto={setPastoAperto} />}
+        {pagina === 'ritmo' && <VistaRitmo ritmo={ritmo} setRitmo={setRitmo} fatta={settimana.length > 0} />}
         {pagina === 'settimana' && (
           <VistaSettimana
-            settimana={settimana} ritmo={ritmo} setRitmo={setRitmo} mese={mese} setMese={setMese} persone={n} vegetariana={famiglia.vegetariana} senzaGlutine={!!famiglia.senzaGlutine}
-            prepara={() => { setSettimana(preparaSettimana(ritmo, regole, settimana)); setTolti([]); setOrigine(''); setRichiamato(false) }}
+            settimana={settimana} scelte={scelte} persone={n} impedito={impedito} crea={crea}
             salvataggio={{ menu, attuale, salva: salvaMenu, aggiorna: () => { scriviMenu(menu.map((m) => (m.id === origine ? { ...m, quando: oggi(), pasti: settimana } : m))); setRichiamato(false) } }}
             avviso={richiamato && attuale && (nonAdatti(settimana, regole).length > 0 || richiama(attuale).mancanti.length > 0) && (
               <DaSostituire settimana={settimana} mancanti={richiama(attuale).mancanti} regole={regole} lascia={() => setRichiamato(false)}
                 sostituisci={() => { const nuova = sostituisciNonAdatti(settimana, regole); setSettimana(nuova); setRichiamato(nonAdatti(nuova, regole).length > 0) }} />
             )}
-            fissa={(p) => setSettimana((s) => s.map((x) => (stesso(x, p) ? { ...x, fisso: !x.fisso } : x)))}
-            togli={togliPasto} tolti={tolti} rimetti={rimetti}
-            struttura={(p, s) => aggiorna(cambiaStruttura(settimana, p, s, regole))}
-            contorno={(p) => aggiorna(aggiungiContorno(settimana, p, regole))}
-            apri={(id, pasto) => setAperto({ id, pasto })}
+            tolti={tolti} rimetti={rimetti} apriPasto={setPastoAperto}
           />
         )}
         {pagina === 'menu' && (
@@ -211,13 +223,20 @@ export default function App() {
         {pagina === 'scrivi' && <VistaScrivi key={bozza.id ?? 'nuova'} bozza={bozza} setBozza={setBozza} salva={salva} svuota={() => { setBozza(BOZZA_VUOTA); location.hash = 'ricette' }} />}
         {pagina === 'famiglia' && <VistaFamiglia famiglia={famiglia} setFamiglia={setFamiglia} />}
       </main>
-      <footer className="largo">
+      {(pagina === 'oggi' || pagina === 'famiglia') && <footer className="largo">
         <Avvertenze />
         Tutto resta su questo dispositivo: niente registrazione, niente pubblicità.{' '}
         <a href="mailto:cambusecritiche.ricette@gmail.com?subject=Men%C3%B9%20CreAttivi">Scrivici cosa ne pensi</a>{' '}
         o guarda il <a href="https://github.com/cambusa-critica/menu-creattivi">codice</a>.{' '}
         <a href={`${SITO}privacy.html`}>Informativa sulla privacy</a>. Versione {__VERSIONE__}.
-      </footer>
+      </footer>}
+      {pasto && (
+        <SchedaPasto pasto={pasto} senzaGlutine={!!famiglia.senzaGlutine} apri={(id, p) => setAperto({ id, pasto: p })} chiudi={() => setPastoAperto(null)}
+          fissa={() => setSettimana((s) => s.map((x) => (stesso(x, pasto) ? { ...x, fisso: !x.fisso } : x)))}
+          struttura={(s) => aggiorna(cambiaStruttura(settimana, pasto, s, regole))}
+          contorno={() => aggiorna(aggiungiContorno(settimana, pasto, regole))}
+          togli={() => togliPasto(pasto)} />
+      )}
       {aperto && (
         <SchedaRicetta key={aperto.id} id={aperto.id} inMenu={menu.filter((m) => m.pasti.some((p) => p.piatti.includes(aperto.id))).length} salvata={aperto.salvata} famiglia={famiglia} chiudi={() => setAperto(null)}
           altre={aperto.pasto ? alternative(settimana, aperto.pasto, aperto.id, regole) : []}

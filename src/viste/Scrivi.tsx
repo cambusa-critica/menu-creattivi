@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Titolo } from './Comuni'
 import { CATEGORIE, INGREDIENTI } from '../lib/dati'
 import { CATEGORIE_MIE, RIGA_VUOTA, UNITA, aResa, daBozza, errori, inElenco, inRicetta, simili, type Bozza } from '../lib/personali'
 import { conStagione, mesiDa, periodo } from '../lib/gruppi'
@@ -37,10 +38,9 @@ export function VistaScrivi({ bozza, setBozza, salva, svuota }: { bozza: Bozza; 
 
   return (
     <>
-      <div className="titolo">
-        <h1>{b.id ? 'Modifica la tua ricetta' : 'Scrivi una ricetta tua'}</h1>
+      <Titolo da="ricette" titolo={b.id ? 'Modifica la ricetta' : 'Scrivi una ricetta'}>
         <p>Resta su questo dispositivo. Se ti va, poi puoi mandarla al team.</p>
-      </div>
+      </Titolo>
       <form className="modulo" noValidate onSubmit={(e) => { e.preventDefault(); setProvato(true); if (!mancano.length) salva(b) }}>
         <label className="intero">Nome<input type="text" maxLength={80} value={b.nome} onChange={(e) => metti({ nome: e.target.value })} /></label>
         <label>Che cos’è

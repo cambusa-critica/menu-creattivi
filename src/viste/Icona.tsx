@@ -2,6 +2,7 @@
 const CIOTOLA = 'M3 12.5h18a9 9 0 0 1-5.5 7.500h-7A9 9 0 0 1 3 12.500Z'
 const DISEGNI = {
   // pagine
+  oggi: { a: 'M4.500 11 12 4.500 19.500 11V20h-15Z', t: 'M10 20v-5h4v5' },
   settimana: { a: 'M4 6h16v14H4Z', t: 'M4 10.500h16M8.500 3.500V7.500M15.500 3.500V7.500M8 14h2M14 14h2M8 17h2' },
   spesa: { a: 'M5 8h14l-1.300 11.200a1 1 0 0 1-1 .8H7.300a1 1 0 0 1-1-.8Z', t: 'M9 11V6.500a3 3 0 0 1 6 0V11' },
   ricette: { a: 'M5 6a2 2 0 0 1 2-2h12v16H7a2 2 0 0 1-2-2Z', t: 'M5 18a2 2 0 0 1 2-2h12M9 8h6M9 11.500h4' },
@@ -32,6 +33,13 @@ const DISEGNI = {
   tempo: { a: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z', t: 'M12 7v5l3 2' },
   forno: { a: 'M4.500 3.500h15a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Z', t: 'M3.500 8.500h17M7 6h.01M10 6h.01M17 6h.01M7 11.500h10V17H7Z' },
   // azioni
+  avanti: { a: '', t: 'M9 5.500 15.500 12 9 18.500' },
+  indietro: { a: '', t: 'M15 5.500 8.500 12l6.500 6.500' },
+  piu: { a: '', t: 'M12 5v14M5 12h14' },
+  altro: { a: '', t: 'M5.500 12h.01M12 12h.01M18.500 12h.01' },
+  cerca: { a: 'M10.500 16.500a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z', t: 'M15 15l5 5' },
+  blocca: { a: 'M6 10.500h12V20H6Z', t: 'M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500' },
+  togli: { a: '', t: 'M6 6l12 12M18 6 6 18' },
   ricrea: { a: '', t: 'M19.500 9A8 8 0 0 0 5 8.500M4.500 4.500V9H9M4.500 15A8 8 0 0 0 19 15.500M19.500 19.500V15H15' },
   modifica: { a: 'M4 20l1-4.500L16.500 4a1.800 1.800 0 0 1 2.500 0l1 1a1.800 1.800 0 0 1 0 2.500L8.500 19Z', t: 'M14.500 6l3.500 3.500' },
   condividi: { a: 'M17.500 8a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5ZM6.500 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5ZM17.500 21a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z', t: 'M8.700 10.700l6.600-3.900M8.700 13.300l6.600 3.900' },
@@ -39,10 +47,10 @@ const DISEGNI = {
 } satisfies Record<string, { a: string; t: string }>
 export type Disegno = keyof typeof DISEGNI
 
-export function Icona({ nome, lato = 20 }: { nome: Disegno; lato?: number }) {
+export function Icona({ nome, lato = 20, tratto = 1.8 }: { nome: Disegno; lato?: number; tratto?: number }) {
   const { a, t } = DISEGNI[nome]
   return (
-    <svg className="icona" viewBox="0 0 24 24" width={lato} height={lato} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className="icona" viewBox="0 0 24 24" width={lato} height={lato} fill="none" stroke="currentColor" strokeWidth={tratto} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {a && <path d={a} fill="currentColor" fillOpacity=".2" />}{t && <path d={t} />}
     </svg>
   )

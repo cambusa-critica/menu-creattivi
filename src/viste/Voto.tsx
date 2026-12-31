@@ -1,6 +1,8 @@
 import { ricetta } from '../lib/dati'
 import type { Pasto } from '../lib/tipi'
 import { MINIMO_PASTI, valuta } from '../lib/voto'
+import { consiglio } from '../lib/parole'
+import { Icona } from './Icona'
 import { aMese } from './Stagione'
 
 const volte = (n: number) => (n === 0 ? 'mai' : n === 1 ? '1 volta' : `${n} volte`)
@@ -13,11 +15,11 @@ export function VotoSettimana({ settimana, vegetariana, mese }: { settimana: Pas
   return (
     <details className="voto">
       <summary>
-        <span className={`numero ${v.voto >= 80 ? 'alto' : v.voto >= 60 ? 'medio' : 'basso'}`}>{v.voto}<small> su 100</small></span>
-        <span><strong>Voto della settimana</strong><br />
-          {daSistemare.length ? daSistemare.map((c) => `${c.problema === 'poco' ? 'poco' : 'troppo'}: ${c.nome.toLowerCase()}`).join(', ') : v.fuoriStagione.length ? 'qualche piatto fuori stagione' : 'ben equilibrata'}</span>
-        <span className="dettagli-voto">Dettagli</span>
+        <span className={`numero ${v.voto >= 80 ? 'alto' : v.voto >= 60 ? 'medio' : 'basso'}`}><span className="solo-voce">Voto della settimana: </span>{v.voto}<span className="solo-voce"> su 100.</span></span>
+        <span className="nome">{!daSistemare.length && v.fuoriStagione.length ? 'Qualche piatto è fuori stagione.' : consiglio(v.criteri)}</span>
+        <Icona nome="avanti" lato={18} tratto={2} />
       </summary>
+      <p><strong>Voto della settimana: {v.voto} su 100</strong></p>
       <ul>
         {v.criteri.map((c) => (
           <li key={c.nome} className={c.problema ? 'manca' : ''}>

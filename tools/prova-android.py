@@ -44,12 +44,13 @@ def schermo():
     raise RuntimeError("schermo non leggibile")
 
 
-def aspetta(testo, sec=25):
+def aspetta(testo, sec=25, ultimo=False):
+    """Dov'è il primo elemento con questo testo, o l'ultimo: le voci in basso vengono dopo la pagina."""
     fine = time.time() + sec
     while time.time() < fine:
-        for t, b, p in schermo():
-            if testo in t and b[2] > b[0] and b[3] > b[1]:
-                return b
+        trovati = [b for t, b, _ in schermo() if testo in t and b[2] > b[0] and b[3] > b[1]]
+        if trovati:
+            return trovati[-1 if ultimo else 0]
         time.sleep(.5)
     return None
 
@@ -86,8 +87,8 @@ def controlla(ok, cosa):
         foto(f"errore-{len(errori)}")
 
 
-def tocca(testo):
-    b = aspetta(testo)
+def tocca(testo, ultimo=False):
+    b = aspetta(testo, ultimo=ultimo)
     if not b:
         controlla(False, f"manca «{testo}»")
         return
@@ -147,7 +148,7 @@ tocca("Vai a «I miei menù»")
 controlla(bool(aspetta("Menù di casa (vecchia app)")), "il vecchio menù è in «I miei menù» con il suo nome")
 foto("2-miei-menu")
 tocca("Usa questo menù")
-controlla(bool(aspetta("Cosa si mangia")), "il vecchio menù si può usare")
+controlla(bool(aspetta("Ricrea il menù") or aspetta("Lascia così") or aspetta("Meglio con")), "il vecchio menù si può usare")
 tocca("Spesa")
 tocca("Condividi quello che manca")
 condivisione("la spesa")
@@ -157,18 +158,27 @@ foto("4-ricette")
 tocca("Scrivi una ricetta")
 controlla(bool(aspetta("Salva la ricetta", 8)) or davanti(), "si apre il modulo delle ricette")
 indietro()
-controlla(davanti() and bool(aspetta("Le ricette")), "«indietro» torna alla pagina di prima")
-tocca("Settimana")
-controlla(bool(aspetta("Cosa si mangia")), "si torna alla settimana")
+controlla(davanti() and bool(aspetta("Piatti unici")), "«indietro» torna alla pagina di prima")
+tocca("Settimana", ultimo=True)
+controlla(bool(aspetta("Altro sul menù")), "si torna alla settimana")
 scorri_e_tocca("Pasta al pomodoro")
-controlla(bool(aspetta("Come si fa")) or bool(aspetta("Chiudi")), "una ricetta si apre")
+controlla(bool(aspetta("Cambia struttura")), "un pasto si apre")
+foto("4b-pasto")
+tocca("Pasta al pomodoro", ultimo=True)
+controlla(bool(aspetta("ingredienti", 2)) or bool(aspetta("Per 3 persone")), "una ricetta si apre sopra il pasto")
 foto("5-ricetta")
 controlla(not any("rivedere" in t for t, _, _ in schermo()), "niente «da rivedere»")
 indietro()
-controlla(davanti() and not aspetta("Chiudi", 2), "«indietro» chiude la ricetta e non l'app")
+controlla(davanti() and bool(aspetta("Cambia struttura")) and not aspetta("Per 3 persone", 2), "«indietro» chiude la ricetta e torna al pasto")
+indietro()
+controlla(davanti() and not aspetta("Cambia struttura", 2), "un altro «indietro» chiude il pasto e non l'app")
 adb("shell", "am", "force-stop", APP)
 avvia()
-controlla(bool(aspetta("Cosa si mangia", 40)) and not aspetta("Abbiamo ritrovato", 3), "alla riapertura l'avviso non torna")
+controlla(bool(aspetta("Lista della spesa", 40)) and not aspetta("Abbiamo ritrovato", 3), "alla riapertura l'avviso non torna")
+foto("5b-oggi")
+tocca("Settimana", ultimo=True)
+tocca("Altro sul menù")
+foto("5c-altro")
 tocca("I miei menù")
 controlla(sum("(vecchia app)" in t for t, _, _ in schermo()) in (1, 2), "il vecchio menù non si raddoppia")
 for _ in range(3):
@@ -179,17 +189,18 @@ barre_leggibili("alla riapertura")
 tocca("Salva tutti in un file")
 condivisione("un file")
 # totali di giornata e settimana
-tocca("Settimana")
-scorri_e_tocca("Valori nutrizionali del giorno")
+tocca("Settimana", ultimo=True)
+tocca("Altro sul menù")
+tocca("Valori nutrizionali")
 controlla(bool(aspetta("Tutta la settimana")), "si aprono i totali nutrizionali")
 foto("6b-totali")
 indietro()
-controlla(davanti() and bool(aspetta("Valori nutrizionali del giorno")), "«indietro» torna dai totali al menù, nello stesso punto")
+controlla(davanti() and bool(aspetta("Altro sul menù")), "«indietro» torna dai totali al menù")
 # telefono in tema scuro: l'app resta chiara, com'è di partenza, e le barre restano leggibili
 adb("shell", "cmd", "uimode", "night", "yes")
 adb("shell", "am", "force-stop", APP)
 avvia()
-controlla(bool(aspetta("Cosa si mangia", 40)), "si apre anche con il telefono in tema scuro")
+controlla(bool(aspetta("Lista della spesa", 40)), "si apre anche con il telefono in tema scuro")
 time.sleep(4)
 foto("7-telefono-scuro")
 barre_leggibili("con l'app chiara su telefono scuro")
@@ -205,7 +216,7 @@ barre_leggibili("con il tema scuro")
 controlla(sfondo() < 60, "si può scegliere il tema scuro")
 adb("shell", "am", "force-stop", APP)
 avvia()
-aspetta("Cosa si mangia", 40)
+aspetta("Lista della spesa", 40)
 time.sleep(4)
 foto("9-scuro-riaperta")
 barre_leggibili("con l'app scura riaperta")

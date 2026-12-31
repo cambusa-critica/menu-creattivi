@@ -47,8 +47,8 @@ export async function avviaApp() {
   addEventListener(TEMA_CAMBIATO, coloraBarre)
   const { App } = await import('@capacitor/app')
   const indietro = ({ canGoBack }: { canGoBack: boolean }) => {
-    // una ricetta aperta si chiude prima di cambiare pagina
-    const aperta = document.querySelector<HTMLDialogElement>('dialog[open]')
+    // quello che è aperto sopra la pagina si chiude prima di cambiarla: prima la ricetta, poi il pasto da cui si è aperta
+    const aperta = [...document.querySelectorAll<HTMLDialogElement>('dialog[open]')].at(-1)
     if (aperta) aperta.close()
     else if (canGoBack) history.back()
     else void App.exitApp()

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ORDINE, listaSpesa, testoSpesa } from '../lib/spesa'
+import { Titolo } from './Comuni'
 import { Icona, type Disegno } from './Icona'
 import { AvvisoGlutine, NonPerCeliaci } from './Glutine'
 import { diStagione } from '../lib/stagione'
@@ -18,7 +19,7 @@ export function VistaSpesa({ mese, settimana, famiglia, presi, setPresi }: {
   const voci = useMemo(() => listaSpesa(settimana, famiglia), [settimana, famiglia])
   const [esito, setEsito] = useState('')
   const mancano = voci.filter((v) => !presi.includes(v.chiave))
-  if (!voci.length) return <div className="titolo"><h1>La spesa</h1><p>La lista si scrive da sola quando <a href="#settimana">crei il menù</a>.</p></div>
+  if (!voci.length) return <Titolo titolo="Spesa"><p>La lista si scrive da sola quando <a href="#oggi">crei il menù</a>.</p></Titolo>
 
   const segna = (k: string) => {
     const attuali = presi.filter((p) => voci.some((v) => v.chiave === p))
@@ -31,9 +32,9 @@ export function VistaSpesa({ mese, settimana, famiglia, presi, setPresi }: {
   }
   return (
     <>
-      <div className="titolo"><h1>La spesa</h1><p>{mancano.length ? `Mancano ${mancano.length} cose su ${voci.length}.` : 'Hai preso tutto.'}</p></div>
+      <Titolo titolo="Spesa"><p>{mancano.length === 1 ? `Manca una cosa su ${voci.length}.` : mancano.length ? `Mancano ${mancano.length} cose su ${voci.length}.` : 'Hai preso tutto.'}</p></Titolo>
       <div className="azioni">
-        <button className="principale" disabled={!mancano.length} onClick={copia}><Icona nome={APP ? 'condividi' : 'copia'} />{APP ? 'Condividi' : 'Copia'} quello che manca</button>
+        <button className="secondario" disabled={!mancano.length} onClick={copia}><Icona nome={APP ? 'condividi' : 'copia'} />{APP ? 'Condividi' : 'Copia'} quello che manca</button>
         <span role="status">{esito}</span>
       </div>
       {famiglia.senzaGlutine && <><NonPerCeliaci /><AvvisoGlutine settimana={settimana} collega /></>}
@@ -41,11 +42,11 @@ export function VistaSpesa({ mese, settimana, famiglia, presi, setPresi }: {
         {ORDINE.map((r) => {
           const qui = voci.filter((v) => v.reparto === r)
           return qui.length > 0 && (
-            <section key={r}><h2><Icona nome={REPARTO[r] ?? 'spesa'} lato={24} />{r}</h2>
+            <section key={r}><h2><Icona nome={REPARTO[r] ?? 'spesa'} lato={20} />{r}</h2>
               <ul>{qui.map((v) => (
                 <li key={v.chiave}><label>
                   <input type="checkbox" checked={presi.includes(v.chiave)} onChange={() => segna(v.chiave)} />
-                  <span><b>{v.nome}</b>{v.scritta && <small className="scritta">Solo con la scritta «senza glutine»</small>}{v.baccello && <small>Peso senza baccello: con il baccello comprane {v.baccello}</small>}{v.per.length <= 4 && v.per[0] !== v.nome && <small>{v.per.join(', ')}</small>}</span><em>{v.quanto}</em>
+                  <span><b>{v.nome}</b>{v.scritta && <small className="scritta">Solo con la scritta «senza glutine»</small>}{v.baccello && <small>Peso senza baccello: con il baccello comprane {v.baccello}</small>}{v.per[0] !== v.nome && <small>{v.per.length <= 2 ? v.per.join(', ') : `Per ${v.per.length} piatti`}</small>}</span><em>{v.quanto}</em>
                 </label></li>
               ))}</ul>
             </section>

@@ -24,22 +24,23 @@ try {
   await js(`localStorage.setItem('mc:famiglia', JSON.stringify({ persone: { adulto: 2, '7-10': 1, '4-6': 1 }, vegetariana: false }))`)
   await cdp('Page.reload'); await pausa(900)
   await js(scegli('select[aria-label="Mese"]', 5)); await pausa()
-  await js(casoFisso(SEME)); await clic('Crea il menù della settimana')
+  await js(casoFisso(SEME)); await clic('Crea il menù')
   await clic('Salva menù'); await clic('Salva')
-  await vai('settimana'); await foto('1-settimana')
-  await inCima('.giorni'); await foto('2-menu')
+  await vai('oggi'); await foto('1-oggi')
+  await vai('settimana'); await foto('2-settimana')
   await vai('famiglia'); await foto('3-chi-mangia')
   await vai('settimana')
-  await js(`[...document.querySelectorAll('.pasto li button')].find(b => b.innerText.includes('Dahl')).click()`); await foto('4-ricetta'); await clic('Chiudi')
+  await js(`[...document.querySelectorAll('.pasto')].find(b => b.innerText.includes('Dahl')).click()`); await pausa(); await js(`[...document.querySelectorAll('.foglio .piatti button')].find(b => b.innerText.includes('Dahl')).click()`); await foto('4-ricetta')
   await vai('spesa'); await js(`[...document.querySelectorAll('.reparti section:first-of-type input')].slice(0, 2).forEach(i => i.click())`); await foto('5-spesa')
   await vai('settimana'); await js(`document.querySelector('.voto').open = true`); await pausa(); await inCima('.voto'); await foto('6-voto')
   await vai('stagione'); await foto('7-stagione')
   await vai('ricette'); await foto('8-ricette')
   // nell'app la nota «da rivedere» non deve comparire da nessuna parte: si aprono tutte le ricette
-  await js(`document.querySelector('.filtri input[type=checkbox]').click()`); await pausa()
-  const aperte = await js(`(async () => { let n = 0; const righe = [...document.querySelectorAll('.ricettario li button')]
+  await clic('Di stagione')
+  const aperte = await js(`(async () => { let n = 0
+    for (const c of document.querySelectorAll('.categorie button')) { c.click(); await new Promise(r => setTimeout(r, 50)); const righe = [...document.querySelectorAll('.ricettario:not(.mie) li button')]
     if (/rivedere/i.test(document.body.innerText)) throw new Error('«da rivedere» nell’elenco')
     for (const b of righe) { b.click(); await new Promise(r => setTimeout(r, 0)); const d = document.querySelector('dialog'); if (!d) throw new Error('ricetta non aperta: ' + b.innerText)
-      if (/rivedere|provare in cucina/i.test(d.innerText)) throw new Error('«da rivedere» in ' + b.innerText); n++; [...d.querySelectorAll('button')].find(x => x.textContent === 'Chiudi').click(); await new Promise(r => setTimeout(r, 0)) } return n })()`)
+      if (/rivedere|provare in cucina/i.test(d.innerText)) throw new Error('«da rivedere» in ' + b.innerText); n++; [...d.querySelectorAll('button')].find(x => x.textContent === 'Chiudi').click(); await new Promise(r => setTimeout(r, 0)) } } return n })()`)
   console.log(`${nome}: nessun «da rivedere» in ${aperte} ricette`)
 } finally { await chiudi() }
