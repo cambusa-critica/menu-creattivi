@@ -95,6 +95,17 @@ def tocca(testo):
     time.sleep(1.5)
 
 
+def scorri_e_tocca(testo):
+    """Scorre finché il testo non è lontano dai bottoni delle pagine, che stanno in basso e lo coprirebbero."""
+    for _ in range(8):
+        b = aspetta(testo, 2)
+        if b and b[3] < 1700:
+            break
+        adb("shell", "input", "swipe", "500", "1500", "500", "1000", "400")
+        time.sleep(1)
+    tocca(testo)
+
+
 def indietro():
     adb("shell", "input", "keyevent", "BACK")
     time.sleep(1.5)
@@ -148,10 +159,8 @@ controlla(bool(aspetta("Salva la ricetta", 8)) or davanti(), "si apre il modulo 
 indietro()
 controlla(davanti() and bool(aspetta("Le ricette")), "«indietro» torna alla pagina di prima")
 tocca("Settimana")
-b = aspetta("Con calma") or aspetta("Voto della settimana") or aspetta("Non ancora")
-adb("shell", "input", "swipe", "500", "1500", "500", "500", "400")
-time.sleep(1.5)
-tocca("Pasta al pomodoro")
+controlla(bool(aspetta("Cosa si mangia")), "si torna alla settimana")
+scorri_e_tocca("Pasta al pomodoro")
 controlla(bool(aspetta("Come si fa")) or bool(aspetta("Chiudi")), "una ricetta si apre")
 foto("5-ricetta")
 controlla(not any("rivedere" in t for t, _, _ in schermo()), "niente «da rivedere»")
@@ -171,13 +180,7 @@ tocca("Salva tutti in un file")
 condivisione("un file")
 # totali di giornata e settimana
 tocca("Settimana")
-for _ in range(6):
-    b = aspetta("Valori nutrizionali del giorno", 2)
-    if b and b[3] < 1700:  # più in basso può essere coperto dai bottoni delle pagine
-        break
-    adb("shell", "input", "swipe", "500", "1500", "500", "1000", "400")
-    time.sleep(1)
-tocca("Valori nutrizionali del giorno")
+scorri_e_tocca("Valori nutrizionali del giorno")
 controlla(bool(aspetta("Tutta la settimana")), "si aprono i totali nutrizionali")
 foto("6b-totali")
 indietro()
