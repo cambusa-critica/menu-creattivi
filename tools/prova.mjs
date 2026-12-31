@@ -70,6 +70,9 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await js(`document.querySelectorAll('.pasto')[1].querySelector('li button').click()`); await pausa()
   controlla(await js(`document.querySelector('dialog').open`), `${nome}: la ricetta si apre`)
   await foto(`${nome}-3-ricetta`, false)
+  controlla(await js(`document.querySelector('dialog .valori') && !document.querySelector('dialog .valori').open`), `${nome}: i valori nutrizionali ci sono, chiusi`)
+  await js(`document.querySelector('dialog .valori summary').click(); document.querySelector('dialog .valori').scrollIntoView({ block: 'center' })`); await pausa(); await foto(`${nome}-3b-valori`, false)
+  controlla(await js(`(() => { const v = document.querySelector('dialog .valori'), d = document.querySelector('dialog'); return /Energia\\s*[\\d.]+ kcal/.test(v.innerText) && ['Carboidrati', 'Grassi', 'Proteine'].every(t => v.innerText.includes(t)) && !v.innerText.includes('NaN') && d.scrollWidth <= d.clientWidth })()`), `${nome}: energia, carboidrati, grassi e proteine, senza sbordare`)
   await clic('Cambia a caso')
   controlla(await js(`document.querySelectorAll('.pasto')[1].querySelector('li button').querySelector('.nome').lastChild.textContent`) !== piatto, `${nome}: il piatto si cambia`)
   // struttura del pasto: si provano tutte sul terzo, poi si toglie e si rimette il contorno
@@ -126,6 +129,8 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await clic('Salva la ricetta')
   controlla(await js(`document.querySelector('dialog h2').textContent`) === 'Ceci e tofu <b>di casa</b>', `${nome}: la ricetta si salva e si apre`)
   controlla(await js(`document.querySelector('dialog').innerText.includes('Allergeni non controllati: Tofu affumicato')`), `${nome}: allergeni non controllati segnalati`)
+  await js(`document.querySelector('dialog .valori').open = true`); controlla(await js(`document.querySelector('dialog .valori .avviso')?.innerText.includes('Non contati: Tofu affumicato')`), `${nome}: i valori dicono quale ingrediente non è contato`)
+  await js(`document.querySelector('dialog .valori').scrollIntoView({ block: 'center' })`); await pausa(); await foto(`${nome}-8c-valori-tua`, false); await js(`document.querySelector('dialog .valori').open = false; document.querySelector('dialog').scrollTop = 0`)
   controlla(await js(`document.querySelector('dialog .salvata')?.innerText.includes('insieme alle altre') && localStorage.getItem('mc:ricette').includes('di casa')`), `${nome}: la scheda dice che la ricetta è salvata, ed è vero`)
   controlla(await js(`document.querySelector('dialog .tua-azioni a').href.startsWith('mailto:')`), `${nome}: si può mandare al team`)
   // menù del sistema finto: sul telefono si usa quello, sul computer le scelte nella scheda

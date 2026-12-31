@@ -1,6 +1,6 @@
 # Stato del progetto e decisioni (per riprendere il lavoro)
 
-Ultimo aggiornamento: 28 dicembre 2026. Come funziona il codice è nel [README](../README.md); qui ci sono app Android, Google Play e cose da fare.
+Ultimo aggiornamento: 31 dicembre 2026. Come funziona il codice è nel [README](../README.md); qui ci sono app Android, Google Play e cose da fare.
 
 ## In breve
 
@@ -48,6 +48,8 @@ solito si aggiorna da solo dal Play Store.
 
 ## Da fare / in sospeso
 
+- **Prossima versione (2.1.0)**: valori nutrizionali nella scheda della ricetta (già sul sito dal 31 dicembre 2026, non nella 2.0.0 per lo Store).
+  Valori non trovati: carciofini sott'olio e seitan, che l'app indica come non contati.
 - Provare in cucina le ricette con `daRivedere` in `data/ricette.json` (53). Dosi ancora da confermare: aglio in Fave e erbette, Riso
   basmati con lenticchie gialle.
 - Il sito ha ancora `noindex` (non compare su Google): toglierlo è una decisione del proprietario.

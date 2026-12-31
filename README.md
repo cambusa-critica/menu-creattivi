@@ -30,6 +30,12 @@ le «aggiunte alla spesa»: va nella lista, non conta nel voto e i suoi allergen
 `data/ingredienti.json` contiene anche ingredienti che le ricette dell'app non usano, per chi scrive le proprie. Per ognuno:
 reparto, allergeni, carne o pesce, gruppo alimentare e mesi di stagione (se manca, tutto l'anno).
 
+Valori nutrizionali (`src/lib/nutrienti.ts`, `data/nutrienti.json`): kcal, carboidrati disponibili, grassi e proteine per 100 g di ogni
+ingrediente, con la fonte: il codice delle [Tabelle di composizione degli alimenti del CREA](https://www.alimentinutrizione.it/tabelle-nutrizionali)
+o, se lì mancano, il numero (FDC ID) di [FoodData Central, SR Legacy](https://fdc.nal.usda.gov/) dell'USDA; `circa` vuol dire che la voce è solo la più simile.
+`netto` è la parte che si mangia quando la dose ha buccia, osso o guscio, `pezzo` i grammi di un pezzo. La scheda mostra la porzione di un adulto (o tutta la
+ricetta, se c'è `resa`), arrotondata: è una stima a crudo, senza i «q.b.». Un ingrediente nuovo va aggiunto anche lì (`src/lib/nutrienti.test.ts`).
+
 Filtro glutine: le ricette **non sono pensate per celiaci** e l'app lo dice ovunque il filtro è attivo (`src/viste/Glutine.tsx`); di una
 ricetta non si scrive mai che è «senza glutine». Il filtro (`problemiGlutine` e `ingredientiPer` in `src/lib/dati.ts`) segue l'[ABC della dieta del celiaco](https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/)
 dell'AIC, letto a dicembre 2026. Negli ingredienti l'allergene `glutine` vuol dire vietato, `senzaGlutine` è la versione che lo sostituisce,

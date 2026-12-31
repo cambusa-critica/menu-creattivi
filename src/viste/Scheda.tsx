@@ -5,6 +5,7 @@ import { conStagione } from '../lib/gruppi'
 import { EMAIL, daCondividere, linkTelegram, linkWhatsApp, mailProposta } from '../lib/personali'
 import { disegno } from '../lib/disegno'
 import { NonPerCeliaci } from './Glutine'
+import { ValoriNutrizionali } from './Valori'
 import { Icona, Quadratino } from './Icona'
 import { APP, condividiTesto } from '../lib/nativa'
 import { scarica } from '../lib/scarica'
@@ -73,6 +74,7 @@ export function SchedaRicetta({ inMenu, id, salvata, famiglia, altre, usate, pas
         {ignoti.length > 0 && <p className="avviso"><strong>Allergeni non controllati:</strong> {ignoti.join(', ')}. L’app non conosce questi ingredienti: leggi l’etichetta.</p>}
         {r.notaStagione && <p className="nota">{r.notaStagione}</p>}
         <p className="nota">{all.length ? `Allergeni negli ingredienti: ${all.join(', ').replaceAll('_', ' ')}.` : ignoti.length ? 'Nessun allergene segnalato negli altri ingredienti.' : 'Nessun allergene segnalato negli ingredienti.'} Controlla sempre le etichette.</p>
+        <ValoriNutrizionali r={r} famiglia={famiglia} />
         {!APP && r.daRivedere && <p className="avviso"><strong>Ricetta da rivedere.</strong> {r.daRivedere}</p>}
         {pasti.length > 0 && !r.resa && r.categoria !== 'pane' && (
           <div className="metti">
