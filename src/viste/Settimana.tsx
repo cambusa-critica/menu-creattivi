@@ -79,6 +79,7 @@ export function VistaSettimana({ settimana, ritmo, setRitmo, mese, setMese, pers
       {senzaGlutine && <NonPerCeliaci />}
       {avviso || (senzaGlutine && <AvvisoGlutine settimana={settimana} />)}
       {settimana.length > 0 && <VotoSettimana settimana={settimana} vegetariana={vegetariana} mese={mese} />}
+      {settimana.length > 0 && <p><a className="con-icona" href="#valori"><Icona nome="piatto" />Valori nutrizionali del giorno e della settimana</a></p>}
 
       {prima.length > 0 && (
         <aside className="prima">

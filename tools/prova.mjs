@@ -42,12 +42,31 @@ const clicEsatto = async (testo) => { await js(`[...document.querySelectorAll('b
 const scrivi = async (sel, testo) => { await js(`document.querySelector(${JSON.stringify(sel)}).focus()`); await cdp('Input.insertText', { text: testo }); await pausa(60) }
 const vai = async (p) => { await js(`location.hash = ${JSON.stringify(p)}`); await pausa() }
 
+// testi con contrasto sotto 4,5:1 (3:1 se grandi), come chiedono le linee guida per l'accessibilità, nel tema chiaro e in quello scuro
+const POCO_CONTRASTO = `(() => {
+  const rgba = (c) => { const m = c.match(/[\\d.]+/g).map(Number); return m.length < 4 ? [...m, 1] : m }
+  const sopra = (a, b) => [0, 1, 2].map((i) => a[i] * a[3] + b[i] * (1 - a[3]))
+  const luce = (c) => { const [r, g, b] = c.map((v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b }
+  const dietro = (e) => { const t = []; for (; e; e = e.parentElement) { const b = rgba(getComputedStyle(e).backgroundColor); t.push(b); if (b[3] === 1) break } return t.reverse().reduce((u, b) => sopra(b, u), [255, 255, 255]) }
+  const male = new Set(), testi = document.createTreeWalker(document.getElementById('root'), 4)
+  while (testi.nextNode()) {
+    const t = testi.currentNode.textContent.trim(), e = testi.currentNode.parentElement
+    if (!t || !e.getClientRects().length || e.closest(':disabled, option, [aria-hidden=true]')) continue
+    const s = getComputedStyle(e), b = dietro(e), [x, y] = [luce(sopra(rgba(s.color), b)), luce(b)].sort((p, q) => q - p), k = (x + .05) / (y + .05), l = parseFloat(s.fontSize)
+    if (k < (l >= 24 || (l >= 18.6 && s.fontWeight >= 700) ? 3 : 4.45)) male.add((e.className || e.tagName) + ' «' + t.slice(0, 25) + '» ' + k.toFixed(2))
+  }
+  return [...male].slice(0, 6).join('; ') })()`
+const contrasti = async (dove) => {
+  for (const tema of ['scuro', 'chiaro']) { await js(`document.documentElement.dataset.tema = '${tema}'`); await pausa(60); const male = await js(POCO_CONTRASTO); if (tema === 'scuro') await foto(`${dove}-scuro`, false); controlla(!male, `${dove}: testi leggibili, tema ${tema} ${male}`) }
+}
+
 await cdp('Runtime.enable'); await cdp('Log.enable'); await cdp('Page.enable')
 for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 900]].filter(([n]) => !process.argv[3] || n === process.argv[3])) {
   await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: nome === 'telefono' })
   await cdp('Page.navigate', { url: base }); await pausa(900)
   await js('localStorage.clear()'); await cdp('Page.navigate', { url: 'about:blank' }); await pausa(); await cdp('Page.navigate', { url: base }); await pausa(900)
   await foto(`${nome}-1-inizio`)
+  await contrasti(`${nome}-1-inizio`)
   await clic('Crea il menù della settimana')
   await js('scrollTo(0, 99999)'); await pausa()
   controlla(await js(nome === 'telefono'
@@ -57,6 +76,16 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   controlla(await js(`document.querySelectorAll('.pasto').length`) === 8, `${nome}: 8 pasti nella settimana iniziale`)
   controlla(await js(`[...document.querySelectorAll('.pasto li')].every(l => l.querySelector('.quadratino svg path')) && document.querySelector('.marchio img').naturalWidth > 0`), `${nome}: ogni piatto ha la sua icona e il logo si vede`)
   await foto(`${nome}-2-settimana`)
+  await contrasti(`${nome}-2-settimana`)
+  // totali di giornata e settimana: si arriva dal menù, i conti tornano, si apre un piatto
+  await js(`document.querySelector('main a[href="#valori"]').click()`); await pausa()
+  const kcal = (sel) => js(`[...document.querySelectorAll(${JSON.stringify(sel)})].map(e => Number(e.textContent.replace(/[^0-9]/g, '')))`)
+  const [settimanaKcal, giorniKcal, piattiKcal] = [await kcal('.valori.totale dl div:first-child dd'), await kcal('.giorni .valori dl div:first-child dd'), await kcal('.giorni .valori .altre small')]
+  const vicino = (a, b, n) => a.length > 0 && Math.abs(a.reduce((x, y) => x + y, 0) - b.reduce((x, y) => x + y, 0)) <= n * 5 + 10
+  controlla(giorniKcal.length === 7 && settimanaKcal[0] > 1500 && vicino(giorniKcal, settimanaKcal, 7) && vicino(piattiKcal, settimanaKcal, piattiKcal.length), `${nome}: piatti, giorni e settimana danno lo stesso totale (${settimanaKcal} kcal)`)
+  controlla(await js('document.documentElement.scrollWidth <= innerWidth') && await js(`document.querySelector('nav a[aria-current]').hash`) === '#settimana', `${nome}: la pagina dei totali non sborda`)
+  await foto(`${nome}-2g-totali`); await contrasti(`${nome}-2g-totali`)
+  await js(`document.querySelector('.giorni .valori .altre button').click()`); await pausa(); controlla(await js(`document.querySelector('dialog').open`), `${nome}: dai totali si apre un piatto`); await clicEsatto('Chiudi'); await vai('settimana')
   await clic('Blocca')
   const tenuto = await js(`document.querySelector('.pasto ul').innerText`)
   if (nome === 'telefono') await cdp('Emulation.setDeviceMetricsOverride', { width: 360, height, deviceScaleFactor: 1, mobile: true }) // anche sui telefoni stretti
@@ -72,6 +101,7 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await foto(`${nome}-3-ricetta`, false)
   controlla(await js(`document.querySelector('dialog .valori') && !document.querySelector('dialog .valori').open`), `${nome}: i valori nutrizionali ci sono, chiusi`)
   await js(`document.querySelector('dialog .valori summary').click(); document.querySelector('dialog .valori').scrollIntoView({ block: 'center' })`); await pausa(); await foto(`${nome}-3b-valori`, false)
+  await contrasti(`${nome}-3b-valori`)
   controlla(await js(`(() => { const v = document.querySelector('dialog .valori'), d = document.querySelector('dialog'); return /Energia\\s*[\\d.]+ kcal/.test(v.innerText) && ['Carboidrati', 'Grassi', 'Proteine'].every(t => v.innerText.includes(t)) && !v.innerText.includes('NaN') && d.scrollWidth <= d.clientWidth })()`), `${nome}: energia, carboidrati, grassi e proteine, senza sbordare`)
   await clic('Cambia a caso')
   controlla(await js(`document.querySelectorAll('.pasto')[1].querySelector('li button').querySelector('.nome').lastChild.textContent`) !== piatto, `${nome}: il piatto si cambia`)
@@ -119,6 +149,7 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await scrivi('[aria-label="Ingrediente 1"]', ' '); await clic('Aggiungi un ingrediente'); await scrivi('[aria-label="Ingrediente 3"]', 'Zucchine')
   controlla(await js(`document.querySelector('.stagione')?.innerText.includes('maggio')`), `${nome}: con le zucchine l'app indica la stagione`)
   await foto(`${nome}-7-scrivi`)
+  await contrasti(`${nome}-7-scrivi`)
   await clic('Aggiungi un ingrediente'); await scrivi('[aria-label="Ingrediente 4"]', 'Arancia'); await scrivi('[aria-label="Quantità 4"]', '1')
   await clic('Aggiungi un ingrediente'); await scrivi('[aria-label="Ingrediente 5"]', 'Asparagi');
   controlla(await js(`document.querySelector('.stagione.avviso')?.innerText.includes('mai di stagione insieme')`), `${nome}: avviso se le stagioni non si incontrano`)
@@ -144,10 +175,11 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   }
   controlla(await js(`[...document.querySelectorAll('.condividi a')].map(a => new URL(a.href).host).join() === 'wa.me,t.me'`), `${nome}: senza menù del sistema si sceglie WhatsApp o Telegram`)
   await js('window.matchMedia = window.vecchio')
-  await foto(`${nome}-8-ricetta-tua`, false); await js(`document.querySelector('dialog .tua-azioni').scrollIntoView({ block: 'end' })`); await pausa(); await foto(`${nome}-8b-proponi`, false)
+  await foto(`${nome}-8-ricetta-tua`, false);  await contrasti(`${nome}-8-ricetta-tua`); await js(`document.querySelector('dialog .tua-azioni').scrollIntoView({ block: 'end' })`); await pausa(); await foto(`${nome}-8b-proponi`, false)
   await clicEsatto('Metti')
   controlla(await js(`document.querySelectorAll('.pasto li.mia').length`) === 1, `${nome}: la ricetta è nella settimana, segnata in viola`)
   await foto(`${nome}-9-settimana-tua`)
+  await contrasti(`${nome}-9-settimana-tua`)
   await vai('spesa'); controlla(await js(`document.querySelector('.reparti').innerText.includes('Tofu affumicato')`), `${nome}: l'ingrediente fuori elenco è nella spesa`)
   await vai('ricette'); await foto(`${nome}-10-ricette-tue`, false); controlla(await js(`document.querySelector('.mie').innerText.includes('Salva tutte in un file')`), `${nome}: le ricette si possono mettere in un file`)
   controlla(await js(`document.querySelectorAll('.ricettario li.mia').length === 1 && document.querySelectorAll('.ricettario li').length > 100`), `${nome}: la ricetta dell'utente è insieme alle altre, in viola`)
@@ -168,8 +200,17 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await js(`document.querySelector('.reparti input').click()`); await pausa()
   controlla(await js(`document.querySelectorAll('.reparti input:checked').length`) === 1, `${nome}: la spunta della spesa funziona`)
   await foto(`${nome}-4-spesa`)
+  await contrasti(`${nome}-4-spesa`)
   await vai('ricette'); await foto(`${nome}-5-ricette`, false)
   await vai('famiglia'); await js(`document.querySelector('[aria-label="Aggiungi: 1-3 anni"]').click()`); await pausa(); await foto(`${nome}-6-famiglia`)
+  await contrasti(`${nome}-6-famiglia`)
+  // aspetto: la scelta vale subito e resta alla riapertura; «Automatico» segue il sistema
+  const tema = () => js('document.documentElement.dataset.tema')
+  await clicEsatto('Scuro'); controlla(await tema() === 'scuro' && await js(`getComputedStyle(document.body).backgroundColor`) === 'rgb(23, 17, 11)', `${nome}: si sceglie il tema scuro`)
+  await cdp('Page.reload'); await pausa(900); controlla(await tema() === 'scuro' && await js(`[...document.querySelectorAll('.aspetto button')].find(b => b.textContent === 'Scuro').getAttribute('aria-pressed')`) === 'true', `${nome}: il tema scelto resta`)
+  await clicEsatto('Automatico'); controlla(await tema() === 'chiaro', `${nome}: «Automatico» torna come il sistema`)
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] }); await pausa(); controlla(await tema() === 'scuro', `${nome}: se il sistema diventa scuro, anche l'app`)
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] }); await pausa()
   // senza glutine: il menù già fatto si segnala, poi si ricrea
   const prima = await js(`localStorage.getItem('mc:settimana')`)
   const finto = JSON.parse(prima); finto[0] = { ...finto[0], piatti: ['cous-cous-con-verdure', 'pane-integrale'], fisso: false }; finto[1] = { ...finto[1], piatti: ['ceci-al-curry', 'pasta-al-pomodoro'], fisso: true }
@@ -179,6 +220,7 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await foto(`${nome}-11-glutine-famiglia`)
   await vai('settimana'); controlla(await js(`document.querySelector('[role=alert]')?.innerText.includes('Cous cous con verdure, Pane integrale') && document.querySelectorAll('mark.no').length >= 2 && [...document.querySelectorAll('.pasto li')].every(l => !/cous|Pane integrale/i.test(l.innerText) || l.querySelector('mark.no'))`), `${nome}: i piatti con glutine già in menù sono segnalati`)
   await foto(`${nome}-12-glutine-avviso`)
+  await contrasti(`${nome}-12-glutine-avviso`)
   await clicEsatto('Ricrea il menù'); controlla(await js(`!document.querySelector('[role=alert]') && !document.querySelector('mark.no')`), `${nome}: ricreando il menù spariscono`)
   await js(`[...document.querySelectorAll('.pasto li button')].find(b => b.textContent.includes('Pasta al pomodoro')).click()`); await pausa()
   controlla(await js(`document.querySelector('dialog .ingredienti').innerText.includes('pasta senza glutine')`), `${nome}: nella ricetta c'è la pasta senza glutine`); await foto(`${nome}-13-glutine-ricetta`, false); await clicEsatto('Chiudi')
@@ -193,6 +235,7 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await js(`document.querySelector('.frutta').scrollIntoView({ block: 'center' })`); await pausa(); await foto(`${nome}-20-frutta-spesa`, false)
   await vai('ricette'); await foto(`${nome}-21-ricette`, false); await vai('settimana'); const meseMenu = await js(`document.querySelector('[aria-label=Mese]').value`)
   await js(`document.querySelector('main a[href="#stagione"]').click()`); await pausa(); await foto(`${nome}-22-stagione`)
+  await contrasti(`${nome}-22-stagione`)
   await js(`(() => { const s = document.querySelector('[aria-label="Mese da vedere"]'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(s, '7'); s.dispatchEvent(new Event('change', { bubbles: true })) })()`); await pausa()
   controlla(await js(`(() => { const t = document.querySelector('.stagioni').innerText; return t.includes('Melanzane') && t.includes('Pesche') && !t.includes('Cavolfiore') && !t.includes('Arance') })()`), `${nome}: a luglio melanzane e pesche, niente cavolfiore e arance`)
   await js(`[...document.querySelectorAll('.prodotti summary')].find(s => s.textContent.includes('Zucchine')).click()`); await pausa(); await js(`[...document.querySelectorAll('.prodotti details[open]')][0].scrollIntoView({ block: 'center' })`); await pausa(); await foto(`${nome}-23-zucchine`, false)
@@ -221,7 +264,7 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await vai('menu'); await clicEsatto('Rinomina'); await cdp('Input.insertText', { text: 'Con i nonni' }); await pausa(); await clicEsatto('Salva'); controlla(await js(`[...document.querySelectorAll('.salvati h2')].some(h => h.innerText.includes('Con i nonni'))`), `${nome}: il menù si rinomina`)
   await clicEsatto('Usa questo menù'); await vai('menu'); await js(`[...document.querySelectorAll('.salvati > li')].find(l => l.innerText.includes('Con i nonni')).querySelector('.testo').click()`); await pausa(); controlla(await js(`document.querySelectorAll('.salvati > li').length`) === 1, `${nome}: il menù si cancella`)
 
-  for (const p of ['settimana', 'menu', 'spesa', 'ricette', 'stagione', 'famiglia']) { await vai(p); controlla(await js('document.documentElement.scrollWidth <= innerWidth'), `${nome}: ${p} non sborda`) }
+  for (const p of ['settimana', 'valori', 'menu', 'spesa', 'ricette', 'stagione', 'famiglia']) { await vai(p); controlla(await js('document.documentElement.scrollWidth <= innerWidth'), `${nome}: ${p} non sborda`) }
   await cdp('Page.reload'); await pausa(900)
   controlla(await js(`localStorage.getItem('mc:settimana')`) === settimana, `${nome}: la settimana resta dopo il riavvio`)
   controlla(await js(`Object.keys(localStorage).every(k => k.startsWith('mc:'))`), `${nome}: si usa solo il prefisso mc:`)

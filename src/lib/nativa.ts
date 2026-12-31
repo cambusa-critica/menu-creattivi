@@ -1,4 +1,5 @@
-import { Capacitor, SystemBars, SystemBarsStyle, type PluginListenerHandle } from '@capacitor/core'
+import { Capacitor, SystemBarType, SystemBars, SystemBarsStyle, type PluginListenerHandle } from '@capacitor/core'
+import { TEMA_CAMBIATO } from './tema'
 
 /** true nella versione compilata per l'app Android (`vite build --mode app`), false nel sito. */
 export const APP = import.meta.env.MODE === 'app'
@@ -28,10 +29,22 @@ export async function condividiFile(nome: string, contenuto: string): Promise<bo
   } catch (e) { return annullata(e) }
 }
 
-/** Avvio dentro l'app: scritte scure nelle barre di sistema (testata gialla, sfondo chiaro) e tasto «indietro». */
+/**
+ * Scritte delle barre di sistema (ora, batteria, tasti) chiare o scure secondo quello che hanno dietro. Con un componente web dalla
+ * versione 140 dietro c'è la pagina, che segue il tema scelto nell'app; con uno precedente la pagina si ferma prima e si vede la
+ * finestra, che segue il tema del telefono (`sfondo_finestra`).
+ */
+function coloraBarre() {
+  const dietroLaPagina = Number(/Chrome\/(\d+)/.exec(navigator.userAgent)?.[1] ?? 0) >= 140
+  const s = dietroLaPagina ? document.documentElement.dataset.tema === 'scuro' : matchMedia('(prefers-color-scheme: dark)').matches
+  for (const bar of [SystemBarType.StatusBar, SystemBarType.NavigationBar]) SystemBars.setStyle({ style: s ? SystemBarsStyle.Dark : SystemBarsStyle.Light, bar }).catch(() => {})
+}
+
+/** Avvio dentro l'app: barre di sistema leggibili nei due temi e tasto «indietro». */
 export async function avviaApp() {
   if (!dentro) return
-  SystemBars.setStyle({ style: SystemBarsStyle.Light }).catch(() => {})
+  coloraBarre()
+  addEventListener(TEMA_CAMBIATO, coloraBarre)
   const { App } = await import('@capacitor/app')
   const indietro = ({ canGoBack }: { canGoBack: boolean }) => {
     // una ricetta aperta si chiude prima di cambiare pagina

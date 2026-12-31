@@ -1,7 +1,7 @@
 import nutrientiJson from '../../data/nutrienti.json'
-import { ingrediente, ingredientiPer } from './dati'
+import { ingrediente, ingredientiPer, ricetta } from './dati'
 import { doseFamiglia } from './famiglia'
-import type { Dose, Famiglia, Ricetta } from './tipi'
+import type { Dose, Famiglia, Pasto, Ricetta } from './tipi'
 
 /** Valori per 100 g di parte edibile, dalle tabelle CREA o, se lì mancano, USDA. */
 export interface Nutrienti {
@@ -61,3 +61,30 @@ const it = (n: number) => n.toLocaleString('it-IT')
 /** Arrotondati, perché sono stime: le kcal alla decina, i grammi all'unità. */
 export const scriviKcal = (n: number) => (n > 0 && n < 5 ? 'meno di 5 kcal' : `${it(n < 20 ? Math.round(n) : Math.round(n / 10) * 10)} kcal`)
 export const scriviGrammi = (n: number) => (n > 0.05 && n < 0.5 ? 'meno di 1 g' : `${it(Math.round(n))} g`)
+
+/** Somma di più piatti. */
+export function somma(tutti: Valori[]): Valori {
+  const t: Valori = { kcal: 0, carboidrati: 0, grassi: 0, proteine: 0, mancano: [], qb: false, qbGrassi: false }
+  for (const v of tutti) {
+    for (const k of ['kcal', 'carboidrati', 'grassi', 'proteine'] as const) t[k] += v[k]
+    t.mancano = [...new Set([...t.mancano, ...v.mancano])]
+    t.qb ||= v.qb
+    t.qbGrassi ||= v.qbGrassi
+  }
+  return t
+}
+
+export interface GiornoValori { giorno: number; pasti: { pasto: Pasto; piatti: { r: Ricetta; valori: Valori }[] }[]; totale: Valori }
+
+/** Una ricetta dell'utente già in menù può diventare un dolce o una base: le dosi sono di tutta la ricetta e di una porzione non si sa. */
+const inMenu = (r: Ricetta, f: Famiglia): Valori => (r.resa ? { ...somma([]), mancano: [r.nome] } : valoriRicetta(r, f))
+
+/** Per ogni giorno con almeno un pasto: i piatti con i loro valori e il totale, per la porzione di un adulto. */
+export function valoriSettimana(settimana: Pasto[], f: Famiglia): GiornoValori[] {
+  return [0, 1, 2, 3, 4, 5, 6].flatMap((giorno) => {
+    const pasti = settimana.filter((p) => p.giorno === giorno)
+      .map((pasto) => ({ pasto, piatti: pasto.piatti.flatMap((id) => { const r = ricetta(id); return r ? [{ r, valori: inMenu(r, f) }] : [] }) }))
+      .filter((p) => p.piatti.length)
+    return pasti.length ? [{ giorno, pasti, totale: somma(pasti.flatMap((p) => p.piatti.map((x) => x.valori))) }] : []
+  })
+}

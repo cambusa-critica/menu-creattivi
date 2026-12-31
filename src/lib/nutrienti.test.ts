@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { INGREDIENTI, RICETTE } from './dati'
 import { FAMIGLIA_INIZIALE } from './famiglia'
-import { nutrienti, scriviGrammi, scriviKcal, valoriRicetta } from './nutrienti'
+import { nutrienti, scriviGrammi, scriviKcal, somma, valoriRicetta, valoriSettimana } from './nutrienti'
 import { inRicetta } from './personali'
 import type { Dose, Personale } from './tipi'
 import json from '../../data/nutrienti.json'
@@ -48,6 +48,23 @@ describe('valori nutrizionali', () => {
     expect(v.kcal).toBeCloseTo(100 * 1.28 + 80 * 3.34, 0)
     expect(v.mancano).toEqual(['Tofu affumicato', 'verza'])
     expect([v.qb, v.qbGrassi]).toEqual([true, true])
+  })
+  it('totali: ogni giorno somma i suoi piatti, la settimana somma i giorni', () => {
+    const g = valoriSettimana([
+      { giorno: 5, momento: 'pranzo', tempo: 'calma', piatti: ['pasta-al-pomodoro', 'insalata-mista'] },
+      { giorno: 5, momento: 'cena', tempo: 'veloce', piatti: ['frittata', 'mia-cancellata'] },
+      { giorno: 0, momento: 'cena', tempo: 'veloce', piatti: ['pasta-al-pomodoro'] },
+      { giorno: 2, momento: 'cena', tempo: 'veloce', piatti: ['mia-cancellata'] },
+    ], FAMIGLIA_INIZIALE)
+    const kcal = (...nomi: string[]) => nomi.reduce((t, n) => t + di(n).kcal, 0)
+    // i giorni senza piatti conosciuti non compaiono
+    expect(g.map((x) => [x.giorno, x.pasti.length])).toEqual([[0, 1], [5, 2]])
+    expect(g[1].totale.kcal).toBeCloseTo(kcal('Pasta al pomodoro', 'Insalata mista', 'Frittata'), 6)
+    expect(somma(g.map((x) => x.totale)).kcal).toBeCloseTo(kcal('Pasta al pomodoro', 'Pasta al pomodoro', 'Insalata mista', 'Frittata'), 6)
+    expect(somma([])).toMatchObject({ kcal: 0, mancano: [] })
+    // le dosi di un dolce sono di tutta la ricetta: non si sommano, e lo si dice
+    const biscotti = RICETTE.find((r) => r.resa === '30 biscotti')!
+    expect(valoriSettimana([{ giorno: 0, momento: 'cena', tempo: 'calma', piatti: [biscotti.id] }], FAMIGLIA_INIZIALE)[0].totale).toMatchObject({ kcal: 0, mancano: [biscotti.nome] })
   })
   it('si scrivono arrotondati', () => {
     expect([scriviKcal(396.4), scriviKcal(3), scriviKcal(17.6), scriviKcal(2345)]).toEqual(['400 kcal', 'meno di 5 kcal', '18 kcal', '2350 kcal'])

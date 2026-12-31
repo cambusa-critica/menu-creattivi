@@ -80,8 +80,9 @@ Menù CreAttivi rinasce! App tutta nuova:
 • lista della spesa per reparto, da condividere
 • voto della settimana secondo le linee guida CREA
 • oltre 200 ricette, e puoi scrivere le tue
-• frutta e verdura di stagione
-I pranzi e le cene dei menù salvati con la vecchia versione vengono recuperati in automatico.
+• valori nutrizionali di piatti, giorni e settimana
+• tema scuro
+Pranzi e cene dei menù salvati con la vecchia versione vengono recuperati.
 </it-IT>
 ```
 
@@ -106,7 +107,7 @@ I pranzi e le cene dei menù salvati con la vecchia versione vengono recuperati 
 - **Sicurezza dei dati**: l'app raccoglie o condivide dati utente? **No**. Con questa risposta le altre domande non compaiono.
 - **App per la salute**: se compare la dichiarazione, l'app dà informazioni su alimentazione e nutrizione, senza funzioni mediche e
   senza raccolta di dati sanitari.
-  Dichiarata a dicembre 2026 la voce su peso e abitudini alimentari: copre anche i valori nutrizionali della 2.1.0.
+  Dichiarata a dicembre 2026 la voce su peso e abitudini alimentari: copre anche i valori nutrizionali.
 - **App di notizie, governative, finanziarie**: No.
 - **ID pubblicità**: l'app non usa l'ID pubblicità.
 

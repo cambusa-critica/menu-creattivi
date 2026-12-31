@@ -1,4 +1,5 @@
 import { FASCE, quanti } from '../lib/famiglia'
+import { Aspetto } from './Aspetto'
 import { NonPerCeliaci } from './Glutine'
 import { Icona } from './Icona'
 import type { Famiglia, Fascia } from '../lib/tipi'
@@ -48,6 +49,7 @@ export function VistaFamiglia({ famiglia, setFamiglia }: { famiglia: Famiglia; s
       )}
       <p className="nota">Le modifiche alle persone aggiornano subito dosi e spesa. Per cambiare i piatti, ricrea il menù.</p>
       {!!famiglia.persone['1-3'] && <p className="nota">Per i più piccoli, sale, consistenza e cibi a rischio di soffocamento (come i pinoli interi) vanno valutati con il pediatra: le ricette non sono pensate per loro.</p>}
+      <Aspetto />
     </>
   )
 }

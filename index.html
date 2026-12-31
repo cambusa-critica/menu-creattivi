@@ -5,6 +5,13 @@
     <link rel="icon" href="./icona.svg?v=2" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#f5b800" />
+    <!-- tema scuro prima di disegnare la pagina, per non far lampeggiare il chiaro (vedi src/lib/tema.ts) -->
+    <script>
+      try {
+        const t = localStorage.getItem('mc:tema')
+        if (t === 'scuro' || (t !== 'chiaro' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.tema = 'scuro'
+      } catch {}
+    </script>
     <meta name="robots" content="noindex" />
     <title>Menù CreAttivi</title>
   </head>

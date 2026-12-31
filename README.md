@@ -34,7 +34,10 @@ Valori nutrizionali (`src/lib/nutrienti.ts`, `data/nutrienti.json`): kcal, carbo
 ingrediente, con la fonte: il codice delle [Tabelle di composizione degli alimenti del CREA](https://www.alimentinutrizione.it/tabelle-nutrizionali)
 o, se lì mancano, il numero (FDC ID) di [FoodData Central, SR Legacy](https://fdc.nal.usda.gov/) dell'USDA; `circa` vuol dire che la voce è solo la più simile.
 `netto` è la parte che si mangia quando la dose ha buccia, osso o guscio, `pezzo` i grammi di un pezzo. La scheda mostra la porzione di un adulto (o tutta la
-ricetta, se c'è `resa`), arrotondata: è una stima a crudo, senza i «q.b.». Un ingrediente nuovo va aggiunto anche lì (`src/lib/nutrienti.test.ts`).
+ricetta, se c'è `resa`), arrotondata: è una stima a crudo, senza i «q.b.». La pagina `#valori` (link sotto il voto della settimana) somma pranzi e cene di ogni giorno e della settimana. Un ingrediente nuovo va aggiunto anche lì (`src/lib/nutrienti.test.ts`).
+
+Tema chiaro e scuro (`src/lib/tema.ts`): si sceglie in fondo a «Chi mangia», di partenza segue il telefono. I colori stanno solo nelle variabili in testa a
+`src/stile.css`, le stesse nei due blocchi; nell'app Android la finestra dietro la pagina ha i suoi in `values/colors.xml` e `values-night/colors.xml`.
 
 Filtro glutine: le ricette **non sono pensate per celiaci** e l'app lo dice ovunque il filtro è attivo (`src/viste/Glutine.tsx`); di una
 ricetta non si scrive mai che è «senza glutine». Il filtro (`problemiGlutine` e `ingredientiPer` in `src/lib/dati.ts`) segue l'[ABC della dieta del celiaco](https://www.celiachia.it/dieta-senza-glutine/labc-della-dieta-del-celiaco/)

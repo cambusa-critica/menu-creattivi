@@ -58,13 +58,25 @@ def foto(nome):
     (USCITA / f"{nome}.png").write_bytes(adb("exec-out", "screencap", "-p"))
 
 
-def barre_chiare(quando):
-    """Le scritte delle barre di sistema sono scure: lo sfondo in alto e in basso deve essere chiaro."""
+def pixel():
     d = adb("exec-out", "screencap")
     w, h = struct.unpack("<II", d[:8])
     inizio = len(d) - w * h * 4
-    punti = [d[inizio + (y * w + 5) * 4:][:3] for y in (20, h - 5)]
-    controlla(all(sum(p) > 380 for p in punti), f"barre di sistema chiare {quando} {[tuple(p) for p in punti]}")
+    return w, h, lambda x, y: tuple(d[inizio + (y * w + x) * 4:][:3])
+
+
+def barre_leggibili(quando):
+    """In alto (ora e batteria) e in basso (riga o tasti di Android) le scritte devono staccare dallo sfondo."""
+    w, h, p = pixel()
+    for dove, righe in (("alto", range(30, 110, 2)), ("basso", range(h - 60, h - 5, 2))):
+        luce = [sum(p(x, y)) / 3 for y in righe for x in range(0, w, 3)]
+        controlla(max(luce) - min(luce) > 80, f"barra in {dove} leggibile {quando} (contrasto {max(luce) - min(luce):.0f})")
+
+
+def sfondo():
+    """Luminosità del bordo sinistro della pagina, a un terzo dell'altezza: lì non ci sono testi."""
+    _, h, p = pixel()
+    return sum(p(4, h // 3)) / 3
 
 
 def controlla(ok, cosa):
@@ -105,6 +117,7 @@ def condivisione(nome):
 
 adb("install", "-r", APK)
 adb("shell", "pm", "clear", APP)
+time.sleep(8)  # Android finisce di cancellare i dati in ritardo e chiuderebbe l'app appena avviata
 Path("/tmp/vecchi.conf").write_text(VECCHI, encoding="utf8")
 adb("push", "/tmp/vecchi.conf", "/data/local/tmp/vecchi.conf")
 adb("shell", f"run-as {APP} mkdir -p 'files/.config/Unknown Organization'")
@@ -116,7 +129,9 @@ if "vecchio" in sys.argv:
     sys.exit(bool(errori))
 controlla(bool(aspetta("Abbiamo ritrovato", 60)), "i menù della vecchia app si ritrovano")
 foto("1-ritrovati")
-barre_chiare("al primo avvio")
+time.sleep(4)  # al primo avvio l'emulatore ridisegna tardi le barre
+barre_leggibili("al primo avvio")
+controlla(sfondo() > 180, "con il telefono in tema chiaro l'app è chiara")
 tocca("Vai a «I miei menù»")
 controlla(bool(aspetta("Menù di casa (vecchia app)")), "il vecchio menù è in «I miei menù» con il suo nome")
 foto("2-miei-menu")
@@ -151,16 +166,46 @@ for _ in range(3):
     adb("shell", "input", "swipe", "500", "1600", "500", "400", "300")
 time.sleep(1)
 foto("6-fondo")
-barre_chiare("alla riapertura")
+barre_leggibili("alla riapertura")
 tocca("Salva tutti in un file")
 condivisione("un file")
-# tema scuro del telefono: le scritte della barra di stato devono restare leggibili (si guarda nella schermata)
+# totali di giornata e settimana
+tocca("Settimana")
+for _ in range(4):
+    if aspetta("Valori nutrizionali del giorno", 2):
+        break
+    adb("shell", "input", "swipe", "500", "1500", "500", "900", "400")
+    time.sleep(1)
+tocca("Valori nutrizionali del giorno")
+controlla(bool(aspetta("Tutta la settimana")), "si aprono i totali nutrizionali")
+foto("6b-totali")
+indietro()
+controlla(davanti() and bool(aspetta("Cosa si mangia")), "«indietro» torna dai totali al menù")
+# telefono in tema scuro: l'app lo segue e le barre restano leggibili
 adb("shell", "cmd", "uimode", "night", "yes")
 adb("shell", "am", "force-stop", APP)
 avvia()
 controlla(bool(aspetta("Cosa si mangia", 40)), "si apre anche con il tema scuro")
+time.sleep(4)
 foto("7-tema-scuro")
-barre_chiare("con il tema scuro")
+barre_leggibili("con il tema scuro")
+controlla(sfondo() < 60, "con il telefono in tema scuro l'app è scura")
+# app chiara su telefono scuro: la scelta vale subito, resta alla riapertura e le barre si leggono
+tocca("Chi mangia")
+for _ in range(4):
+    adb("shell", "input", "swipe", "500", "1600", "500", "400", "300")
+time.sleep(1)
+tocca("Chiaro")
+foto("8-scelta-chiaro")
+barre_leggibili("con l'app chiara su telefono scuro")
+controlla(sfondo() > 180, "si può scegliere il tema chiaro")
+adb("shell", "am", "force-stop", APP)
+avvia()
+aspetta("Cosa si mangia", 40)
+time.sleep(4)
+foto("9-chiaro-riaperta")
+barre_leggibili("con l'app chiara riaperta")
+controlla(sfondo() > 180, "la scelta del tema resta alla riapertura")
 adb("shell", "cmd", "uimode", "night", "no")
 registro = adb("logcat", "-d").decode("utf8", "ignore")
 (USCITA / "registro.txt").write_text(registro)

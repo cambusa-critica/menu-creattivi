@@ -18,10 +18,11 @@ import { VistaScrivi } from './viste/Scrivi'
 import { VistaSettimana } from './viste/Settimana'
 import { VistaSpesa } from './viste/Spesa'
 import { VistaStagione } from './viste/Stagione'
+import { VistaValori } from './viste/Valori'
 
 const PAGINE = [['settimana', 'Settimana'], ['menu', 'I miei menù'], ['spesa', 'Spesa'], ['ricette', 'Ricette'], ['famiglia', 'Chi mangia']] as const
-type Pagina = (typeof PAGINE)[number][0] | 'scrivi' | 'stagione'
-const daIndirizzo = (): Pagina => (['scrivi', 'stagione'] as const).find((p) => location.hash === `#${p}`) ?? PAGINE.find(([id]) => `#${id}` === location.hash)?.[0] ?? 'settimana'
+type Pagina = (typeof PAGINE)[number][0] | 'scrivi' | 'stagione' | 'valori'
+const daIndirizzo = (): Pagina => (['scrivi', 'stagione', 'valori'] as const).find((p) => location.hash === `#${p}`) ?? PAGINE.find(([id]) => `#${id}` === location.hash)?.[0] ?? 'settimana'
 
 export default function App() {
   const [pagina, setPagina] = useState(daIndirizzo)
@@ -164,7 +165,7 @@ export default function App() {
         <div className="largo">
           <a className="marchio" href="#settimana"><img src="./logo.svg" alt="" width="52" height="52" /><span>Menù CreAttivi</span></a>
           <nav aria-label="Pagine">
-            {PAGINE.map(([id, nome]) => <a key={id} href={`#${id}`} aria-current={pagina === id || ((pagina === 'scrivi' || pagina === 'stagione') && id === 'ricette') ? 'page' : undefined}><Icona nome={id as Disegno} lato={22} />{nome}</a>)}
+            {PAGINE.map(([id, nome]) => <a key={id} href={`#${id}`} aria-current={pagina === id || ((pagina === 'scrivi' || pagina === 'stagione') && id === 'ricette') || (pagina === 'valori' && id === 'settimana') ? 'page' : undefined}><Icona nome={id as Disegno} lato={22} />{nome}</a>)}
           </nav>
         </div>
       </header>
@@ -206,6 +207,7 @@ export default function App() {
             riammetti={(id) => setEsclusi((e) => e.filter((x) => x !== id))} apri={(id) => setAperto({ id })} />
         )}
         {pagina === 'stagione' && <VistaStagione regole={regole} apri={(id) => setAperto({ id })} />}
+        {pagina === 'valori' && <VistaValori settimana={settimana} famiglia={famiglia} apri={(id, pasto) => setAperto({ id, pasto })} />}
         {pagina === 'scrivi' && <VistaScrivi key={bozza.id ?? 'nuova'} bozza={bozza} setBozza={setBozza} salva={salva} svuota={() => { setBozza(BOZZA_VUOTA); location.hash = 'ricette' }} />}
         {pagina === 'famiglia' && <VistaFamiglia famiglia={famiglia} setFamiglia={setFamiglia} />}
       </main>
