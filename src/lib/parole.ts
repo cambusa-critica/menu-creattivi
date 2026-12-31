@@ -1,5 +1,12 @@
 import { GIORNI } from './dati'
-import type { Famiglia, Fascia, Ritmo } from './tipi'
+import type { Categoria, Famiglia, Fascia, Ricetta, Ritmo } from './tipi'
+
+/** in che ordine e con che nome si sfogliano le categorie */
+export const SCHEDE: [Categoria, string][] = [['primo', 'Primi'], ['secondo', 'Secondi'], ['contorno', 'Contorni'], ['piatto_unico', 'Piatti unici'], ['base', 'Salse e impasti'], ['dolce', 'Dolci']]
+
+const senzaAccenti = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+/** Tutte le parole cercate sono nel nome o tra gli ingredienti. */
+export const trova = (r: Ricetta, cerca: string) => { const testo = senzaAccenti(`${r.nome} ${r.ingredienti.map((i) => i.nome).join(' ')}`); return senzaAccenti(cerca).split(/\s+/).every((p) => testo.includes(p)) }
 
 const elenco = (voci: string[]) => (voci.length < 2 ? voci.join('') : `${voci.slice(0, -1).join(', ')} e ${voci.at(-1)}`)
 export const maiuscola = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)

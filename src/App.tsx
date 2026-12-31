@@ -231,7 +231,7 @@ export default function App() {
         <a href={`${SITO}privacy.html`}>Informativa sulla privacy</a>. Versione {__VERSIONE__}.
       </footer>}
       {pasto && (
-        <SchedaPasto pasto={pasto} senzaGlutine={!!famiglia.senzaGlutine} apri={(id, p) => setAperto({ id, pasto: p })} chiudi={() => setPastoAperto(null)}
+        <SchedaPasto key={`${pasto.giorno}${pasto.momento}`} pasto={pasto} regole={regole} metti={(id) => setSettimana((s) => s.map((x) => (stesso(x, pasto) ? mettiPiatto(x, id) : x)))} apri={(id, p) => setAperto({ id, pasto: p })} chiudi={() => setPastoAperto(null)}
           fissa={() => setSettimana((s) => s.map((x) => (stesso(x, pasto) ? { ...x, fisso: !x.fisso } : x)))}
           struttura={(s) => aggiorna(cambiaStruttura(settimana, pasto, s, regole))}
           contorno={() => aggiorna(aggiungiContorno(settimana, pasto, regole))}

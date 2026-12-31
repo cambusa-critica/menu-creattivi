@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { FAMIGLIA_INIZIALE } from './famiglia'
-import { chiMangia, consiglio, quandoCucini } from './parole'
+import { RICETTE } from './dati'
+import { chiMangia, consiglio, quandoCucini, trova } from './parole'
 import { RITMO_INIZIALE } from './settimana'
 
 it('dice chi mangia', () => {
@@ -20,4 +21,11 @@ it('dice quando si cucina', () => {
 it('dice che cosa migliorare', () => {
   expect(consiglio([{ nome: 'Pesce' }])).toBe('Ben equilibrata.')
   expect(consiglio([{ nome: 'Salumi', problema: 'troppo' }, { nome: 'Pesce', problema: 'poco' }, { nome: 'Legumi', problema: 'poco' }])).toBe('Meglio con più pesce, più legumi e meno salumi.')
+})
+
+it('cerca nel nome e negli ingredienti, senza badare agli accenti', () => {
+  const trovate = (s: string) => RICETTE.filter((r) => trova(r, s)).map((r) => r.nome)
+  expect(trovate('margherita')).toEqual(['Pizza Margherita'])
+  expect(trovate('PIZZA carciofi')).toContain('Pizza ai carciofi')
+  expect(trovate('')).toHaveLength(RICETTE.length)
 })

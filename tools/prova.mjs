@@ -121,6 +121,13 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   controlla(await js(`(() => { const v = document.querySelector('dialog .valori'), d = v.closest('dialog'); return /Energia\\s*[\\d.]+ kcal/.test(v.innerText) && ['Carboidrati', 'Grassi', 'Proteine'].every(t => v.innerText.includes(t)) && !v.innerText.includes('NaN') && d.scrollWidth <= d.clientWidth })()`), `${nome}: energia, carboidrati, grassi e proteine, senza sbordare`)
   await clic('Cambia a caso')
   controlla(await testoPasto(1) !== piatto && await js(`document.querySelectorAll('dialog[open]').length === 1`), `${nome}: il piatto si cambia e si torna al pasto`); await chiudiTutto()
+  // un piatto scelto a mano, anche più lungo del tempo del pasto: la pizza nella cena veloce della domenica
+  const ultimoPasto = await js(`document.querySelectorAll('.pasto').length - 1`), primaDellaPizza = await js(`localStorage.getItem('mc:settimana')`)
+  await apriPasto(ultimoPasto); await clic('Scegli un piatto'); controlla(await js(`document.querySelectorAll('.scegli li').length > 100 && document.querySelector('.foglio').scrollWidth <= document.querySelector('.foglio').clientWidth`), `${nome}: si sceglie fra tutte le ricette`); await foto(`${nome}-2k-scegli`, false); await contrasti(`${nome}-2k-scegli`)
+  await scrivi('.scegli input', 'margherita'); await foto(`${nome}-2l-pizza`, false); await js(`document.querySelector('.scegli li button').click()`); await pausa()
+  controlla(await js(`(() => { const p = JSON.parse(localStorage.getItem('mc:settimana')).at(-1); return p.giorno === 6 && p.momento === 'cena' && p.tempo === 'veloce' && p.fisso && p.piatti[0] === 'pizza-margherita' && document.querySelector('.foglio .piatti').innerText.includes('Pizza Margherita') })()`), `${nome}: la pizza va nella cena della domenica, e il pasto si blocca`)
+  await clic('Scegli un piatto'); await js(`document.querySelector('.foglio .tondo').click()`); await pausa(); controlla(await js(`!!document.querySelector('.foglio[open] .blocca')`), `${nome}: chiudendo la scelta si torna al pasto`); await chiudiTutto()
+  await js(`localStorage.setItem('mc:settimana', ${JSON.stringify(primaDellaPizza)})`); await cdp('Page.reload'); await pausa(900)
   // struttura del pasto: si provano tutte sul terzo, poi si toglie e si rimette il contorno
   await apriPasto(2); const terzo = `document.querySelector('.foglio')`
   const tipi = () => js(`[...${terzo}.querySelectorAll('.piatti small')].map(s => s.textContent).join(', ')`)

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { VELOCE, problemiGlutine, tempoRicetta, ricetta, tutteLeRicette, vegetariana as eVegetariana } from '../lib/dati'
+import { SCHEDE, trova } from '../lib/parole'
 import { leggiFile } from '../lib/personali'
 import type { Categoria, Personale, Ricetta } from '../lib/tipi'
 import { disegno } from '../lib/disegno'
@@ -8,11 +9,6 @@ import { Titolo, Voce } from './Comuni'
 import { Icona, Quadratino } from './Icona'
 import { APP } from '../lib/nativa'
 import { scarica } from '../lib/scarica'
-
-/** in che ordine e con che nome si sfogliano le categorie */
-const SCHEDE: [Categoria, string][] = [['primo', 'Primi'], ['secondo', 'Secondi'], ['contorno', 'Contorni'], ['piatto_unico', 'Piatti unici'], ['base', 'Salse e impasti'], ['dolce', 'Dolci']]
-
-const senzaAccenti = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
 export function VistaRicette({ mese, nomeMese, vegetariana, senzaGlutine, esclusi, personali, scrivi, carica, riammetti, apri }: {
   mese: number; nomeMese: string; vegetariana: boolean; senzaGlutine: boolean; esclusi: string[]; personali: Personale[]; scrivi: () => void; carica: (r: Personale[]) => string; riammetti: (id: string) => void; apri: (id: string) => void
@@ -31,20 +27,18 @@ export function VistaRicette({ mese, nomeMese, vegetariana, senzaGlutine, esclus
     if (!letto || (!letto.ricette.length && !letto.scartate)) return setEsito('Questo file non contiene ricette di Menù CreAttivi.')
     setEsito(`${letto.ricette.length ? carica(letto.ricette) : ''}${letto.scartate ? ` Non leggibili: ${letto.scartate}.` : ''}`.trim())
   }
-  const parole = senzaAccenti(cerca).split(/\s+/).filter(Boolean)
   const mie = personali.length
   const solo = soloMie && mie > 0
   const fuori = (r: Ricetta) => !r.mesi.includes(mese)
   // quelle scritte dall'utente non si nascondono per stagione o perché hanno carne: si dice perché l'app non le propone
   const lista = tutteLeRicette().filter((r) => {
-    const testo = senzaAccenti(`${r.nome} ${r.ingredienti.map((i) => i.nome).join(' ')}`)
-    return r.categoria !== 'pane' && parole.every((p) => testo.includes(p)) && (!veloci || r.minuti <= VELOCE) && (!soloVeg || eVegetariana(r)) &&
+    return r.categoria !== 'pane' && trova(r, cerca) && (!veloci || r.minuti <= VELOCE) && (!soloVeg || eVegetariana(r)) &&
       (r.mia || (!solo && (!stagione || !fuori(r)) && (!vegetariana || eVegetariana(r)) && (!senzaGlutine || !problemiGlutine(r))))
   })
   const glutine = (r: Ricetta) => { const p = senzaGlutine && problemiGlutine(r); return !p ? '' : p.contiene.length ? 'con glutine, ' : 'glutine da controllare, ' }
   const perche = (r: Ricetta) => !r.mia ? '' : glutine(r) ? glutine(r) : vegetariana && !eVegetariana(r) ? (r.ingredienti.some((i) => i.fuoriLista?.carnePesce === null) ? 'carne o pesce da controllare, ' : 'con carne o pesce, ') : fuori(r) ? 'fuori stagione, ' : ''
   // cercando, o guardando solo le proprie, i piatti si vedono tutti insieme; altrimenti una categoria alla volta
-  const insieme = parole.length > 0 || solo
+  const insieme = cerca.trim() !== '' || solo
   const qui = insieme ? SCHEDE.filter(([c]) => lista.some((r) => r.categoria === c)) : SCHEDE.filter(([c]) => c === scelta)
   const filtri: [string, boolean, (v: boolean) => void][] = [['Di stagione', stagione, setStagione], ['Veloci', veloci, setVeloci]]
   if (!vegetariana) filtri.push(['Vegetariane', soloVeg, setSoloVeg])
