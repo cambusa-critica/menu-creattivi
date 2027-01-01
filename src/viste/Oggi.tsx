@@ -32,6 +32,7 @@ export function VistaOggi({ settimana, daPrendere, scelte, impedito, crea, apri,
   if (!settimana.length) return (
     <div className="benvenuto">
       <img src="./logo.svg" alt="" width="84" height="84" />
+      <p className="nome-app">Menù CreAttivi</p>
       <h1>Cosa si mangia questa settimana?</h1>
       <p>Menù di stagione per casa tua, con la lista della spesa già pronta.</p>
       <Scelte {...scelte} />

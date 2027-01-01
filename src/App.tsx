@@ -178,7 +178,7 @@ export default function App() {
 
   return (
     <>
-      <header className="testata">
+      <header className={pagina === 'oggi' && settimana.length ? 'testata casa' : 'testata'}>
         <div className="largo">
           <a className="marchio" href="#oggi"><img src="./logo.svg" alt="" width="52" height="52" /><span>Menù CreAttivi</span></a>
           <nav aria-label="Pagine">

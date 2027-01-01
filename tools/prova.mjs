@@ -68,6 +68,8 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: nome === 'telefono' })
   await cdp('Page.navigate', { url: base }); await pausa(900)
   await js('localStorage.clear()'); await cdp('Page.navigate', { url: 'about:blank' }); await pausa(); await cdp('Page.navigate', { url: base }); await pausa(900)
+  const marchio = () => js(`[...document.querySelectorAll('.marchio, .nome-app')].filter(e => e.offsetParent && e.textContent === 'Menù CreAttivi').length`)
+  controlla(await marchio() === 1, `${nome}: al primo utilizzo il nome dell'app si legge, una volta sola`)
   await foto(`${nome}-1-inizio`)
   await contrasti(`${nome}-1-inizio`)
   // prima apertura: tre scelte già fatte e un solo comando pieno
@@ -86,7 +88,7 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   await contrasti(`${nome}-2-settimana`)
   controlla(await js(`[...document.querySelectorAll('nav a')].some(a => a.textContent === 'I miei menù')`), `${nome}: «I miei menù» è tra le voci sempre in vista`)
   // oggi: i piatti sono quelli del giorno, e da qui si aprono ricette e pasti
-  await vai('oggi'); await foto(`${nome}-2h-oggi`); await contrasti(`${nome}-2h-oggi`)
+  await vai('oggi'); controlla(await marchio() === 1, `${nome}: nella home si leggono logo e nome`); await foto(`${nome}-2h-oggi`); await contrasti(`${nome}-2h-oggi`)
   controlla(await js(`(() => { const g = (new Date().getDay() + 6) % 7, n = JSON.parse(localStorage.getItem('mc:settimana')).filter(p => p.giorno === g).flatMap(p => p.piatti).length; return n > 0 && document.querySelectorAll('.adesso .piatti li').length === n && [...document.querySelectorAll('.adesso .piatti li')].every(l => l.querySelector('.quadratino svg path')) })()`), `${nome}: «Oggi» mostra i piatti del giorno, con le icone`)
   controlla(await js(`[...document.images].filter(i => i.offsetParent).every(i => i.naturalWidth > 0)`), `${nome}: il logo si vede`)
   await js(`document.querySelector('.gruppo button').click()`); await pausa(); controlla(await js(`!!document.querySelector('.foglio[open] .blocca')`), `${nome}: da «Oggi» si apre un pasto dei prossimi giorni`); await chiudiTutto(); await vai('settimana')

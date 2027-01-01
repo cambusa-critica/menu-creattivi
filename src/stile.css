@@ -57,7 +57,9 @@ footer { padding-block: 12px 32px; color: var(--grigio); font-size: .83rem; } fo
   /* la pagina scorre sotto l'ora e la batteria: una striscia le tiene leggibili */
   body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top); background: var(--sfondo); z-index: 20; }
   .testata { background: none; padding: 0; } .testata .largo { padding: 0; } .marchio { display: none; }
-  main { padding-block: calc(18px + env(safe-area-inset-top)) 24px; }
+  /* il nome dell'app si legge solo nella home, in piccolo */
+  .casa .marchio { display: flex; width: max-content; padding: calc(12px + env(safe-area-inset-top)) 18px 0; font-size: 1rem; } .casa .marchio img { width: 32px; height: 32px; }
+  main { padding-block: calc(18px + env(safe-area-inset-top)) 24px; } .casa + main { padding-top: 6px; }
   nav { position: fixed; inset: auto 0 0; z-index: 20; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; background: var(--carta); border-top: 1px solid var(--riga); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   nav a { flex-direction: column; gap: 2px; padding: 7px 0 8px; border-radius: 0; font-size: clamp(.68rem, 3.2vw, .78rem); line-height: 1.2; color: var(--grigio); } nav a .icona { box-sizing: content-box; padding: 3px 15px; border-radius: 99px; }
   nav a:hover { background: none; } nav a[aria-current] { background: none; color: var(--inchiostro); font-weight: 750; } nav a[aria-current] .icona { background: var(--giallo); color: var(--su-giallo); }
@@ -88,6 +90,7 @@ footer { padding-block: 12px 32px; color: var(--grigio); font-size: .83rem; } fo
 
 /* prima apertura */
 .benvenuto { display: grid; gap: 14px; justify-items: center; text-align: center; padding-top: clamp(4px, 3vh, 28px); } .benvenuto h1 { font-size: 1.8rem; max-width: 12em; } .benvenuto > p { color: var(--grigio); text-wrap: balance; max-width: 34ch; } .benvenuto > .avviso { color: inherit; text-align: left; max-width: none; text-wrap: wrap; }
+.benvenuto > .nome-app { color: var(--marchio); font-weight: 800; letter-spacing: -.01em; margin-top: -8px; } @media (min-width: 861px) { .nome-app { display: none; } }
 .benvenuto .scelte { width: 100%; margin-top: 6px; } .benvenuto .principale { width: 100%; font-size: 1.05rem; padding: 15px; }
 
 /* oggi */
