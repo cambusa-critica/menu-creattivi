@@ -1,6 +1,6 @@
 # Stato del progetto e decisioni (per riprendere il lavoro)
 
-Ultimo aggiornamento: 31 dicembre 2026. Come funziona il codice è nel [README](../README.md); qui ci sono app Android, Google Play e cose da fare.
+Ultimo aggiornamento: 1 gennaio 2027. Come funziona il codice è nel [README](../README.md); qui ci sono app Android, Google Play e cose da fare.
 
 ## In breve
 
@@ -34,7 +34,7 @@ solito si aggiorna da solo dal Play Store.
 
 ## Google Play: piano
 
-- **Identificativo** `menu.creattivi`. Il versionCode si ricava dal `package.json` (2.0.0 → 20001; il 20000 era di un AAB precedente): a ogni rilascio la versione deve aumentare.
+- **Identificativo** `menu.creattivi`. Il versionCode si ricava dal `package.json` (2.1.0 → 20101; c'è un «+ 1» perché il 20000 era già di un AAB precedente): a ogni rilascio la versione deve aumentare.
 - **Firma**: da attivare la Firma dell'app di Play, caricando la chiave originale (la stessa di Cambusa Critica). Noi firmiamo solo con la **chiave di
   caricamento**, la stessa di Cambusa Critica. Nessuna chiave va **mai** nel repository. Impronte SHA-256:
   - firma dell'app: `A2:CD:B6:43:40:94:95:9A:CB:1E:C6:38:E6:7B:D8:88:57:0E:3B:54:AB:7F:9D:F6:9F:90:47:C4:C9:73:61:21`;
@@ -48,15 +48,16 @@ solito si aggiorna da solo dal Play Store.
 
 ## Da fare / in sospeso
 
-- **La 2.0.0 (20001) è stata inviata in produzione su Google Play il 31 dicembre 2026.** Da aggiornare nella scheda dello Store: le schermate (`store/screenshots*`).
-- **Già sul sito, nell'app dalla prossima versione (almeno 2.0.1)**: avviso sulle uova della carbonara, peso senza baccello di fave e piselli nella spesa.
+- **2.1.0 (20101) preparata il 1° gennaio 2027**, da caricare a mano. La 2.0.0 (20001) è stata inviata in produzione il 31 dicembre 2026.
+  Nella 2.1.0: grafica nuova, tema chiaro di partenza, «Scegli un piatto», avviso sulle uova della carbonara, peso senza baccello di fave e piselli nella spesa.
+- Nella scheda dello Store sono da sostituire le schermate e il video: quelli in `store/` sono già con la grafica nuova. La descrizione non cambia.
 - **Valori nutrizionali e tema scuro** sono nella 2.0.0 (dal 31 dicembre 2026; gli AAB creati prima non li hanno e non vanno caricati).
   Valori non trovati: carciofini sott'olio e seitan, che l'app indica come non contati.
-- **Tema chiaro di partenza** (31/12/2026, dopo la 2.0.0): sul sito c'è già, nell'app Android dalla prossima versione. La 2.0.0 segue il telefono finché non si sceglie.
-- **Grafica nuova** (31/12/2026, dopo la 2.0.0; bozze approvate dal proprietario): anche questa è solo sul sito fino alla prossima versione. Regole da
+- **Tema chiaro di partenza** (31/12/2026, dopo la 2.0.0): nell'app Android dalla 2.1.0. La 2.0.0 segue il telefono finché non si sceglie.
+- **Grafica nuova** (31/12/2026, dopo la 2.0.0; bozze approvate dal proprietario): nell'app Android dalla 2.1.0. Regole da
   mantenere: un solo comando pieno per pagina; quello che si fa con un pasto sta nel pasto (`viste/Pasto.tsx`), quello che si fa con il menù sotto la settimana o
   in «⋯»; quattro misure di testo in `stile.css`; cinque voci in basso, le altre pagine hanno la freccia per tornare (`DENTRO` in `App.tsx`). «Oggi» guarda il
-  giorno della settimana: il menù non ha date. **Le schermate e il video dello Store sono ancora quelli vecchi**: si rifanno con `tools/` al prossimo rilascio.
+  giorno della settimana: il menù non ha date.
 - Provare in cucina le ricette con `daRivedere` in `data/ricette.json` (53). Dosi ancora da confermare: aglio in Fave e erbette, Riso
   basmati con lenticchie gialle.
 - Il sito ha ancora `noindex` (non compare su Google): toglierlo è una decisione del proprietario.

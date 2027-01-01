@@ -86,6 +86,10 @@ for (const [nome, width, height] of [['telefono', 390, 844], ['computer', 1280, 
   controlla(await js(`document.querySelectorAll('.pasto').length`) === 8, `${nome}: 8 pasti nella settimana iniziale`)
   await foto(`${nome}-2-settimana`)
   await contrasti(`${nome}-2-settimana`)
+  // con «indietro» del browser una ricetta aperta non resta sopra la pagina di prima
+  await vai('settimana'); await js(`document.querySelector('.pasto').click()`); await pausa(); await js(`document.querySelector('.foglio .piatti button').click()`); await pausa()
+  const aperteDentro = await js(`document.querySelectorAll('dialog').length`); await vai('ricette')
+  controlla(aperteDentro === 2 && await js(`!document.querySelector('dialog')`), `${nome}: cambiando pagina le finestre si chiudono`)
   controlla(await js(`[...document.querySelectorAll('nav a')].some(a => a.textContent === 'I miei menù')`), `${nome}: «I miei menù» è tra le voci sempre in vista`)
   // oggi: i piatti sono quelli del giorno, e da qui si aprono ricette e pasti
   await vai('oggi'); controlla(await marchio() === 1, `${nome}: nella home si leggono logo e nome`); await foto(`${nome}-2h-oggi`); await contrasti(`${nome}-2h-oggi`)

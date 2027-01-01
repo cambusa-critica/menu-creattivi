@@ -15,7 +15,7 @@ const [uscita, larghezza, altezza, scala] = FORMATI[nome]
 await mkdir(uscita, { recursive: true })
 const { cdp, js, chiudi } = await apri({ larghezza, altezza, scala })
 const foto = async (n) => { await pausa(350); const r = await cdp('Page.captureScreenshot', { format: 'png' }); await writeFile(join(uscita, `${n}.png`), Buffer.from(r.result.data, 'base64')); console.log(n) }
-const vai = async (p) => { await js(`location.hash = ${JSON.stringify(p)}`); await pausa(450); await js('scrollTo(0, 0)') }
+const vai = async (p) => { await js(`location.hash = ${JSON.stringify(p)}`); await pausa(450); if (await js(`!!document.querySelector('dialog')`)) throw new Error('finestra rimasta aperta su ' + p); await js('scrollTo(0, 0)') }
 const inCima = (sel, sopra = 12) => js(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) throw new Error('manca ' + ${JSON.stringify(sel)}); scrollTo(0, e.getBoundingClientRect().top + scrollY - ${sopra}) })()`)
 const clic = async (testo) => { await js(`(() => { const b = [...document.querySelectorAll('button')].find(b => b.textContent.trim() === ${JSON.stringify(testo)}); if (!b) throw new Error('manca «' + ${JSON.stringify(testo)} + '»'); b.click() })()`); await pausa() }
 

@@ -71,21 +71,21 @@ Console li mette in ordine sparso.
 >
 > Suggerimenti o ricette da proporre? Scrivici a cambusecritiche.ricette@gmail.com
 
-## Note di rilascio della 2.0.0 (max 500 caratteri)
+## Note di rilascio della 2.1.0 (max 500 caratteri)
 
-Da incollare nel campo «Note di rilascio» quando si crea la release (test interno e produzione). Chi aggiorna arriva dalla 1.3:
+Da incollare nel campo «Note di rilascio» quando si crea la release. Valgono per chi arriva dalla 1.3 e per chi ha già la 2.0.0:
 
 ```
 <it-IT>
-Menù CreAttivi rinasce! App tutta nuova:
-• il menù della settimana in pochi secondi, sano e di stagione, da cambiare piatto per piatto
+Menù CreAttivi rinasce, con una grafica nuova e più semplice:
+• «Oggi»: cosa si mangia stasera e nei prossimi giorni
+• il menù della settimana in pochi secondi, sano e di stagione
+• cambi un piatto con un tocco o lo scegli fra oltre 200 ricette, anche tue
 • dosi per ogni età, dai bambini ai nonni
-• lista della spesa per reparto, da condividere
-• voto della settimana secondo le linee guida CREA
-• oltre 200 ricette, e puoi scrivere le tue
-• valori nutrizionali di piatti, giorni e settimana
-• tema scuro
-Pranzi e cene dei menù salvati con la vecchia versione vengono recuperati.
+• spesa per reparto, da condividere
+• voto della settimana e valori nutrizionali
+• tema chiaro o scuro
+Pranzi e cene dei menù salvati con la vecchia versione restano.
 </it-IT>
 ```
 
@@ -116,7 +116,7 @@ Pranzi e cene dei menù salvati con la vecchia versione vengono recuperati.
 
 ## Video promozionale
 
-`video/menu-creattivi-promo.mp4` (1920×1080, circa 58 s, senza audio). Google Play vuole un link a YouTube: video pubblico o "non in
+`video/menu-creattivi-promo.mp4` (1920×1080, circa 63 s, senza audio). Google Play vuole un link a YouTube: video pubblico o "non in
 elenco", senza pubblicità né monetizzazione; il link va in Scheda dello Store → Video. Per rifarlo dopo una modifica:
 
     npm run build:app

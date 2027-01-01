@@ -58,7 +58,12 @@ export default function App() {
   const [cercaPiatto, setCercaPiatto] = useState(false)
 
   useEffect(() => {
-    const cambia = () => { setPagina(daIndirizzo()); setPastoAperto(null); scrollTo(0, 0) }
+    const cambia = () => {
+      const nuova = daIndirizzo()
+      setPagina(nuova); setPastoAperto(null); setCercaPiatto(false); scrollTo(0, 0)
+      // una ricetta aperta non resta sopra un'altra pagina; quella appena salvata (o non salvata, con l'avviso) invece si apre proprio passando a «Ricette»
+      setAperto((a) => (a?.salvata !== undefined && nuova === 'ricette' ? a : null))
+    }
     addEventListener('hashchange', cambia)
     return () => removeEventListener('hashchange', cambia)
   }, [])
