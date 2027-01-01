@@ -40,8 +40,11 @@ Console li mette in ordine sparso.
 > LA SPESA È GIÀ SCRITTA
 > Tutto quello che serve per la settimana, diviso per reparto, da spuntare mentre compri. Con un tocco mandi quello che manca a chi passa al supermercato.
 >
+> ANCHE LA FRUTTA
+> Ogni menù propone la frutta di stagione per tutta la settimana. Scegli quale e quante porzioni al giorno, e le quantità finiscono nella spesa.
+>
 > IL VOTO DELLA SETTIMANA
-> Un voto da 0 a 100 dice se il menù è equilibrato, secondo le frequenze delle Linee guida per una sana alimentazione del CREA: abbastanza verdura, legumi e pesce, non troppa carne rossa, salumi e formaggi.
+> Un voto da 0 a 100 dice se il menù è equilibrato, secondo le frequenze delle Linee guida per una sana alimentazione del CREA: abbastanza verdura, frutta, legumi e pesce, non troppa carne rossa, salumi e formaggi.
 >
 > VALORI NUTRIZIONALI
 > Energia, carboidrati, grassi e proteine di ogni piatto, di ogni giornata e di tutta la settimana. Sono stime dalle tabelle del CREA e dell'USDA: un'informazione, non un consiglio dietetico.
@@ -71,16 +74,17 @@ Console li mette in ordine sparso.
 >
 > Suggerimenti o ricette da proporre? Scrivici a cambusecritiche.ricette@gmail.com
 
-## Note di rilascio della 2.1.0 (max 500 caratteri)
+## Note di rilascio della 2.2.0 (max 500 caratteri)
 
-Da incollare nel campo «Note di rilascio» quando si crea la release. Valgono per chi arriva dalla 1.3 e per chi ha già la 2.0.0:
+Da incollare nel campo «Note di rilascio» quando si crea la release. Valgono per chi arriva dalla 1.3 e per chi ha già la 2.0.0 o la 2.1.0:
 
 ```
 <it-IT>
 Menù CreAttivi rinasce, con una grafica nuova e più semplice:
 • «Oggi»: cosa si mangia stasera e nei prossimi giorni
 • il menù della settimana in pochi secondi, sano e di stagione
-• cambi un piatto con un tocco o lo scegli fra oltre 200 ricette, anche tue
+• frutta: scegli quale e quante porzioni
+• cambi un piatto o lo scegli fra oltre 200 ricette, anche tue
 • dosi per ogni età, dai bambini ai nonni
 • spesa per reparto, da condividere
 • voto della settimana e valori nutrizionali

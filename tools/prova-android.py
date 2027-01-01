@@ -205,6 +205,12 @@ controlla(bool(aspetta("Tutta la settimana")), "si aprono i totali nutrizionali"
 foto("6b-totali")
 indietro()
 controlla(davanti() and bool(aspetta("Altro sul menù")), "«indietro» torna dai totali al menù")
+# un menù fatto con la vecchia app non ha la frutta: si aggiunge, e «indietro» chiude la scelta
+scorri_e_tocca("Aggiungi la frutta")
+controlla(bool(aspetta("Porzioni al giorno, a testa")), "la frutta si aggiunge e si sceglie")
+foto("6c-frutta")
+indietro()
+controlla(davanti() and not aspetta("Porzioni al giorno, a testa", 2) and bool(aspetta("Frutta della settimana")), "«indietro» chiude la scelta e la frutta resta nel menù")
 # telefono in tema scuro: l'app resta chiara, com'è di partenza, e le barre restano leggibili
 adb("shell", "cmd", "uimode", "night", "yes")
 adb("shell", "am", "force-stop", APP)

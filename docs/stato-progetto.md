@@ -34,7 +34,7 @@ solito si aggiorna da solo dal Play Store.
 
 ## Google Play: piano
 
-- **Identificativo** `menu.creattivi`. Il versionCode si ricava dal `package.json` (2.1.0 → 20101; c'è un «+ 1» perché il 20000 era già di un AAB precedente): a ogni rilascio la versione deve aumentare.
+- **Identificativo** `menu.creattivi`. Il versionCode si ricava dal `package.json` (2.2.0 → 20201; c'è un «+ 1» perché il 20000 era già di un AAB precedente): a ogni rilascio la versione deve aumentare.
 - **Firma**: da attivare la Firma dell'app di Play, caricando la chiave originale (la stessa di Cambusa Critica). Noi firmiamo solo con la **chiave di
   caricamento**, la stessa di Cambusa Critica. Nessuna chiave va **mai** nel repository. Impronte SHA-256:
   - firma dell'app: `A2:CD:B6:43:40:94:95:9A:CB:1E:C6:38:E6:7B:D8:88:57:0E:3B:54:AB:7F:9D:F6:9F:90:47:C4:C9:73:61:21`;
@@ -48,11 +48,10 @@ solito si aggiorna da solo dal Play Store.
 
 ## Da fare / in sospeso
 
-- **2.1.0 (20101) preparata il 1° gennaio 2027**, da caricare a mano. La 2.0.0 (20001) è stata inviata in produzione il 31 dicembre 2026.
-  Nella 2.1.0: grafica nuova, tema chiaro di partenza, «Scegli un piatto», avviso sulle uova della carbonara, peso senza baccello di fave e piselli nella spesa.
-- Nella scheda dello Store sono da sostituire le schermate e il video: quelli in `store/` sono già con la grafica nuova. La descrizione non cambia.
-- **Frutta della settimana**: sul sito dal 1 gennaio 2027, ma **non** nell'AAB 2.1.0 già preparato (creato da 1d7f7e8). Prima del prossimo rilascio
-  alzare la versione, scrivere le note e rifare le schermate.
+- **2.2.0 (20201) preparata il 1° gennaio 2027**, da caricare a mano: è la 2.1.0 con la frutta della settimana, e ne prende il posto. La 2.0.0 (20001) è stata inviata in produzione il 31 dicembre 2026.
+  Già nella 2.1.0 (20101, non si sa se caricata): grafica nuova, tema chiaro di partenza, «Scegli un piatto», avviso sulle uova della carbonara, peso senza baccello di fave e piselli nella spesa.
+- Nella scheda dello Store sono da sostituire le schermate e il video: quelli in `store/` sono già con la grafica nuova. Nella descrizione si aggiunge la frutta.
+- **Frutta della settimana** (1/1/2027): nell'app Android dalla 2.2.0. Una riga sola per tutta la settimana, con le porzioni al giorno a testa (scelta del proprietario).
 - **Valori nutrizionali e tema scuro** sono nella 2.0.0 (dal 31 dicembre 2026; gli AAB creati prima non li hanno e non vanno caricati).
   Valori non trovati: carciofini sott'olio e seitan, che l'app indica come non contati.
 - **Tema chiaro di partenza** (31/12/2026, dopo la 2.0.0): nell'app Android dalla 2.1.0. La 2.0.0 segue il telefono finché non si sceglie.
