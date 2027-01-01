@@ -8,7 +8,7 @@ const senzaAccenti = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\
 /** Tutte le parole cercate sono nel nome o tra gli ingredienti. */
 export const trova = (r: Ricetta, cerca: string) => { const testo = senzaAccenti(`${r.nome} ${r.ingredienti.map((i) => i.nome).join(' ')}`); return senzaAccenti(cerca).split(/\s+/).every((p) => testo.includes(p)) }
 
-const elenco = (voci: string[]) => (voci.length < 2 ? voci.join('') : `${voci.slice(0, -1).join(', ')} e ${voci.at(-1)}`)
+export const elenco = (voci: string[]) => (voci.length < 2 ? voci.join('') : `${voci.slice(0, -1).join(', ')} e ${voci.at(-1)}`)
 export const maiuscola = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** «2 adulti e 1 bambino» */

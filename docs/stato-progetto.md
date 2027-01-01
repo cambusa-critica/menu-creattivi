@@ -16,7 +16,7 @@ Ultimo aggiornamento: 1 gennaio 2027. Come funziona il codice è nel [README](..
 La vecchia app (Qt, 1.3, versionCode 4) aveva lo stesso identificativo e la stessa chiave di firma, quindi la nuova la aggiorna e trova i suoi dati.
 Al primo avvio `src/lib/vecchiaApp.ts` legge `files/.config/Unknown Organization/libMenuCreAttivi.so.conf` e mette i menù in «I miei menù», una settimana
 ogni 7 giorni. La vecchia app salvava la **posizione** del piatto nei suoi elenchi: `data/vecchia-app.json` la traduce (elenchi confrontati con l'APK
-pubblicato; non va riordinato). Colazioni, merende e frutta non si recuperano, perché qui non ci sono; il «Pranzo al sacco», il «Minestrone estivo» e la
+pubblicato; non va riordinato). Colazioni, merende e frutta non si recuperano (la frutta qui si sceglie per la settimana, non per pasto); il «Pranzo al sacco», il «Minestrone estivo» e la
 «Focaccia rustica» non hanno un corrispondente, e l'app dice quanti piatti mancano.
 
 ## App Android in locale e su GitHub
@@ -51,6 +51,8 @@ solito si aggiorna da solo dal Play Store.
 - **2.1.0 (20101) preparata il 1° gennaio 2027**, da caricare a mano. La 2.0.0 (20001) è stata inviata in produzione il 31 dicembre 2026.
   Nella 2.1.0: grafica nuova, tema chiaro di partenza, «Scegli un piatto», avviso sulle uova della carbonara, peso senza baccello di fave e piselli nella spesa.
 - Nella scheda dello Store sono da sostituire le schermate e il video: quelli in `store/` sono già con la grafica nuova. La descrizione non cambia.
+- **Frutta della settimana**: sul sito dal 1 gennaio 2027, ma **non** nell'AAB 2.1.0 già preparato (creato da 1d7f7e8). Prima del prossimo rilascio
+  alzare la versione, scrivere le note e rifare le schermate.
 - **Valori nutrizionali e tema scuro** sono nella 2.0.0 (dal 31 dicembre 2026; gli AAB creati prima non li hanno e non vanno caricati).
   Valori non trovati: carciofini sott'olio e seitan, che l'app indica come non contati.
 - **Tema chiaro di partenza** (31/12/2026, dopo la 2.0.0): nell'app Android dalla 2.1.0. La 2.0.0 segue il telefono finché non si sceglie.

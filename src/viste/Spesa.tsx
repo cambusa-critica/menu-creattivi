@@ -6,17 +6,17 @@ import { AvvisoGlutine, NonPerCeliaci } from './Glutine'
 import { diStagione } from '../lib/stagione'
 import { aMese } from './Stagione'
 import { APP, condividiTesto } from '../lib/nativa'
-import type { Famiglia, Pasto } from '../lib/tipi'
+import type { Famiglia, Frutta, Pasto } from '../lib/tipi'
 
 const REPARTO: Record<string, Disegno> = {
   'Frutta e verdura': 'carota', 'Carne e pesce': 'pesce', 'Banco frigo': 'formaggio', Pane: 'pane', 'Pasta, riso e dispensa': 'pasta',
   'Scatolame e conserve': 'barattolo', 'Condimenti e aromi': 'olio',
 }
 
-export function VistaSpesa({ mese, settimana, famiglia, presi, setPresi }: {
-  mese: number; settimana: Pasto[]; famiglia: Famiglia; presi: string[]; setPresi: (p: string[]) => void
+export function VistaSpesa({ mese, settimana, frutta, famiglia, presi, setPresi }: {
+  mese: number; settimana: Pasto[]; frutta: Frutta | null; famiglia: Famiglia; presi: string[]; setPresi: (p: string[]) => void
 }) {
-  const voci = useMemo(() => listaSpesa(settimana, famiglia), [settimana, famiglia])
+  const voci = useMemo(() => listaSpesa(settimana, famiglia, frutta), [settimana, famiglia, frutta])
   const [esito, setEsito] = useState('')
   const mancano = voci.filter((v) => !presi.includes(v.chiave))
   if (!voci.length) return <Titolo titolo="Spesa"><p>La lista si scrive da sola quando <a href="#oggi">crei il menù</a>.</p></Titolo>
@@ -53,8 +53,8 @@ export function VistaSpesa({ mese, settimana, famiglia, presi, setPresi }: {
           )
         })}
       </div>
-      <aside className="frutta"><h2><Icona nome="frutta" lato={24} />Ricordati la frutta</h2>
-        <p>La lista conta solo gli ingredienti dei piatti. Di stagione {aMese(mese)}: {diStagione('frutta', mese).map((p) => p.nome.toLowerCase()).join(', ')}. <a href="#stagione">Vedi anche la verdura</a></p></aside>
+      {!frutta && <aside className="frutta"><h2><Icona nome="frutta" lato={24} />Ricordati la frutta</h2>
+        <p>La lista conta solo gli ingredienti dei piatti. Di stagione {aMese(mese)}: {diStagione('frutta', mese).map((p) => p.nome.toLowerCase()).join(', ')}. Per avere anche le quantità, <a href="#settimana">aggiungila al menù</a>.</p></aside>}
     </>
   )
 }

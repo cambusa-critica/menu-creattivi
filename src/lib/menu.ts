@@ -1,5 +1,6 @@
 import { MESI, ricetta } from './dati'
-import type { MenuSalvato, Momento, Pasto, Ritmo } from './tipi'
+import { leggiFrutta, stessaFrutta } from './frutta'
+import type { Frutta, MenuSalvato, Momento, Pasto, Ritmo } from './tipi'
 
 const testo = (x: unknown, max: number): x is string => typeof x === 'string' && x.length <= max
 
@@ -16,7 +17,8 @@ export function leggiMenu(x: unknown): MenuSalvato | null {
     visti.add(`${p.giorno}${p.momento}`)
     pasti.push({ giorno: p.giorno, momento: p.momento, tempo: p.tempo, piatti: [...p.piatti], ...(p.fisso === true && { fisso: true }) })
   }
-  return { id: m.id, nome: m.nome.trim(), quando: testo(m.quando, 10) && /^\d{4}-\d\d-\d\d$/.test(m.quando) ? m.quando : '', pasti }
+  const frutta = leggiFrutta(m.frutta)
+  return { id: m.id, nome: m.nome.trim(), quando: testo(m.quando, 10) && /^\d{4}-\d\d-\d\d$/.test(m.quando) ? m.quando : '', pasti, ...(frutta && { frutta }) }
 }
 
 /** Il menù com'è oggi: i piatti che non esistono più (ricette cancellate) si tolgono e si elencano. */
@@ -29,6 +31,9 @@ export function richiama(m: MenuSalvato): { pasti: Pasto[]; mancanti: string[] }
 const impronta = (pasti: Pasto[]) => JSON.stringify(pasti.map((p) => [p.giorno, p.momento, p.tempo, p.piatti]))
 /** Stessi piatti negli stessi pasti; i lucchetti non contano. */
 export const uguali = (a: Pasto[], b: Pasto[]) => impronta(a) === impronta(b)
+
+/** La settimana è ancora come nel menù salvato, frutta compresa. */
+export const comeSalvato = (m: MenuSalvato, pasti: Pasto[], frutta: Frutta | null) => uguali(richiama(m).pasti, pasti) && stessaFrutta(m.frutta ?? null, frutta)
 
 export const ritmoDi = (pasti: Pasto[]): Ritmo =>
   [0, 1, 2, 3, 4, 5, 6].map((giorno) => {

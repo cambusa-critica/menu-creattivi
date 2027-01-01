@@ -1,6 +1,8 @@
 import { ingrediente, ingredientiPer, ricetta, rischioGlutine } from './dati'
 import { doseFamiglia, scriviDose } from './famiglia'
-import type { Famiglia, Pasto } from './tipi'
+import { dosiFrutta, giorniDelMenu } from './frutta'
+import { PLURALI } from './stagione'
+import type { Famiglia, Frutta, Pasto } from './tipi'
 
 export interface Voce { chiave: string; nome: string; quanto: string; reparto: string; per: string[]
   /** per chi cucina senza glutine: va comprato solo con la scritta sulla confezione */
@@ -15,7 +17,7 @@ export const REPARTI: Record<string, string> = {
 export const ORDINE = Object.values(REPARTI)
 
 /** Somma tutta la settimana e arrotonda solo alla fine: con poche persone arrotondare a ogni pasto gonfierebbe la spesa. */
-export function listaSpesa(settimana: Pasto[], f: Famiglia): Voce[] {
+export function listaSpesa(settimana: Pasto[], f: Famiglia, frutta: Frutta | null = null): Voce[] {
   const somme = new Map<string, { nome: string; unita: string; dose: number; reparto: string; per: Set<string> }>()
   for (const id of settimana.flatMap((p) => p.piatti)) {
     const r = ricetta(id)
@@ -29,6 +31,20 @@ export function listaSpesa(settimana: Pasto[], f: Famiglia): Voce[] {
       v.per.add(r!.nome)
       somme.set(k, v)
     }
+  }
+  // la frutta da tavola si somma a quella dei piatti, in una riga sola
+  for (const i of dosiFrutta(frutta, giorniDelMenu(settimana))) {
+    const v = { nome: PLURALI[i.nome] ?? i.nome, unita: i.unita, dose: doseFamiglia(i.dose, i.unita, i.nome, f), reparto: REPARTI.Fresco, per: new Set(['Frutta della settimana']) }
+    for (const unita of ['gr', 'unità']) {
+      const k = `${i.nome.toLowerCase()}|${unita}`
+      const nei = somme.get(k)
+      const peso = unita === 'gr' ? 1 : ingrediente(i.nome)?.pesoUnita
+      if (!nei || !peso) continue
+      v.dose += nei.dose * peso
+      nei.per.forEach((n) => v.per.add(n))
+      somme.delete(k)
+    }
+    somme.set(`${i.nome.toLowerCase()}|frutta`, { ...v, dose: Math.ceil(v.dose / 100 - 1e-9) * 100 })
   }
   // un «q.b.» non serve se lo stesso ingrediente è già in lista con la quantità
   for (const [k, v] of somme) {

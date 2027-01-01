@@ -1,13 +1,15 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { GIORNI, MESI, ricetta } from '../lib/dati'
-import { nomeProposto, richiama, uguali } from '../lib/menu'
+import { conFrutta } from '../lib/frutta'
+import { comeSalvato, nomeProposto, richiama } from '../lib/menu'
 import { leggiFile } from '../lib/personali'
 import { APP } from '../lib/nativa'
 import { scarica } from '../lib/scarica'
 import { nonAdatti, type Regole } from '../lib/settimana'
-import type { MenuSalvato, Pasto, Personale } from '../lib/tipi'
+import type { Frutta, MenuSalvato, Pasto, Personale } from '../lib/tipi'
 import { NonPerCeliaci } from './Glutine'
 import { Titolo } from './Comuni'
+import { scriviFrutta } from './Frutta'
 import { Icona } from './Icona'
 import { aMese } from './Stagione'
 
@@ -28,10 +30,10 @@ function Nome({ iniziale, conferma, annulla }: { iniziale: string; conferma: (no
 export interface Salvataggio { menu: MenuSalvato[]; attuale?: MenuSalvato; salva: (nome: string) => void; aggiorna: () => void }
 
 /** Sotto il titolo della settimana: se è tra i menù salvati e, se è cambiata, come aggiornare quello salvato. */
-export function StatoMenu({ settimana, mese, menu, attuale, salva, aggiorna }: Salvataggio & { settimana: Pasto[]; mese: number }) {
+export function StatoMenu({ settimana, frutta, mese, menu, attuale, salva, aggiorna }: Salvataggio & { settimana: Pasto[]; frutta: Frutta | null; mese: number }) {
   const [scrive, setScrive] = useState(false)
   if (!attuale) return <p className="stato" role="status">Non ancora salvato in «I miei menù».</p>
-  if (uguali(settimana, richiama(attuale).pasti)) return <p className="stato salvato" role="status"><Icona nome="fatto" lato={16} tratto={2.6} />Salvato in «I miei menù»</p>
+  if (comeSalvato(attuale, settimana, frutta)) return <p className="stato salvato" role="status"><Icona nome="fatto" lato={16} tratto={2.6} />Salvato in «I miei menù»</p>
   return (
     <div className="avviso modificato">
       <p role="status"><strong>Modifiche non salvate.</strong> La settimana e la spesa sono già aggiornate, ma in «I miei menù» c’è ancora la versione di prima.</p>
@@ -80,8 +82,8 @@ export function DaSostituire({ settimana, mancanti, regole, sostituisci, lascia 
   )
 }
 
-export function VistaMenu({ menu, attuale, settimana, regole, personali, usa, rinomina, cancella, carica }: {
-  menu: MenuSalvato[]; attuale?: MenuSalvato; settimana: Pasto[]; regole: Regole; personali: Personale[]
+export function VistaMenu({ menu, attuale, settimana, frutta, regole, personali, usa, rinomina, cancella, carica }: {
+  menu: MenuSalvato[]; attuale?: MenuSalvato; settimana: Pasto[]; frutta: Frutta | null; regole: Regole; personali: Personale[]
   usa: (m: MenuSalvato) => void; rinomina: (m: MenuSalvato, nome: string) => void; cancella: (m: MenuSalvato) => void; carica: (m: MenuSalvato[], r: Personale[]) => string
 }) {
   const [scrive, setScrive] = useState('')
@@ -105,7 +107,7 @@ export function VistaMenu({ menu, attuale, settimana, regole, personali, usa, ri
         <ul className="salvati">
           {menu.map((m) => {
             const { pasti, mancanti } = richiama(m)
-            const inUso = attuale?.id === m.id && uguali(settimana, pasti)
+            const inUso = attuale?.id === m.id && comeSalvato(m, settimana, frutta)
             const no = nonAdatti(pasti, regole).length
             return (
               <li key={m.id}>
@@ -115,7 +117,8 @@ export function VistaMenu({ menu, attuale, settimana, regole, personali, usa, ri
                 <p className="dati">{nPasti(pasti.length)}{m.quando && `, salvato il ${data(m.quando)}`}</p>
                 {(no > 0 || mancanti.length > 0) && <p className="nota">{no > 0 && `${aMese(regole.mese).replace(/^a/, 'A')}, per la tua famiglia, ${no === 1 ? 'un piatto non va bene: dalla settimana puoi sostituire solo quello.' : `${no} piatti non vanno bene: dalla settimana puoi sostituire solo quelli.`}`}{mancanti.length > 0 && ` Non ci sono più: ${mancanti.join(', ')}.`}</p>}
                 <details><summary>Vedi i piatti</summary>
-                  <ul>{pasti.map((p) => <li key={`${p.giorno}${p.momento}`}><strong>{GIORNI[p.giorno]}, {p.momento}:</strong> {p.piatti.map((id) => ricetta(id)!.nome).join(', ')}</li>)}</ul>
+                  <ul>{pasti.map((p) => <li key={`${p.giorno}${p.momento}`}><strong>{GIORNI[p.giorno]}, {p.momento}:</strong> {p.piatti.map((id) => ricetta(id)!.nome).join(', ')}</li>)}
+                    {m.frutta && conFrutta(m.frutta) && <li><strong>Frutta:</strong> {scriviFrutta(m.frutta).toLowerCase()}</li>}</ul>
                 </details>
                 <div className="azioni">
                   {inUso ? <button className="secondario" onClick={() => usa(m)}>Vai alla settimana</button> : <button className="principale" disabled={!pasti.length} onClick={() => usa(m)}>Usa questo menù</button>}

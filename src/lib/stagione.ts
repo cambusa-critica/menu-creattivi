@@ -7,7 +7,7 @@ export interface Prodotto { nome: string; tipo: 'frutta' | 'verdura'; mesi: numb
 /** Varietà che nella pagina stanno in una riga sola, con lo stesso calendario. */
 const INSIEME: Record<string, string> = { Pomodorini: 'Pomodori', 'Radicchio veronese': 'Radicchio', Coste: 'Bietole e coste', Bietole: 'Bietole e coste', Broccoletti: 'Cime di rapa' }
 /** In elenco alcuni nomi sono al singolare, come si scrivono nelle ricette. */
-const PLURALI: Record<string, string> = { Arancia: 'Arance', Caco: 'Cachi', Mela: 'Mele', Melagrana: 'Melagrane', Melanzana: 'Melanzane', Melone: 'Meloni', Peperone: 'Peperoni', Pera: 'Pere', Prugne: 'Prugne e susine' }
+export const PLURALI: Record<string, string> = { Arancia: 'Arance', Caco: 'Cachi', Mela: 'Mele', Melagrana: 'Melagrane', Melanzana: 'Melanzane', Melone: 'Meloni', Peperone: 'Peperoni', Pera: 'Pere', Prugne: 'Prugne e susine' }
 /** Nelle ricette si usano tutto l'anno, ma una stagione ce l'hanno: qui si dice (calendario di Cambusa Critica). */
 const SOLO_CALENDARIO: Prodotto[] = [
   { nome: 'Limoni', tipo: 'frutta', mesi: [1, 2, 3, 4, 10, 11, 12], ingredienti: [] },

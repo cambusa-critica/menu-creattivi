@@ -106,6 +106,16 @@ export interface Pasto {
   fisso?: boolean
 }
 
+/** La frutta di tutta la settimana: non è divisa tra i giorni, si mangia quella che c'è. */
+export interface Frutta {
+  /** al giorno, a testa; 0 = niente frutta nel menù */
+  porzioni: number
+  /** nomi dell'elenco degli ingredienti */
+  scelte: string[]
+  /** scelta dall'utente: ricreando il menù resta, se è di stagione */
+  aMano?: boolean
+}
+
 /** Una settimana messa da parte in «I miei menù». */
 export interface MenuSalvato {
   id: string
@@ -113,6 +123,8 @@ export interface MenuSalvato {
   /** giorno in cui è stato salvato, AAAA-MM-GG */
   quando: string
   pasti: Pasto[]
+  /** manca nei menù salvati prima che ci fosse */
+  frutta?: Frutta
 }
 
 export type Ritmo = Record<Momento, Tempo>[]

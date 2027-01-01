@@ -54,7 +54,11 @@ rinomina una mette il vecchio id in `vecchiId`, e ogni ricetta nuova va aggiunta
 
 Frutta e verdura di stagione (`src/lib/stagione.ts`, pagina `#stagione`): usa i `mesi` degli ingredienti, gli stessi con cui si scelgono le ricette.
 
-Il voto della settimana (`src/lib/voto.ts`) usa frequenze e pesi di Cambusa Critica, sui soli pranzi e cene.
+Il voto della settimana (`src/lib/voto.ts`) usa frequenze e pesi di Cambusa Critica, su pranzi, cene e frutta.
+
+Frutta (`src/lib/frutta.ts`): si sceglie per tutta la settimana, non giorno per giorno. Ogni menù nuovo ne propone quattro di stagione, 2 porzioni
+al giorno a testa (150 g senza scarti per un adulto, come nei LARN). Entra nella spesa, nel voto e nei valori nutrizionali. Un menù salvato prima che
+ci fosse non ha il campo `frutta`: si legge come sempre e il suo voto non cambia finché non la si aggiunge.
 
 Chi prova l'app ha già dati salvati (`mc:…` nel browser) e file esportati: ogni versione deve continuare a leggerli.
 

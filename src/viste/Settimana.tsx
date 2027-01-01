@@ -2,8 +2,9 @@ import type { ReactNode } from 'react'
 import { GIORNI, MESI, durata, problemiGlutine, ricetta } from '../lib/dati'
 import { minutiPasto, pastiMancanti } from '../lib/settimana'
 import { maiuscola } from '../lib/parole'
-import type { Pasto } from '../lib/tipi'
+import type { Frutta, Pasto } from '../lib/tipi'
 import { Altro, Scelte, Titolo, type DatiScelte } from './Comuni'
+import { FruttaSettimana } from './Frutta'
 import { AvvisoGlutine, NonPerCeliaci } from './Glutine'
 import { Icona } from './Icona'
 import { AzioniSettimana, StatoMenu, type Salvataggio } from './MieiMenu'
@@ -11,8 +12,8 @@ import { giornoDi } from './Oggi'
 import { SegnoGlutine } from './Pasto'
 import { VotoSettimana } from './Voto'
 
-export function VistaSettimana({ settimana, scelte, persone, impedito, crea, tolti, rimetti, salvataggio, avviso, apriPasto }: {
-  settimana: Pasto[]; scelte: DatiScelte; persone: number; /** perché adesso non si può creare il menù */ impedito?: ReactNode; crea: () => void
+export function VistaSettimana({ settimana, frutta, aggiungiFrutta, cambiaFrutta, scelte, persone, impedito, crea, tolti, rimetti, salvataggio, avviso, apriPasto }: {
+  settimana: Pasto[]; frutta: Frutta | null; aggiungiFrutta: () => void; cambiaFrutta: (f: Frutta) => void; scelte: DatiScelte; persone: number; /** perché adesso non si può creare il menù */ impedito?: ReactNode; crea: () => void
   /** i pasti tolti; `rimetti` ne riporta uno */
   tolti: Pasto[]; rimetti: (p: Pasto) => void
   /** per mettere da parte il menù */
@@ -38,12 +39,12 @@ export function VistaSettimana({ settimana, scelte, persone, impedito, crea, tol
     <>
       <Titolo titolo="Settimana" azione={<Altro {...scelte} />}>
         <p>{salvataggio.attuale?.nome ?? maiuscola(MESI[mese - 1])}, {persone} {persone === 1 ? 'persona' : 'persone'}</p>
-        <StatoMenu key={salvataggio.attuale?.id} {...salvataggio} settimana={settimana} mese={mese} />
+        <StatoMenu key={salvataggio.attuale?.id} {...salvataggio} settimana={settimana} frutta={frutta} mese={mese} />
       </Titolo>
 
       {senzaGlutine && <NonPerCeliaci />}
       {avviso || (senzaGlutine && <AvvisoGlutine settimana={settimana} />)}
-      <VotoSettimana settimana={settimana} vegetariana={famiglia.vegetariana} mese={mese} />
+      <VotoSettimana settimana={settimana} frutta={frutta} vegetariana={famiglia.vegetariana} mese={mese} />
 
       <div className="carta settimana">
         {GIORNI.map((g, i) => {
@@ -69,6 +70,8 @@ export function VistaSettimana({ settimana, scelte, persone, impedito, crea, tol
           )
         })}
       </div>
+
+      <FruttaSettimana frutta={frutta} mese={mese} aggiungi={aggiungiFrutta} cambia={cambiaFrutta} />
 
       {prima.length > 0 && (
         <details className="carta apri">

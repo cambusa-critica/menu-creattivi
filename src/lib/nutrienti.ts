@@ -74,17 +74,17 @@ export function somma(tutti: Valori[]): Valori {
   return t
 }
 
-export interface GiornoValori { giorno: number; pasti: { pasto: Pasto; piatti: { r: Ricetta; valori: Valori }[] }[]; totale: Valori }
+export interface GiornoValori { giorno: number; /** la frutta, in media */ frutta?: Valori; pasti: { pasto: Pasto; piatti: { r: Ricetta; valori: Valori }[] }[]; totale: Valori }
 
 /** Una ricetta dell'utente già in menù può diventare un dolce o una base: le dosi sono di tutta la ricetta e di una porzione non si sa. */
 const inMenu = (r: Ricetta, f: Famiglia): Valori => (r.resa ? { ...somma([]), mancano: [r.nome] } : valoriRicetta(r, f))
 
-/** Per ogni giorno con almeno un pasto: i piatti con i loro valori e il totale, per la porzione di un adulto. */
-export function valoriSettimana(settimana: Pasto[], f: Famiglia): GiornoValori[] {
+/** Per ogni giorno con almeno un pasto: i piatti con i loro valori e il totale (con la frutta, se c'è), per la porzione di un adulto. */
+export function valoriSettimana(settimana: Pasto[], f: Famiglia, frutta?: Valori): GiornoValori[] {
   return [0, 1, 2, 3, 4, 5, 6].flatMap((giorno) => {
     const pasti = settimana.filter((p) => p.giorno === giorno)
       .map((pasto) => ({ pasto, piatti: pasto.piatti.flatMap((id) => { const r = ricetta(id); return r ? [{ r, valori: inMenu(r, f) }] : [] }) }))
       .filter((p) => p.piatti.length)
-    return pasti.length ? [{ giorno, pasti, totale: somma(pasti.flatMap((p) => p.piatti.map((x) => x.valori))) }] : []
+    return pasti.length ? [{ giorno, pasti, ...(frutta && { frutta }), totale: somma([...pasti.flatMap((p) => p.piatti.map((x) => x.valori)), ...(frutta ? [frutta] : [])]) }] : []
   })
 }
